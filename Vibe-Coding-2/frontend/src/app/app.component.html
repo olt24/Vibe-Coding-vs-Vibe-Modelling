@@ -1,0 +1,32 @@
+<mat-toolbar color="primary">
+  <span class="app-name">
+    <i class="fa fa-industry" aria-hidden="true"></i>
+    FT-DT
+  </span>
+  <nav aria-label="Main">
+    <a mat-button routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
+       [routerLinkActiveOptions]="{ exact: true }">Monitoring</a>
+    <a mat-button routerLink="/simulation" routerLinkActive="active" ariaCurrentWhenActive="page">Simulation</a>
+    <a mat-button routerLink="/tracking" routerLinkActive="active" ariaCurrentWhenActive="page">Tracking</a>
+    <!-- Also marked on the comparison and on the page of a run. -->
+    <a mat-button routerLink="/runs" routerLinkActive="active" ariaCurrentWhenActive="page">Runs</a>
+  </nav>
+  @if (run$ | async; as run) {
+    <!-- Read out when a run becomes active, not with every percent. -->
+    <span class="visually-hidden" aria-live="polite">{{ run.id === null ? '' : 'Run ' + run.id + ' is active' }}</span>
+    @if (run.id !== null) {
+      <a class="run-indicator" routerLink="/simulation" [class.stale]="run.lost">
+        <i class="fa fa-play-circle" aria-hidden="true"></i>
+        Run {{ run.id }} active · {{ run.percent }} %
+        @if (run.lost) {
+          (may be out of date)
+        }
+      </a>
+    }
+  }
+</mat-toolbar>
+<main>
+  <router-outlet />
+</main>
+<!-- After the view, so that a notice moves nothing in it. -->
+<app-run-ended-notices />

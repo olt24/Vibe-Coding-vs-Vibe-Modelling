@@ -1,0 +1,39 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemIcon;
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// The occurrences of one schedule on one day, as one entry with all their times (an hourly schedule
+// would otherwise fill the month with hundreds of entries): coloured by its machine, marked while the schedule is unconfirmed (SCH-2). The
+// empty text of a machine only carries the name by which the stylesheet picks the colour; the
+// generator allows no method to be called with two different literals, hence one per machine.
+component CalendarChip(Schedule schedule, String cell, Event<Schedule> picked) {
+  chipBox@GemButton(width = "100%", margin = "0", leftClick = pick(schedule, picked), content = [
+    @guard(isSortingLine(schedule.machine)) {
+      keySortingLine@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isVacuumGripper1(schedule.machine)) {
+      keyVacuumGripper1@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isConveyorBelt(schedule.machine)) {
+      keyConveyorBelt@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isVacuumGripper2(schedule.machine)) {
+      keyVacuumGripper2@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isMultiProcessing(schedule.machine)) {
+      keyMultiProcessing@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isHighBay(schedule.machine)) {
+      keyHighBay@GemText(value = "", width = "auto", height = "auto");
+    },
+    @guard(isUnconfirmed(schedule.exactTimeSpecified)) {
+      warningMark@GemIcon(name = "warning");
+    },
+    chipLabel@GemText(value = label(schedule.startTime, schedule.repeatEvery, schedule.repeatUnit, cell, schedule.description, schedule.machine), height = "auto")
+  ]);
+}

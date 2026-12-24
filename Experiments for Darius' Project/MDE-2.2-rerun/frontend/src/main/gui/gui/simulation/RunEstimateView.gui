@@ -1,0 +1,31 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// How long the configured run will take, in plant time and real time, with a flag for a long one
+// (SIM-2). The parameters are the entries of the new-run form it depends on.
+component RunEstimateView(String mode,
+    boolean sortingLineChosen,
+    boolean vacuumGripper1Chosen,
+    boolean conveyorBeltChosen,
+    boolean vacuumGripper2Chosen,
+    boolean multiProcessingChosen,
+    boolean highBayChosen,
+    String speed,
+    String packageOrder,
+    String errorChance,
+    String recoveryTime,
+    String redCount,
+    String blueCount) {
+  estimateBody@GemColumn(rowGap = "4px", height = "fit-content", components = [
+    @guard(hasEstimate(mode, sortingLineChosen, vacuumGripper1Chosen, conveyorBeltChosen, vacuumGripper2Chosen, multiProcessingChosen, highBayChosen, speed, packageOrder, errorChance, recoveryTime, redCount, blueCount)) {
+      estimateText@GemText(value = estimate(mode, sortingLineChosen, vacuumGripper1Chosen, conveyorBeltChosen, vacuumGripper2Chosen, multiProcessingChosen, highBayChosen, speed, packageOrder, errorChance, recoveryTime, redCount, blueCount), height = "auto");
+    },
+    @guard(isLongRun(mode, sortingLineChosen, vacuumGripper1Chosen, conveyorBeltChosen, vacuumGripper2Chosen, multiProcessingChosen, highBayChosen, speed, packageOrder, errorChance, recoveryTime, redCount, blueCount)) {
+      longRunText@GemText(value = "The estimated real time is above 10 minutes.", height = "auto");
+    }
+  ]);
+}

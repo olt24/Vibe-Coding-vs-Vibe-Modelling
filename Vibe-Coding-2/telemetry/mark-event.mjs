@@ -1,0 +1,45 @@
+// PostToolUse hook: when a tool call is an OpenSpec lifecycle event (see events.mjs),
+// append an "event" marker to <CENTRAL>/markers.jsonl. Prints NOTHING.
+import fs from "node:fs";
+import path from "node:path";
+import { CENTRAL, parseJson } from "./config.mjs";
+import { classifyAll } from "./events.mjs";
+
+function run(input) {
+  let data = {};
+  try { data = parseJson(input); } catch { return; }
+  const evs = classifyAll(data.tool_name, data.tool_input);
+  if (!evs.length) return;
+  fs.mkdirSync(CENTRAL, { recursive: true });
+  const time = new Date().toISOString();
+  const project = path.basename(data.cwd || process.cwd());
+  const lines = evs.map((ev) =>
+    JSON.stringify({
+      kind: "event",
+      time,
+      session: data.session_id ?? "",
+      project,
+      type: ev.type,
+      change: ev.change,
+      ...(ev.skill ? { skill: ev.skill } : {}),
+    }) + "\n"
+  );
+  fs.appendFileSync(path.join(CENTRAL, "markers.jsonl"), lines.join(""));
+}
+
+let input = "";
+let done = false;
+const finish = () => {
+  if (done) return;
+  done = true;
+  try { run(input); } catch {}
+  process.exit(0);
+};
+if (process.stdin.isTTY) {
+  finish();
+} else {
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (c) => (input += c));
+  process.stdin.on("end", finish);
+  setTimeout(finish, 2000);
+}

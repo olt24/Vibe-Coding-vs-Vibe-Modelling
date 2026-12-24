@@ -1,0 +1,8 @@
+package gui.common;
+
+import mc.fenix.basic.GemButton;
+
+// Offers a text as a file to download. Browser file access is TypeScript (FileDownloadButton.ts).
+component FileDownloadButton(String fileName, String content) {
+  downloadButton@GemButton(label = "Export", leftClick = download());
+}

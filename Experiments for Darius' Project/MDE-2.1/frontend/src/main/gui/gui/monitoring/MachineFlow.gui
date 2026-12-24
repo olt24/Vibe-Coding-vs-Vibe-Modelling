@@ -1,0 +1,96 @@
+package gui.monitoring;
+
+import Dtps.MonitoringMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemGridCell;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemIcon;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import gui.common.MachineDetails;
+
+// the path of a workpiece through the line (SRS MON-4); cells are [column, row], counted
+// from 1. Row 1 is the straight path with its arrows in the even columns, gripper 2 is in
+// column 7; the oven hangs below it, reached by the down arrow and left by the up arrow.
+// Every node and connector is written out: each position belongs to one machine, and the
+// connector's name says what it joins. A node loops over none or one machine.
+page MachineFlow(List<MonitoringMachine> machines, boolean detailsOpen, String selectedTopic) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Machine Flow", size = "2rem", weight = "bold", height = "auto"),
+
+    // a node column keeps a minimum width; in a narrow window the grid scrolls sideways
+    flowGrid@GemGrid(x = ["minmax(9.5rem, 1fr)", "auto", "minmax(9.5rem, 1fr)", "auto", "minmax(9.5rem, 1fr)", "auto",
+        "minmax(9.5rem, 1fr)", "auto", "minmax(9.5rem, 1fr)"],
+        y = ["auto", "auto", "auto"], rowGap = "8px", colGap = "4px", cells = [
+      sortingCell@GemGridCell(a = [1, 1], content = sortingSlot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine sorting : getSortingLine()) {
+          sortingNode@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openSortingLine(sorting), content = [
+            sortingName@GemText(value = sorting.displayName, weight = "bold", height = "auto"),
+            sortingState@StateBadge(machine = sorting)
+          ]);
+        }
+      ])),
+      sortingToGripper1Cell@GemGridCell(a = [2, 1], content = sortingToGripper1@GemIcon(name = "arrow_forward")),
+      gripper1Cell@GemGridCell(a = [3, 1], content = gripper1Slot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine gripper1 : getFirstGripper()) {
+          gripper1Node@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openFirstGripper(gripper1), content = [
+            gripper1Name@GemText(value = gripper1.displayName, weight = "bold", height = "auto"),
+            gripper1State@StateBadge(machine = gripper1)
+          ]);
+        }
+      ])),
+      gripper1ToBeltCell@GemGridCell(a = [4, 1], content = gripper1ToBelt@GemIcon(name = "arrow_forward")),
+      beltCell@GemGridCell(a = [5, 1], content = beltSlot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine belt : getBelt()) {
+          beltNode@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openBelt(belt), content = [
+            beltName@GemText(value = belt.displayName, weight = "bold", height = "auto"),
+            beltState@StateBadge(machine = belt)
+          ]);
+        }
+      ])),
+      beltToGripper2Cell@GemGridCell(a = [6, 1], content = beltToGripper2@GemIcon(name = "arrow_forward")),
+      gripper2Cell@GemGridCell(a = [7, 1], content = gripper2Slot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine gripper2 : getSecondGripper()) {
+          gripper2Node@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openSecondGripper(gripper2), content = [
+            gripper2Name@GemText(value = gripper2.displayName, weight = "bold", height = "auto"),
+            gripper2State@StateBadge(machine = gripper2)
+          ]);
+        }
+      ])),
+      gripper2ToHighBayCell@GemGridCell(a = [8, 1], content = gripper2ToHighBay@GemIcon(name = "arrow_forward")),
+      highBayCell@GemGridCell(a = [9, 1], content = highBaySlot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine highBay : getHighBay()) {
+          highBayNode@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openHighBay(highBay), content = [
+            highBayName@GemText(value = highBay.displayName, weight = "bold", height = "auto"),
+            highBayState@StateBadge(machine = highBay)
+          ]);
+        }
+      ])),
+      ovenLinksCell@GemGridCell(a = [7, 2], content = ovenLinks@GemRow(hAlign = "center", colGap = "2rem", height = "fit-content", components = [
+        gripper2ToOven@GemIcon(name = "arrow_downward"),
+        ovenToGripper2@GemIcon(name = "arrow_upward")
+      ])),
+      ovenCell@GemGridCell(a = [7, 3], content = ovenSlot@GemColumn(height = "100%", components = [
+        @iterate(MonitoringMachine oven : getOven()) {
+          ovenNode@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openOven(oven), content = [
+            ovenName@GemText(value = oven.displayName, weight = "bold", height = "auto"),
+            ovenState@StateBadge(machine = oven)
+          ]);
+        }
+      ]))
+    ]),
+
+    detailsDialog@GemDialog(isOpen = detailsOpen, component = detailsPanel@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      selectedDetails@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selectedMachine : getSelection()) {
+          shownDetails@MachineDetails(machine = selectedMachine);
+        }
+      ]),
+      closeButton@GemButton(label = "Close", leftClick = closeDetails())
+    ]))
+  ]);
+}

@@ -1,0 +1,7 @@
+/* A run of a year has 8,760 entries in its packages per hour: such a line scrolls within itself, so
+   that the table and the charts stay in reach. */
+:host ::ng-deep .result {
+  display: block;
+  max-height: 7rem;
+  overflow-y: auto;
+}

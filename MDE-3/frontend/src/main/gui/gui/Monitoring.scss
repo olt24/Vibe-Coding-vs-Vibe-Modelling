@@ -1,0 +1,39 @@
+// Layout of the monitoring page. Colours come from the central theme; nothing is hard-coded.
+
+:host ::ng-deep .headerRow {
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+:host ::ng-deep .cardRow {
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+:host ::ng-deep .machineCard {
+  width: 22rem;
+  text-align: left;
+}
+
+:host ::ng-deep .sourceLabel {
+  font-weight: bold;
+}
+
+// Fixed size for the activity chart, so the size of a card does not depend on the chart content.
+:host ::ng-deep .activityChart {
+  display: block;
+  width: 20rem;
+  height: 150px;
+}
+
+// The whole card is the click target. The button around it carries no chrome of its own and
+// keeps the normal text colour (a button's default white label would vanish on the card).
+:host ::ng-deep .cardButton .gem-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+}

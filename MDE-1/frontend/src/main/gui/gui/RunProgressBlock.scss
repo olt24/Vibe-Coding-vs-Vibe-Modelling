@@ -1,0 +1,16 @@
+:host ::ng-deep {
+  .progressBlock {
+    gap: 4px;
+  }
+
+  .progressTrack {
+    background: light-dark(#dfe3e8, #3a3f45);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progressFill {
+    background: light-dark(#0b6bb5, #5aa9e6);
+    transition: width 0.2s linear;
+  }
+}

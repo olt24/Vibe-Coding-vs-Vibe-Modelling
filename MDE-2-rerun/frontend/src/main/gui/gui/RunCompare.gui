@@ -1,0 +1,33 @@
+package gui;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+import Ftdt.SimulationRun;
+
+// The three most recent runs side by side, one column each (ANA-2). The page loads them itself and
+// counts its loads.
+page RunCompare(?int loads = 0) {
+  @NavContainer(content = [
+    title@GemText(value = "Compare runs", size = "2rem"),
+    hintText@GemText(value = getHintText(loads)),
+    columns@GemRow(height = "auto", wrap = "wrap", colGap = "1rem", rowGap = "1rem", components = [
+      @iterate(SimulationRun compared : getComparedRuns(loads)) {
+        runColumn@GemCard(title = getRunName(compared), width = "20rem", component = @GemColumn(rowGap = "0.25rem", components = [
+          startText@GemText(value = getStartText(compared)),
+          durationText@GemText(value = getDurationText(compared)),
+          throughputText@GemText(value = getThroughputText(compared)),
+          energyText@GemText(value = getEnergyText(compared)),
+          expectedText@GemText(value = getExpectedText(compared)),
+          generatedText@GemText(value = getGeneratedText(compared)),
+          differenceText@GemText(value = getDifferenceText(compared)),
+          resultsButton@GemButton(label = "Open results", leftClick = openRun(compared))
+        ]));
+      }
+    ])
+  ]);
+}

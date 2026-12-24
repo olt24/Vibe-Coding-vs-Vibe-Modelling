@@ -1,0 +1,62 @@
+package gui.dashboard;
+
+import Dtps.GlobalStats;
+import Dtps.MonitoringMachine;
+import gui.common.MachineDetails;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import gui.dashboard.MetricsPanel;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.navigation.GemNavItem;
+
+// The summary of the line (MON-1): global metrics, the machines in line order and a preview in
+// registration order.
+page Dashboard(List<MonitoringMachine> machines, List<GlobalStats> metrics, ?boolean detailsOpen = false,
+               Long selectedId) {
+  @NavContainer(heading = "Home dashboard", content = [
+    metricsArea@GemColumn(height = "fit-content", components = [
+      @iterate(GlobalStats s : metrics) {
+        @MetricsPanel(stats = s);
+      }
+    ]),
+    stripTitle@GemText(value = "Production line"),
+    stripRow@GemRow(height = "fit-content", wrap = "wrap", colGap = "0.5rem", rowGap = "0.5rem", components = [
+      @iterate(MonitoringMachine m : getStripMachines(machines)) {
+        @guard(isActive(m)) {
+          activeEntry@GemButton(leftClick = openDetails(m), content = [
+            activeName@GemText(value = getName(m)),
+            @StateBadge(state = getStateName(m)),
+            activeMark@GemText(value = "active")
+          ]);
+        } else {
+          idleEntry@GemButton(leftClick = openDetails(m), content = [
+            idleName@GemText(value = getName(m)),
+            @StateBadge(state = getStateName(m))
+          ]);
+        }
+      }
+    ]),
+    previewTitle@GemText(value = "Preview"),
+    previewList@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+      @iterate(MonitoringMachine m : getPreviewMachines(machines)) {
+        previewRow@GemRow(height = "fit-content", colGap = "1rem", vAlign = "center", components = [
+          previewName@GemText(value = getName(m)),
+          @StateBadge(state = getStateName(m))
+        ]);
+      }
+    ]),
+    // not a GemButton: the library button declares routerLink but never navigates
+    overviewLink@GemNavItem(title = "Open monitoring overview", target = "/gui/monitoring/MonitoringOverview"),
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selected : getSelectedMachines(machines, selectedId)) {
+          @MachineDetails(machine = selected);
+        }
+      ])
+    )
+  ]);
+}

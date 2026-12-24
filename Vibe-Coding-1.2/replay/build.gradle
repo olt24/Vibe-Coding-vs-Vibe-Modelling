@@ -1,0 +1,63 @@
+// The replay source: a plain Java program that publishes recording M-1. It shares no code with the backend.
+plugins {
+	id 'java'
+	id 'com.google.cloud.tools.jib'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	implementation 'org.slf4j:slf4j-api:1.7.10'
+	runtimeOnly 'org.slf4j:slf4j-simple:1.7.10'
+
+	testImplementation platform('org.junit:junit-bom:5.10.2')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	// Only to check that every replayed payload is intact JSON.
+	testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.13.5'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	def recording = rootProject.file('material/simple_process.csv')
+	inputs.file(recording).withPathSensitivity(PathSensitivity.RELATIVE)
+	systemProperty 'ftdt.recording', recording.absolutePath
+}
+
+// Image settings shared with the backend are in the root build.
+jib {
+	to {
+		image = 'ftdt-replay'
+	}
+	container {
+		mainClass = 'com.SE.Vibe.Coding_Base.replay.ReplayMain'
+	}
+}
+
+// gradle :replay:loadTest -PbrokerUrl=tcp://localhost:1883 -Prate=500 -Pseconds=600
+// The values shown are the defaults. Only for a test broker: it publishes on the line's own topics.
+tasks.register('loadTest', JavaExec) {
+	group = 'verification'
+	description = 'Publishes lines of recording M-1 at a fixed rate to a test broker.'
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.SE.Vibe.Coding_Base.replay.LoadTestMain'
+	def property = { name, fallback -> providers.gradleProperty(name).getOrElse(fallback) }
+	args property('brokerUrl', 'tcp://localhost:1883'), property('rate', '500'), property('seconds', '600'),
+			rootProject.file('material/simple_process.csv').absolutePath
+}

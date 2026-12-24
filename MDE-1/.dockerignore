@@ -1,0 +1,14 @@
+# Not needed in the build context; the images build everything themselves.
+**/build/
+**/data/
+**/node_modules/
+**/.gradle/
+.git/
+.claude/
+.agents/
+openspec/
+telemetry/
+.env
+# the large material is not needed; the recording simple_process.csv is
+material/*.mp4
+material/*.pdf

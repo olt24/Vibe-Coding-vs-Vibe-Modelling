@@ -1,0 +1,37 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.simulation.SlotDetails;
+import gui.simulation.RunExport;
+import Dtps.Simulation;
+import Dtps.SimMachine;
+
+// The details of one run (SIM-5): summary, totals, stop or restart (SIM-6) and its slots.
+component RunDetails(Simulation run) {
+  detailsColumn@GemColumn(rowGap = "10px", height = "fit-content", components = [
+    titleText@GemText(value = title(run.name, run.simulationId), height = "auto"),
+    summaryText@GemText(value = summary(run.state, run.failureReason, run.duration), height = "auto"),
+    totalsGrid@GemGrid(colGap = "16px", rowGap = "2px", rows = [
+      [ @GemText(value = "Mode"), modeValue@GemText(value = mode(run.fullSimulation)) ],
+      [ @GemText(value = "Machines"), machinesValue@GemText(value = number(run.countMachines)) ],
+      [ @GemText(value = "Total consumption"), totalValue@GemText(value = wattHours(run.totalConsumption)) ],
+      [ @GemText(value = "Average consumption"), averageValue@GemText(value = wattHours(run.avgConsumption)) ]
+    ]),
+    @guard(isRunning(run.state)) {
+      stopButton@GemButton(label = "Stop", leftClick = stop(run));
+    } else {
+      restartButton@GemButton(label = "Restart", leftClick = restart(run));
+    },
+    exportRun@RunExport(run = run, config = run.config),
+    slotColumn@GemColumn(rowGap = "10px", height = "fit-content", components = [
+      @iterate(SimMachine slot : inLineOrder(run.slots)) {
+        slotDetails@SlotDetails(slot = slot, config = slot.config);
+      }
+    ])
+  ]);
+}

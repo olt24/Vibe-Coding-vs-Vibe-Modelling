@@ -1,0 +1,74 @@
+package gui;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.charts.GemTimeSeriesChart;
+import mc.fenix.charts.GemTimeSeriesChartTypes.TimeSeriesData;
+import gui.navigation.NavContainer;
+import gui.LineSchematic;
+
+import Ftdt.ActivitySample;
+import Ftdt.MachineData;
+import Ftdt.SimPackage;
+import Ftdt.SimulatedTwin;
+import Ftdt.SortingLineTwin;
+import Ftdt.VacuumGripperTwin;
+import Ftdt.ConveyorBeltTwin;
+import Ftdt.MultiProcessingTwin;
+import Ftdt.HighBayTwin;
+
+page Monitoring(
+  List<SortingLineTwin> sortingLines,
+  List<VacuumGripperTwin> vacuumGrippers,
+  List<ConveyorBeltTwin> conveyorBelts,
+  List<MultiProcessingTwin> multiProcessings,
+  List<HighBayTwin> highBays,
+  List<ActivitySample> activitySamples,
+  List<SimPackage> simPackages,
+  List<SimulatedTwin> simulatedTwins,
+  ?boolean detailsOpen = false,
+  String selectedMachine = ""
+) {
+  @NavContainer(content = [
+    header@GemRow(colGap = "1rem", vAlign = "bottom", components = [
+      title@GemText(value = "FT-DT", size = "2rem", width = "auto"),
+      dataSource@GemText(value = getSourceText(), width = "auto")
+    ]),
+    schematic@LineSchematic(
+      sortingLine01State = getSortingLine01State(sortingLines, simulatedTwins),
+      vacuumGripper02State = getVacuumGripper02State(vacuumGrippers, simulatedTwins),
+      conveyorBelt01State = getConveyorBelt01State(conveyorBelts, simulatedTwins),
+      vacuumGripper01State = getVacuumGripper01State(vacuumGrippers, simulatedTwins),
+      multiProcessing01State = getMultiProcessing01State(multiProcessings, simulatedTwins),
+      highBay01State = getHighBay01State(highBays, simulatedTwins),
+      packages = getLinePackages(simPackages)
+    ),
+    cardRow@GemRow(wrap = "wrap", colGap = "1rem", rowGap = "1rem", components = [
+      @iterate(MachineData twin : getLiveTwins(sortingLines, vacuumGrippers, conveyorBelts, multiProcessings, highBays)) {
+        machineCard@GemButton(width = "28rem", leftClick = openDetails(twin.machineName), content = [
+          machinePanel@GemCard(title = twin.machineName, width = "100%", component = @GemColumn(rowGap = "0.25rem", components = [
+            machineState@GemText(value = getStateText(twin, simulatedTwins)),
+            machineSummary@GemText(value = getSummary(twin, simulatedTwins)),
+            activityChart@GemTimeSeriesChart(
+              viewPort = "60p",
+              height = "150px",
+              hideLiveDataToggle = true,
+              data = computeActivityData(twin.machineName, activitySamples)
+            )
+          ]))
+        ]);
+      }
+    ]),
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      detailsPanel@GemCard(title = selectedMachine, width = "30rem", component = @GemColumn(rowGap = "0.25rem", components = [
+        @iterate(String line : getDetailLines(selectedMachine, sortingLines, vacuumGrippers, conveyorBelts, multiProcessings, highBays, simulatedTwins)) {
+          detailLine@GemText(value = line);
+        }
+      ]))
+    )
+  ]);
+}

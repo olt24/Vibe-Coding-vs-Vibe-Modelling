@@ -1,0 +1,32 @@
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.input.GemTextInput;
+
+// Creates a maintenance schedule (SCH-1).
+component ScheduleForm(?String description = "", ?String machine = "", ?String startDate = "",
+                       ?String duration = "", ?String durationUnit = "MINUTES", ?String interval = "",
+                       ?String intervalUnit = "WEEKS", String formMessage = "") {
+  form@GemColumn(height = "fit-content", rowGap = "0.75rem", components = [
+    formTitle@GemText(value = "New schedule"),
+    scheduleFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "0.75rem", components = [
+      descriptionField@GemTextInput(labelText = "Description", entry = description, width = "30ch"),
+      machineField@GemDropdownInput(labelText = "Machine", options = getMachineOptions(), entry = machine, width = "30ch"),
+      dateField@GemTextInput(labelText = "Start date", inputType = "date", entry = startDate, width = "18ch")
+    ]),
+    timingFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "0.75rem", components = [
+      durationField@GemTextInput(labelText = "Duration", inputType = "number", entry = duration, width = "14ch"),
+      durationUnitField@GemDropdownInput(labelText = "Duration unit", options = getDurationUnitOptions(), entry = durationUnit, width = "18ch"),
+      intervalField@GemTextInput(labelText = "Repeat every", inputType = "number", entry = interval, width = "14ch"),
+      intervalUnitField@GemDropdownInput(labelText = "Interval unit", options = getIntervalUnitOptions(), entry = intervalUnit, width = "18ch")
+    ]),
+    @guard(hasMessage(formMessage)) {
+      formError@GemText(value = formMessage);
+    },
+    createButton@GemButton(label = "Create schedule", leftClick = submit())
+  ]);
+}

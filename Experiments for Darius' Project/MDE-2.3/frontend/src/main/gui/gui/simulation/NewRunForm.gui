@@ -1,0 +1,65 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemCheckBoxInput;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.input.GemRadioInput;
+import mc.fenix.input.GemTextInput;
+
+// Configures and starts a run (SRS Table 3.3, SIM-1, SIM-3) and estimates its duration while the user edits
+// (SIM-2). The runs are needed for the proposed name.
+// Every checkbox needs its own id: without one they share one, and a click on a caption toggles the first box.
+component NewRunForm(List<Simulation> simulations, ?String runName, ?String speed = "1", ?String mode = "partial",
+                     ?boolean useSortingLine = false, ?boolean useGripper1 = false, ?boolean useConveyorBelt = false,
+                     ?boolean useGripper2 = false, ?boolean useMultiProcessing = false, ?boolean useHighBay = false,
+                     ?String errorChance = "0", ?String nonRecoverableShare = "0", ?String retries = "2",
+                     ?String recoveryTime = "10", ?String redCount = "1", ?String blueCount = "1",
+                     ?String packageOrder = "COLOR_SORTED", ?String seed = "0", ?boolean verboseLog = false,
+                     String formMessage = "") {
+  form@GemColumn(height = "fit-content", rowGap = "0.75rem", components = [
+    formTitle@GemText(value = "New run"),
+    runFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "0.75rem", components = [
+      nameField@GemTextInput(labelText = "Name", entry = runName, width = "20ch"),
+      speedField@GemDropdownInput(labelText = "Speed modifier", options = getSpeedOptions(), entry = speed, width = "16ch"),
+      orderField@GemDropdownInput(labelText = "Order", options = getOrderOptions(), entry = packageOrder, width = "22ch"),
+      redField@GemTextInput(labelText = "Red workpieces", inputType = "number", entry = redCount, width = "16ch"),
+      blueField@GemTextInput(labelText = "Blue workpieces", inputType = "number", entry = blueCount, width = "16ch")
+    ]),
+    errorFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "0.75rem", components = [
+      errorChanceField@GemTextInput(labelText = "Error chance per transition (%)", inputType = "number", entry = errorChance, width = "30ch"),
+      shareField@GemTextInput(labelText = "Non-recoverable share of errors (%)", inputType = "number", entry = nonRecoverableShare, width = "34ch"),
+      retriesField@GemTextInput(labelText = "Retries per workpiece", inputType = "number", entry = retries, width = "22ch"),
+      recoveryField@GemTextInput(labelText = "Recovery time (s)", inputType = "number", entry = recoveryTime, width = "18ch"),
+      seedField@GemTextInput(labelText = "Seed (0 draws a new one)", inputType = "number", entry = seed, width = "24ch")
+    ]),
+    modeFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", components = [
+      fullMode@GemRadioInput(labelText = "Full run", value = "full", selectedValue = mode, group = "runMode"),
+      partialMode@GemRadioInput(labelText = "Partial run", value = "partial", selectedValue = mode, group = "runMode"),
+      verboseField@GemCheckBoxInput(id = "verboseField", labelText = "Verbose log", checked = verboseLog)
+    ]),
+    @guard(isPartial(mode)) {
+      slotFields@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", components = [
+        sortingLineSlot@GemCheckBoxInput(id = "sortingLineSlot", labelText = "sortingLine", checked = useSortingLine),
+        gripper1Slot@GemCheckBoxInput(id = "gripper1Slot", labelText = "vacuumGripper-1", checked = useGripper1),
+        conveyorBeltSlot@GemCheckBoxInput(id = "conveyorBeltSlot", labelText = "conveyorBelt", checked = useConveyorBelt),
+        gripper2Slot@GemCheckBoxInput(id = "gripper2Slot", labelText = "vacuumGripper-2", checked = useGripper2),
+        multiProcessingSlot@GemCheckBoxInput(id = "multiProcessingSlot", labelText = "multiProcessing", checked = useMultiProcessing),
+        highBaySlot@GemCheckBoxInput(id = "highBaySlot", labelText = "highBay", checked = useHighBay)
+      ]);
+    },
+    @guard(hasEstimate(speed, mode, useSortingLine, useGripper1, useConveyorBelt, useGripper2, useMultiProcessing, useHighBay, errorChance, recoveryTime, redCount, blueCount, packageOrder)) {
+      estimateText@GemText(value = getEstimateText(speed, mode, useSortingLine, useGripper1, useConveyorBelt, useGripper2, useMultiProcessing, useHighBay, errorChance, recoveryTime, redCount, blueCount, packageOrder));
+    },
+    @guard(isLongRun(speed, mode, useSortingLine, useGripper1, useConveyorBelt, useGripper2, useMultiProcessing, useHighBay, errorChance, recoveryTime, redCount, blueCount, packageOrder)) {
+      estimateWarning@GemText(value = "The estimated real time is above 10 minutes");
+    },
+    @guard(hasMessage(formMessage)) {
+      formError@GemText(value = formMessage);
+    },
+    startButton@GemButton(label = "Start run", leftClick = start())
+  ]);
+}

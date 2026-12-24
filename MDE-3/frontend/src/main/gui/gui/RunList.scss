@@ -1,0 +1,60 @@
+// Styling of the run list. Colours come from the theme custom properties only. gem-text writes its
+// width inline, so the column widths need !important.
+
+:host ::ng-deep {
+  .listColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  .titleText {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .countText {
+    font-weight: 600;
+  }
+
+  .listArea,
+  .runRows {
+    row-gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .headerRow,
+  .runRow {
+    column-gap: 0.5rem;
+  }
+
+  .headerRow {
+    font-weight: 700;
+    border-bottom: 1px solid var(--color-border, #d0d4d9);
+  }
+
+  .headerName > *,
+  .headerRow > *:nth-child(1),
+  .runRow > *:nth-child(1) {
+    width: 15rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .headerRow > *:nth-child(2),
+  .runRow > *:nth-child(2) {
+    width: 12rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .headerRow > *:nth-child(3),
+  .runRow > *:nth-child(3) {
+    width: 9rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .headerRow > *:nth-child(4),
+  .runRow > *:nth-child(4) {
+    width: 24rem !important;
+    flex: 0 0 auto !important;
+  }
+}

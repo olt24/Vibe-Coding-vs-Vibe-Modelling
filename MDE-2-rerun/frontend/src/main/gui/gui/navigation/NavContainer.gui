@@ -1,0 +1,27 @@
+package gui.navigation;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+
+import mc.fenix.navigation.GemNavItem;
+import mc.fenix.navigation.GemNavList;
+import gui.RunBanner;
+
+component NavContainer(List<GUIViewElement> content) {
+  // row of components, from left to right: navigation bar, main content.
+  @GemRow(colGap = "25px", components = [
+    // navigation bar
+    @GemNavList(width = "40ch", height = "100vh", components = [
+      @GemNavItem(title = "Monitoring", target = "/gui/Monitoring"),
+      @GemNavItem(title = "Simulation", target = "/gui/Simulation"),
+      @GemNavItem(title = "Packages", target = "/gui/PackageTracking"),
+      @GemNavItem(title = "Runs", target = "/gui/RunList"),
+      compareNavItem@GemNavItem(title = "Compare runs", target = "/gui/RunCompare")
+    ]),
+    // main content, below the banner that every page shows (SIM-6)
+    @GemColumn(hAlign = "center", components = [
+      runBanner@RunBanner(),
+      pageContent@GemColumn(height = "auto", hAlign = "center", components = content)
+    ])
+  ]);
+}

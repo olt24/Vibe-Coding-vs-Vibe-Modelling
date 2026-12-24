@@ -1,0 +1,217 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+umlp Ftdt {
+
+  enum MachineState { IDLE, RUNNING, OVERHEATED; }
+  enum Colour { NONE, RED, BLUE, WHITE; }
+  enum Branch { NONE, LEFT, MIDDLE, RIGHT; }
+  enum GripperPosition { NONE, OVEN, MOVING, TURNTABLE; }
+  enum Goal { MAX_PACKAGES_PER_HOUR, MIN_ENERGY_PER_HOUR, MIN_ENERGY_PER_PACKAGE; }
+
+  abstract class MachineData {
+    String machineName;
+    MachineState state = MachineState.IDLE;
+    LocalDateTime timestamp;
+  }
+
+  abstract class SortingLineData extends MachineData {
+    boolean conveyorRunning = false;
+    Colour colorPresent = Colour.NONE;
+    Branch ejectedToBranch = Branch.NONE;
+  }
+
+  abstract class VacuumGripperData extends MachineData {
+    double rotation = 0.0;
+    int height = 0;
+    int forward = 0;
+  }
+
+  abstract class ConveyorBeltData extends MachineData {
+    boolean forward = false;
+    boolean conveyorRunning = false;
+  }
+
+  abstract class MultiProcessingData extends MachineData {
+    GripperPosition gripperPosition = GripperPosition.NONE;
+    boolean turntablePosVacuum = false;
+    boolean turntablePosBelt = false;
+    boolean turntablePosSaw = false;
+    boolean sensOven = false;
+    boolean ovenLight = false;
+    boolean compressorOn = false;
+  }
+
+  abstract class HighBayData extends MachineData {
+    boolean cantileverForward = false;
+    boolean cantileverBackward = false;
+    boolean cantileverUp = false;
+    boolean cantileverDown = false;
+    boolean conveyorForward = false;
+    boolean conveyorBackward = false;
+    long horizontal = 0L;
+    long height = 0L;
+  }
+
+  class SortingLineTwin extends SortingLineData { }
+  class SortingLineSnapshot extends SortingLineData { }
+  class VacuumGripperTwin extends VacuumGripperData { }
+  class VacuumGripperSnapshot extends VacuumGripperData { }
+  class ConveyorBeltTwin extends ConveyorBeltData { }
+  class ConveyorBeltSnapshot extends ConveyorBeltData { }
+  class MultiProcessingTwin extends MultiProcessingData { }
+  class MultiProcessingSnapshot extends MultiProcessingData { }
+  class HighBayTwin extends HighBayData { }
+  class HighBaySnapshot extends HighBayData { }
+
+  class ActivitySample {
+    String machineName;
+    LocalDateTime timestamp;
+    boolean running;
+  }
+
+  // ---- Simulation runs (SRS Table 5.1, Figure 3) ----
+
+  class SimulationRun {
+    String name;
+    LocalDateTime timeCreated;
+    Optional<LocalDateTime> timeEnded;
+    long duration;
+    // parameter vector of OPT-3 step 2: g, then the six machine multipliers
+    double vectorG;
+    double vectorMSortingLine01;
+    double vectorMVacuumGripper02;
+    double vectorMConveyorBelt01;
+    double vectorMVacuumGripper01;
+    double vectorMMultiProcessing01;
+    double vectorMHighBay01;
+    // stored results of Table 4.3
+    int expectedPackages;
+    int generatedPackages;
+    int estimatedThroughput;
+    double realThroughput;
+    int estimatedTimePerPackage;
+    double realTimePerPackage;
+    List<Integer> packagesPerHour;
+    double totalEnergy;
+    List<Double> energySeries;
+    boolean running;
+  }
+
+  class SimulationParameters {
+    int simulationDays;
+    int simulationHours;
+    int simulationMinutes;
+    int speedMultiplier;
+    double packageGenerationInterval;
+    // one entry per machine, in process order
+    List<Double> machinePowerMultipliers;
+  }
+
+  class MachineResult {
+    String machineName;
+    double energy;
+    int overheatingCounter;
+    int processedSteps;
+  }
+
+  composition [1] SimulationRun (run) -> (params) SimulationParameters [1];
+  composition [1] SimulationRun (run) -> (results) MachineResult [*];
+
+  // Simulated twin of a machine during a run (SRS MON-5, MON-3): six objects in process order;
+  // overloadPercent is heatLevel / HEAT_THRESHOLD x 100 rounded
+  class SimulatedTwin {
+    String machineName;
+    MachineState state = MachineState.IDLE;
+    String stateName;
+    int heatLevel;
+    int overloadPercent;
+    int overheatingCounter;
+  }
+
+  // Simulated counterpart of ActivitySample: one per machine per second of a run, newest 60 kept
+  class SimulatedSample {
+    String machineName;
+    LocalDateTime timestamp;
+    boolean running;
+  }
+
+  // Package of an active simulation run (SRS SIM-8, MON-2): at most MAX_PACKETS exist, the ones
+  // with the highest ids; progressPercent is transfers / 6, 100 when completed
+  class SimPackage {
+    long packageId;
+    Colour colour;
+    String machineName;
+    int progressPercent;
+    boolean completed;
+  }
+
+  // Run control (SRS SIM-1 to SIM-7): the status of the single simulation run, shown by the UI
+  <<singleton>>
+  class SimulationService {
+    boolean runActive = false;
+    long activeRunId = 0L;
+    String statusMessage = "";
+    long elapsedSimSeconds = 0L;
+    long totalSimSeconds = 0L;
+    int expectedPackages = 0;
+    int generatedPackages = 0;
+    int completedPackages = 0;
+    int overheatingEvents = 0;
+    int packagesRed = 0;
+    int packagesBlue = 0;
+    int packagesWhite = 0;
+    double averageLeadTimeSeconds = 0.0;
+    double realThroughput = 0.0;
+    long lastEndedRunId = 0L;
+
+    void startRun(int simulationDays, int simulationHours, int simulationMinutes,
+        int speedMultiplier, double packageGenerationInterval, double mSortingLine01,
+        double mVacuumGripper02, double mConveyorBelt01, double mVacuumGripper01,
+        double mMultiProcessing01, double mHighBay01);
+    void stopRun();
+  }
+
+  // Parameter suggestions (SRS OPT-1 to OPT-5): a request names a stored run and which parameters
+  // stay fixed; it owns exactly three suggestions, one per goal, in the order of the enum
+  class OptimizationRequest {
+    long runId;
+    boolean fixG;
+    boolean fixMSortingLine01;
+    boolean fixMVacuumGripper02;
+    boolean fixMConveyorBelt01;
+    boolean fixMVacuumGripper01;
+    boolean fixMMultiProcessing01;
+    boolean fixMHighBay01;
+  }
+
+  class Suggestion {
+    Goal goal;
+    int simulationDays;
+    int simulationHours;
+    int simulationMinutes;
+    int speedMultiplier;
+    double packageGenerationInterval;
+    // one entry per machine, in process order
+    List<Double> machinePowerMultipliers;
+    // the request this suggestion belongs to (there is no navigation from the part to the whole)
+    long requestId = 0L;
+  }
+
+  composition [1] OptimizationRequest (req) -> (suggestions) Suggestion [*];
+
+  // lastRequestId is the request the latest requestSuggestions call created (0 if none yet): the
+  // singleton is synchronised to the clients, a list of requests that a client loaded before is not
+  <<singleton>>
+  class OptimizationService {
+    long lastRequestId = 0L;
+
+    void requestSuggestions(long runId, boolean fixG, boolean fixMSortingLine01,
+        boolean fixMVacuumGripper02, boolean fixMConveyorBelt01, boolean fixMVacuumGripper01,
+        boolean fixMMultiProcessing01, boolean fixMHighBay01);
+    void discardRequest(long requestId);
+  }
+}

@@ -1,0 +1,32 @@
+package gui.simulation;
+
+import Dtps.SimMachine;
+import Dtps.Simulation;
+import gui.simulation.MachineResult;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// One side of the comparison: the totals of a run and, when expanded, the results of its machines (SIM-10).
+component ComparisonSide(Simulation run, ?boolean expanded = false) {
+  sideBox@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+    sideTitle@GemText(value = getTitle(run)),
+    totalLines@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+      @iterate(String label : getTotalLabels()) {
+        totalLine@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+          totalLabel@GemText(value = label),
+          totalValue@GemText(value = getTotalValue(run, label))
+        ]);
+      }
+    ]),
+    expandButton@GemButton(label = getExpandLabel(expanded), leftClick = toggleMachines()),
+    @guard(isShown(expanded)) {
+      machineList@GemColumn(height = "fit-content", components = [
+        @iterate(SimMachine slot : getSlots(run)) {
+          @MachineResult(slot = slot);
+        }
+      ]);
+    }
+  ]);
+}

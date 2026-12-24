@@ -1,0 +1,20 @@
+// Also shown in a GemDialog, whose content sits outside the page; these rules travel with the component.
+.detailsCard {
+  display: block;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: Canvas;
+  color: CanvasText;
+  border-radius: 0.5rem;
+}
+
+:host ::ng-deep .detailRow gem-text,
+:host ::ng-deep .stateLabel {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .detailLabel,
+:host ::ng-deep .stateLabel {
+  color: var(--dtps-color-muted);
+}

@@ -1,0 +1,31 @@
+package gui.navigation;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import gui.RunBanner;
+import Ftdt.SimulationService;
+
+import mc.fenix.navigation.GemNavItem;
+import mc.fenix.navigation.GemNavList;
+
+// The page passes the SimulationService singleton on to the run banner: every component that
+// loads the singleton on its own races with the others and can end up with a copy that no
+// longer receives updates.
+component NavContainer(SimulationService simulationService, List<GUIViewElement> content) {
+  // row of components, from left to right: navigation bar, main content.
+  @GemRow(colGap = "25px", components = [
+    // navigation bar
+    @GemNavList(width = "40ch", height = "100vh", components = [
+      @GemNavItem(title = "Monitoring", target = "/gui/Monitoring"),
+      @GemNavItem(title = "Simulation", target = "/gui/Simulation"),
+      @GemNavItem(title = "Packages", target = "/gui/PackageTracking"),
+      @GemNavItem(title = "Runs", target = "/gui/RunList"),
+      @GemNavItem(title = "Compare", target = "/gui/RunCompare")
+    ]),
+    // main content
+    @GemColumn(hAlign = "center", components = [
+      runBanner@RunBanner(simulationService = simulationService),
+      contentColumn@GemColumn(hAlign = "center", components = content)
+    ])
+  ]);
+}

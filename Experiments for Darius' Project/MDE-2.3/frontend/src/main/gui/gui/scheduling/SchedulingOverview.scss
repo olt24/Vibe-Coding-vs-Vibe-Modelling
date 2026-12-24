@@ -1,0 +1,86 @@
+.calendarBar {
+  flex: 0 0 auto;
+  margin-top: 1rem;
+}
+
+:host ::ng-deep .monthTitle,
+:host ::ng-deep .exportTitle {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .monthTitle {
+  min-width: 12rem;
+  font-size: 1.25rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .exportTitle {
+  margin-left: auto;
+}
+
+// The calendar: seven columns, one per weekday from Monday.
+.weekHeader,
+.dayGrid {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 0 0 auto;
+}
+
+.weekHeader {
+  margin-top: 0.5rem;
+}
+
+:host ::ng-deep .weekHeader gem-text {
+  width: auto !important;
+  height: auto !important;
+  padding: 0.25rem;
+  font-weight: bold !important;
+}
+
+.dayCell {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--dtps-color-border);
+}
+
+:host ::ng-deep .dayNumber {
+  height: auto !important;
+  color: var(--dtps-color-muted);
+}
+
+.overviewRow {
+  flex: 0 0 auto;
+}
+
+.calendarColumn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sideColumn {
+  flex: 0 0 13rem;
+  margin-top: 1rem;
+}
+
+:host ::ng-deep .upcomingTitle,
+:host ::ng-deep .unconfirmedTitle {
+  height: auto !important;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+.upcomingEntry,
+.unconfirmedEntry {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+}
+
+:host ::ng-deep .upcomingEntry gem-text,
+:host ::ng-deep .unconfirmedEntry gem-text {
+  height: auto !important;
+}

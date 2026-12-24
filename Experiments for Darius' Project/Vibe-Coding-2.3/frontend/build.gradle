@@ -1,0 +1,71 @@
+plugins {
+	id 'base'
+	id 'com.github.node-gradle.node' version '7.1.0'
+}
+
+node {
+	download = true
+	version = '20.19.0'
+	nodeProjectDir = projectDir
+}
+
+def cacheInputs = ['package.json', 'package-lock.json']
+def sources = fileTree(projectDir) {
+	include 'src/**', 'e2e/**', '*.json', '*.js', '*.ts'
+	exclude 'node_modules/**', 'dist/**', 'package-lock.json'
+}
+
+tasks.register('npmCi', NpmTask) {
+	description = 'Installs exactly the locked dependencies.'
+	args = ['ci', '--no-audit', '--no-fund']
+	inputs.files(cacheInputs)
+	outputs.dir('node_modules')
+}
+
+tasks.register('assembleApp', NpxTask) {
+	description = 'Compiles the Angular app (production build).'
+	dependsOn 'npmCi'
+	command = 'ng'
+	args = ['build']
+	inputs.files(sources)
+	outputs.dir('dist')
+}
+
+tasks.register('serve', NpxTask) {
+	description = 'Serves the UI on http://localhost:4200 (proxy to backend on 8080).'
+	dependsOn 'npmCi'
+	command = 'ng'
+	args = ['serve', '--port', '4200']
+}
+
+tasks.register('testUnit', NpxTask) {
+	description = 'Karma/Jasmine unit tests in headless Chrome.'
+	dependsOn 'npmCi'
+	command = 'ng'
+	args = ['test', '--watch=false', '--browsers=ChromeHeadlessCI']
+	inputs.files(sources)
+	outputs.upToDateWhen { false }
+}
+
+tasks.register('installBrowsers', NpxTask) {
+	dependsOn 'npmCi'
+	command = 'playwright'
+	args = ['install', 'chromium']
+}
+
+tasks.register('testApp', NpxTask) {
+	description = 'Playwright browser tests (backend on 8090, UI on 4300).'
+	dependsOn 'installBrowsers', ':bootJar'
+	command = 'playwright'
+	args = ['test']
+	inputs.files(sources)
+	outputs.upToDateWhen { false }
+}
+
+tasks.named('assemble') {
+	dependsOn 'assembleApp'
+}
+
+tasks.named('check') {
+	dependsOn 'testUnit', 'testApp'
+}

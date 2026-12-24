@@ -1,0 +1,42 @@
+// Styling of the Package tracking page. Colours come from the theme custom properties only.
+// gem-text writes its width inline, so the column widths need !important.
+
+:host ::ng-deep {
+  .trackingColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  .titleText {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .activeArea {
+    row-gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .colourText,
+  .leadTimeText,
+  .throughputText {
+    font-weight: 600;
+  }
+
+  .tableHeader,
+  .packageRow {
+    column-gap: 0.5rem;
+    border-bottom: 1px solid var(--color-border, #d0d4d9);
+  }
+
+  .tableHeader > *,
+  .packageRow > * {
+    width: 11rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .tableHeader {
+    font-weight: 700;
+  }
+}

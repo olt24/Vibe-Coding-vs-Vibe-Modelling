@@ -1,0 +1,48 @@
+<!-- A group, not an image: screen readers still read the names and states. -->
+<svg viewBox="0 0 520 360" role="group"
+     aria-label="Schematic of the line. The numbers 1 to 6 are the order of the transfers along the package path.">
+  @for (edge of edges; track edge.step) {
+    <g class="edge" [attr.data-from]="edge.from" [attr.data-to]="edge.to">
+      <path [attr.d]="edge.line" />
+      <polygon [attr.points]="edge.head" />
+      <text [attr.x]="edge.label.x" [attr.y]="edge.label.y">{{ edge.step }}</text>
+    </g>
+  }
+  @for (machine of machines; track machine.machineName) {
+    <g class="node" [attr.data-machine]="machine.machineName" [attr.data-state]="machine.state"
+       [attr.transform]="'translate(' + positions[machine.machineName].x + ' ' + positions[machine.machineName].y + ')'">
+      <rect [attr.width]="nodeWidth" [attr.height]="nodeHeight" rx="8" />
+      <text class="name" [attr.x]="nodeWidth / 2" y="23">{{ machine.machineName }}</text>
+      <text class="state-label" [attr.x]="stateX(machine)" y="43">{{ machine.state }}</text>
+    </g>
+  }
+  <!-- Beside the nodes, not in them, so that their colours do not apply here. The legend says it in words. -->
+  @for (package of packages; track package.id) {
+    <g class="package" aria-hidden="true" [attr.data-package]="package.id" [attr.data-machine]="package.machineName"
+       [attr.data-colour]="package.colour"
+       [attr.transform]="'translate(' + positions[package.machineName].x + ' ' + positions[package.machineName].y + ')'">
+      <rect class="halo" [attr.x]="marker.x" [attr.y]="marker.y" [attr.width]="marker.width"
+            [attr.height]="marker.height" rx="5" />
+      <rect class="body" [attr.x]="marker.x" [attr.y]="marker.y" [attr.width]="marker.width"
+            [attr.height]="marker.height" rx="5" />
+      <text [attr.x]="marker.x + marker.width / 2" [attr.y]="marker.y + marker.height / 2 + 1">{{ package.id }}</text>
+    </g>
+  }
+</svg>
+@if (showPackages) {
+  <section class="legend">
+    <h2>Packages in the line</h2>
+    @if (packages.length) {
+      <ul>
+        @for (package of packages; track package.id) {
+          <li [attr.data-package]="package.id">
+            <span class="swatch" [attr.data-colour]="package.colour" aria-hidden="true"></span>
+            Package {{ package.id }} · {{ package.colour }} · {{ package.machineName }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>No packages in the line.</p>
+    }
+  </section>
+}

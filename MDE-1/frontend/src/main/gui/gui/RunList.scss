@@ -1,0 +1,16 @@
+:host ::ng-deep {
+  .listTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .listHeader {
+    font-weight: 600;
+    border-bottom: 1px solid light-dark(#b8bdc5, #565c66);
+  }
+
+  .runRow {
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+}

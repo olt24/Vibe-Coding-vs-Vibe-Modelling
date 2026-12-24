@@ -1,0 +1,63 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .chipBox:has(.keySortingLine) { --key-colour: var(--key-sortingLine); }
+  .chipBox:has(.keyVacuumGripper1) { --key-colour: var(--key-vacuumGripper1); }
+  .chipBox:has(.keyConveyorBelt) { --key-colour: var(--key-conveyorBelt); }
+  .chipBox:has(.keyVacuumGripper2) { --key-colour: var(--key-vacuumGripper2); }
+  .chipBox:has(.keyMultiProcessing) { --key-colour: var(--key-multiProcessing); }
+  .chipBox:has(.keyHighBay) { --key-colour: var(--key-highBay); }
+
+  .chipBox {
+    display: block;
+    width: 100% !important;
+  }
+
+  /* an entry is a button that looks like a coloured note */
+  .chipBox .gem-button {
+    display: flex;
+    gap: 4px;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 2px 4px;
+    border: none;
+    border-left: 4px solid var(--key-colour, var(--app-border-color));
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--key-colour, var(--app-border-color)) 16%, transparent);
+    color: var(--app-text-color);
+    font-size: 0.8rem;
+    font-weight: normal;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .chipBox .gem-button:hover {
+    background: color-mix(in srgb, var(--key-colour, var(--app-border-color)) 30%, transparent);
+  }
+
+  .keySortingLine, .keyVacuumGripper1, .keyConveyorBelt, .keyVacuumGripper2, .keyMultiProcessing, .keyHighBay {
+    display: none !important;
+  }
+
+  .warningMark {
+    flex: 0 0 auto;
+    width: auto !important;
+    color: var(--health-fair);
+  }
+
+  .warningMark mat-icon {
+    width: 1rem;
+    height: 1rem;
+    font-size: 1rem;
+  }
+
+  .chipLabel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

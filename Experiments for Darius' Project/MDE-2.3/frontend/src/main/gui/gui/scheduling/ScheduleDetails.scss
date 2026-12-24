@@ -1,0 +1,28 @@
+// Shown in a GemDialog, whose content sits outside the page; these rules travel with the component.
+.detailsBox {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: min(28rem, 90vw) !important; // GemColumn writes an inline width
+  padding: 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+:host ::ng-deep .detailsTitle {
+  height: auto !important;
+  font-size: 1.25rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .detailLabel,
+:host ::ng-deep .detailValue,
+:host ::ng-deep .confirmHint {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .detailLabel {
+  color: var(--dtps-color-muted);
+}

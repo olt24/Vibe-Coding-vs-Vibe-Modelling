@@ -1,0 +1,25 @@
+package gui.simulation;
+
+import Dtps.SimMachine;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+
+// The results of one machine of a run (SRS Table 4.3), or that it has not started.
+component MachineResult(SimMachine slot) {
+  machineBox@GemColumn(height = "fit-content", rowGap = "0.2rem", components = [
+    machineName@GemText(value = getSlotKey(slot)),
+    @guard(isStarted(slot)) {
+      machineLines@GemColumn(height = "fit-content", rowGap = "0.2rem", components = [
+        @iterate(String label : getMachineLabels()) {
+          machineLine@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+            machineLabel@GemText(value = label),
+            machineValue@GemText(value = getMachineValue(slot, label))
+          ]);
+        }
+      ]);
+    } else {
+      notStarted@GemText(value = "not started");
+    }
+  ]);
+}

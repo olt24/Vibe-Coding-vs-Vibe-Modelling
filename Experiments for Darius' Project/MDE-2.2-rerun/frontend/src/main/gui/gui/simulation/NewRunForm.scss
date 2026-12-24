@@ -1,0 +1,15 @@
+:host ::ng-deep {
+  /* GemCheckBoxInput sets its host to the full width; the machine boxes sit beside each other */
+  .machineRow > * {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .formBody .gem-label-checkbox {
+    font-size: 1rem;
+  }
+
+  .problemText, .problemText * {
+    color: var(--state-error);
+  }
+}

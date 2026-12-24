@@ -1,0 +1,55 @@
+package gui;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+import gui.SimulationParameterForm;
+import gui.RunProgress;
+
+// Setting up, starting and stopping a run. The entries live in this page only; their initial values
+// are the defaults of SRS Table 3.2.
+page Simulation(
+  ?String simulationDays = "0",
+  ?String simulationHours = "2",
+  ?String simulationMinutes = "30",
+  ?String speedMultiplier = "2",
+  ?String packageGenerationInterval = "1.0",
+  ?String mSortingLine01 = "1.0",
+  ?String mVacuumGripper02 = "1.0",
+  ?String mConveyorBelt01 = "1.0",
+  ?String mVacuumGripper01 = "1.0",
+  ?String mMultiProcessing01 = "1.0",
+  ?String mHighBay01 = "1.0"
+) {
+  @NavContainer(content = [
+    title@GemText(value = "Simulation", size = "2rem"),
+    parameterForm@SimulationParameterForm(
+      simulationDays = simulationDays,
+      simulationHours = simulationHours,
+      simulationMinutes = simulationMinutes,
+      speedMultiplier = speedMultiplier,
+      packageGenerationInterval = packageGenerationInterval,
+      mSortingLine01 = mSortingLine01,
+      mVacuumGripper02 = mVacuumGripper02,
+      mConveyorBelt01 = mConveyorBelt01,
+      mVacuumGripper01 = mVacuumGripper01,
+      mMultiProcessing01 = mMultiProcessing01,
+      mHighBay01 = mHighBay01,
+      restore = restoreDefaults()
+    ),
+    actionRow@GemRow(colGap = "1rem", vAlign = "center", components = [
+      startButton@GemButton(
+        label = "Start run",
+        disabled = isStartDisabled(simulationDays, simulationHours, simulationMinutes, speedMultiplier, packageGenerationInterval,
+          mSortingLine01, mVacuumGripper02, mConveyorBelt01, mVacuumGripper01, mMultiProcessing01, mHighBay01),
+        leftClick = startSimulation()
+      ),
+      stopButton@GemButton(label = "Stop run and keep results", disabled = isStopDisabled(), leftClick = stopSimulation()),
+      statusMessage@GemText(value = getStatusText(), width = "auto")
+    ]),
+    @guard(isProgressShown()) {
+      fullProgress@RunProgress();
+    }
+  ]);
+}

@@ -1,0 +1,33 @@
+/* The cards of the monitoring page. Each card sits inside a button, which only has to look like
+   the card and take the clicks. */
+:host ::ng-deep .machineCard .gem-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The activity charts are small strips showing 1 (running) and 0 over the last minute. The chart
+   component only draws areas, at least 350px high, with a time axis in UTC: show the line alone,
+   keep it low and leave the time axis and its tooltips out. */
+:host ::ng-deep .activityChart {
+  .chart-container {
+    min-height: 150px;
+    pointer-events: none;
+  }
+
+  .apexcharts-area {
+    fill-opacity: 0;
+  }
+
+  .apexcharts-xaxis,
+  .apexcharts-xaxistooltip,
+  .apexcharts-tooltip,
+  .apexcharts-toolbar {
+    display: none;
+  }
+}

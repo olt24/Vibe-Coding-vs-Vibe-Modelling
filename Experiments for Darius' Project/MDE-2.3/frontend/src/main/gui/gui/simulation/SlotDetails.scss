@@ -1,0 +1,37 @@
+// Shown in a GemDialog, whose content sits outside the page; these rules travel with the component.
+.slotBox {
+  flex: 0 0 auto;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--dtps-color-border);
+}
+
+:host ::ng-deep .slotName,
+:host ::ng-deep .slotCount,
+:host ::ng-deep .slotState {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .slotName {
+  min-width: 10rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .slotCount {
+  min-width: 12rem;
+}
+
+:host ::ng-deep .slotState {
+  min-width: 14rem;
+}
+
+:host ::ng-deep .logText {
+  display: block;
+  height: auto !important;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--dtps-color-border);
+  font-family: monospace !important;
+  font-size: 0.85rem;
+}

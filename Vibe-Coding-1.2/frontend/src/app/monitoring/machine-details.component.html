@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>{{ machineName }}</h2>
+<mat-dialog-content class="fit">
+  @if ((connection$ | async) === 'lost') {
+    <!-- The dialog covers the view's own message, so it has to say this itself. -->
+    <p class="lost" role="alert">
+      <i class="fa fa-chain-broken" aria-hidden="true"></i>
+      Connection to the backend lost. The values shown may be outdated. Reconnecting…
+    </p>
+  }
+
+  @if (details$ | async; as details) {
+    <div class="values" [class.outdated]="(connection$ | async) === 'lost'">
+      @if (details.simulated; as simulated) {
+        <section class="simulated">
+          <h3>Simulated twin of run {{ simulated.runId }}</h3>
+          <p class="line">
+            <span class="label">State</span>
+            <span class="state state-badge" [attr.data-state]="simulated.machine.state">
+              {{ simulated.machine.state }}
+            </span>
+          </p>
+          <p class="line">
+            <span class="label">State name</span>
+            <span class="state-name">{{ simulated.machine.stateName }}</span>
+          </p>
+          <p class="line">
+            <span class="label">Held package</span>
+            <span class="held-package">{{ describePackage(simulated.machine.heldPackage) }}</span>
+          </p>
+          <p class="line">
+            <span class="label">Overload</span>
+            <span class="overload">
+              {{ simulated.machine.overloadPercent }} % (heat level {{ simulated.machine.heatLevel }})
+            </span>
+          </p>
+          <p class="line">
+            <span class="label">Overheating counter</span>
+            <span class="overheating-counter">{{ simulated.machine.overheatingCounter }}</span>
+          </p>
+        </section>
+      } @else {
+        <p class="line">
+          <span class="label">State</span>
+          <span class="state state-badge" [attr.data-state]="details.live.state">{{ details.live.state }}</span>
+        </p>
+      }
+      <h3>Attributes (live values)</h3>
+      @if (details.simulated) {
+        <!-- Table 3.1 lists the state too; during a run the one above is the simulated one. -->
+        <p class="line live-state">
+          <span class="attribute-name">state</span>
+          <span class="live-state-value">{{ details.live.state }}</span>
+        </p>
+      }
+      <dl>
+        @for (line of details.live.lines; track line.name) {
+          <div class="line attribute">
+            <dt>{{ line.name }}</dt>
+            <dd>{{ line.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,54 @@
+/* Shared by the views of the stored runs. */
+h1 {
+  margin: 0 0 8px;
+}
+
+h2 {
+  margin: 20px 0 4px;
+  font-size: 18px;
+}
+
+/* A table wider than the screen scrolls within itself. */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+/* A date or a value is never broken; the table scrolls instead. */
+td {
+  white-space: nowrap;
+}
+
+thead th app-run-state-mark {
+  margin-left: 6px;
+}
+
+thead th {
+  border-bottom: 2px solid #ccc;
+  font-size: 13px;
+  vertical-align: bottom;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 4px 24px;
+  margin: 0;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

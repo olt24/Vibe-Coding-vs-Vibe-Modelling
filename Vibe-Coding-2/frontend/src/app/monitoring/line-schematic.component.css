@@ -1,0 +1,147 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* The legend goes beside the schematic where there is room, and else below it. */
+svg {
+  display: block;
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 560px;
+  height: auto;
+}
+
+.legend {
+  flex: 0 1 320px;
+}
+
+.legend h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.legend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.legend p {
+  margin: 0;
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #000;
+  border-radius: 3px;
+}
+
+.swatch[data-colour='RED'] {
+  background: var(--package-red);
+}
+
+.swatch[data-colour='BLUE'] {
+  background: var(--package-blue);
+}
+
+.swatch[data-colour='WHITE'] {
+  background: var(--package-white);
+}
+
+/* A black line within a white one sets a package off from grey, green and red nodes. */
+.package .halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.package .body {
+  stroke: #000;
+  stroke-width: 1.5;
+}
+
+.package[data-colour='RED'] .body {
+  fill: var(--package-red);
+}
+
+.package[data-colour='BLUE'] .body {
+  fill: var(--package-blue);
+}
+
+.package[data-colour='WHITE'] .body {
+  fill: var(--package-white);
+}
+
+.package text {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.package[data-colour='WHITE'] text {
+  fill: #000;
+}
+
+text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.edge path {
+  fill: none;
+  stroke: #555;
+  stroke-width: 2;
+}
+
+.edge polygon,
+.edge text {
+  fill: #555;
+}
+
+.edge text {
+  font-size: 13px;
+}
+
+.node rect {
+  fill: var(--state-idle);
+}
+
+/* Black on grey, white on green and red: both stay readable. */
+.node text {
+  fill: #000;
+}
+
+.node .name {
+  font-size: 15px;
+}
+
+.node .state-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.node[data-state='RUNNING'] rect {
+  fill: var(--state-running);
+}
+
+.node[data-state='OVERHEATED'] rect {
+  fill: var(--state-overheated);
+}
+
+.node[data-state='RUNNING'] text,
+.node[data-state='OVERHEATED'] text {
+  fill: #fff;
+}

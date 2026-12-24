@@ -1,0 +1,94 @@
+// the machine flow: the grid, the arrows and the nodes coloured by state. The shared look of
+// a node, the state colours and the dialog's panel are in styles.scss
+:host ::ng-deep {
+  .flowGrid {
+    padding: 4px 25px 4px 4px;
+    align-items: stretch;
+  }
+
+  .flowGrid gem-icon {
+    align-self: center;
+    justify-self: center;
+    color: var(--surface-text);
+  }
+
+  .flowGrid gem-icon .gem-icon {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    font-size: 2rem;
+    overflow: hidden;
+  }
+
+  // The arrows must not depend on a font from the internet: without it, Material's glyph is
+  // the icon's name, cut off. So the shape of Material's arrow is drawn here, in the text
+  // colour, and each icon name turns it its way.
+  $arrow-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E");
+  $turns: (
+    "arrow_forward": 0deg,
+    "arrow_downward": 90deg,
+    "arrow_upward": -90deg,
+  );
+
+  @each $name, $turn in $turns {
+    .flowGrid mat-icon[fonticon="#{$name}"]::before {
+      content: "";
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      background-color: currentColor;
+      -webkit-mask: $arrow-shape center / contain no-repeat;
+      mask: $arrow-shape center / contain no-repeat;
+      transform: rotate($turn);
+    }
+  }
+
+  .ovenLinks {
+    justify-content: center;
+  }
+
+  // the theme has no dark mode, so only the nodes follow the browser's colour scheme; each
+  // brings its own background and text
+  .flowGrid .gem-button {
+    color-scheme: light dark;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 6rem;
+    padding: 0.75rem 0.25rem;
+    border-width: 2px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  // the state fills the whole node: the class of the badge inside it says which state it is
+  $states: (
+    "stopped": "badgeStopped",
+    "running": "badgeRunning",
+    "uninitialized-idle": "badgeUninitializedIdle",
+    "initialized-idle": "badgeInitializedIdle",
+    "uninitialized-active": "badgeUninitializedActive",
+    "initialized-active": "badgeInitializedActive",
+    "error": "badgeError",
+  );
+
+  @each $state, $badge in $states {
+    .flowGrid .gem-button:has(.#{$badge}) {
+      background-color: var(--state-#{$state}-bg);
+      color: var(--state-#{$state}-text);
+    }
+  }
+
+  // a frame in the text colour, as the background says the state
+  .flowGrid .gem-button:hover {
+    box-shadow: 0 0 0 3px var(--surface-border);
+  }
+
+  // inside a node only the state's name remains of the badge
+  .flowGrid state-badge gem-text {
+    padding: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+}

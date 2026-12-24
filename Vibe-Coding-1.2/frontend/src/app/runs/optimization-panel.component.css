@@ -1,0 +1,72 @@
+/* The panel of parameter suggestions in the view of a run. */
+
+:host {
+  display: block;
+  max-width: 640px;
+}
+
+.hint {
+  margin: 4px 0 8px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* As many checkboxes side by side as fit. */
+.keep {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  margin: 0 0 12px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+legend {
+  padding: 0 4px;
+}
+
+.computing {
+  margin: 8px 0 0;
+}
+
+.computing:empty {
+  margin: 0;
+}
+
+.failure {
+  color: #b71c1c;
+}
+
+.goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 8px;
+}
+
+.kept,
+.nothing {
+  margin: 4px 0 8px;
+}
+
+.suggested-values tbody th {
+  font-weight: 400;
+}
+
+.suggested-values td.suggested {
+  font-weight: 600;
+}
+
+.predictions {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 560px) {
+  .suggested-values {
+    width: 100%;
+  }
+
+  .suggested-values th,
+  .suggested-values td {
+    padding: 6px 4px;
+  }
+}

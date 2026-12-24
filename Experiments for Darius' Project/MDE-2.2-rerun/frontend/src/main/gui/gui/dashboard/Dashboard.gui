@@ -1,0 +1,43 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.dashboard;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.navigation.GemNavItem;
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import gui.dashboard.StatisticsPanel;
+import gui.dashboard.DashboardMachine;
+import Dtps.MonitoringMachine;
+import Dtps.GlobalStats;
+
+// The home dashboard (MON-1). There is exactly one GlobalStats; taking the list keeps ids out of the URL.
+page Dashboard(List<MonitoringMachine> machines, List<GlobalStats> stats) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Home dashboard", height = "fit-content"),
+    metrics@GemColumn(height = "fit-content", components = [
+      @iterate(GlobalStats s : stats) {
+        statisticsPanel@StatisticsPanel(stats = s);
+      }
+    ]),
+    stripHeading@GemText(value = "Production line", height = "fit-content"),
+    strip@GemRow(wrap = "wrap", colGap = "12px", rowGap = "12px", height = "fit-content", components = [
+      @iterate(MonitoringMachine m : inLineOrder(machines)) {
+        stripItem@DashboardMachine(machine = m);
+      }
+    ]),
+    previewHeading@GemText(value = "Machines", height = "fit-content"),
+    preview@GemColumn(rowGap = "8px", height = "fit-content", components = [
+      @iterate(MonitoringMachine p : previewOf(machines)) {
+        previewRow@GemRow(hAlign = "space-between", vAlign = "center", colGap = "16px", height = "fit-content", components = [
+          previewName@GemText(value = p.displayName, width = "auto", height = "auto"),
+          previewState@StateBadge(state = p.state)
+        ]);
+      }
+    ]),
+    // GemButton declares a routerLink but does not use it in this MontiGem version
+    overviewLink@GemNavItem(title = "Open monitoring overview", target = "/gui/monitoring/MonitoringOverview")
+  ]);
+}

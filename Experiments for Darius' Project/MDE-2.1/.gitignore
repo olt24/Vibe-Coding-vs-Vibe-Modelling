@@ -1,0 +1,22 @@
+**/.gradle/
+**/.idea/
+**/package-lock.json      # only use yarn
+**/build/
+**/target/
+yarn.lock
+**/gradlew
+**/gradlew.bat
+gradle/
+**/*.log
+.npmrc
+**/.npmrc
+*.class
+.claude/skills
+CLAUDE.md
+
+# local / secrets
+.env
+.claude/settings.local.json
+
+# large media (keep out of git)
+*.mp4

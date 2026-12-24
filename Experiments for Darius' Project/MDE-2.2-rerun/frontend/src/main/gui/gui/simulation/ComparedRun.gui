@@ -1,0 +1,40 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.simulation.ComparedMachine;
+import Dtps.Simulation;
+import Dtps.SimMachine;
+
+// One side of the comparison: the values of a run and, expanded, the results of its machines (SIM-10).
+component ComparedRun(Simulation run, boolean expanded = false) {
+  runCard@GemCard(title = run.name, component =
+    runBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+      valueGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+          [ @GemText(value = "Status"), statusValue@GemText(value = status(run.state)) ],
+          [ @GemText(value = "Mode"), modeValue@GemText(value = mode(run.fullSimulation)) ],
+          [ @GemText(value = "Duration"), durationValue@GemText(value = seconds(run.duration)) ],
+          [ @GemText(value = "Total consumption"), totalValue@GemText(value = wattHours(run.totalConsumption)) ],
+          [ @GemText(value = "Average consumption per machine"), averageValue@GemText(value = wattHours(run.avgConsumption)) ],
+          [ @GemText(value = "Average throughput"), throughputValue@GemText(value = averageThroughput(run)) ],
+          [ @GemText(value = "Total downtime"), downtimeValue@GemText(value = totalDowntime(run)) ],
+          [ @GemText(value = "Processed workpieces"), processedValue@GemText(value = totalProcessed(run)) ],
+          [ @GemText(value = "Errors"), errorsValue@GemText(value = totalErrors(run)) ],
+          [ @GemText(value = "Simulated machines"), machinesValue@GemText(value = number(run.countMachines)) ]
+      ]),
+      expandButton@GemButton(label = expandLabel(expanded), leftClick = toggle()),
+      @guard(expanded) {
+        machineColumn@GemColumn(rowGap = "10px", height = "fit-content", components = [
+          @iterate(SimMachine slot : run.slots) {
+            machine@ComparedMachine(slot = slot, config = slot.config);
+          }
+        ]);
+      }
+    ])
+  );
+}

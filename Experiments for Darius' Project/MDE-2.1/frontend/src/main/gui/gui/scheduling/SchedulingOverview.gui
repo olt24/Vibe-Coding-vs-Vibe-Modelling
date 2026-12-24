@@ -1,0 +1,155 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.input.GemTextInput;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.input.GemCheckBoxInput;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.charts.GemLineChart;
+import gui.common.NavContainer;
+import gui.common.FileDownloadButton;
+import gui.scheduling.CalendarDay;
+import gui.scheduling.ScheduleDetails;
+
+// - all form state is page parameters, set in init (the generated page leaves them null); the
+//   texts are checked by gui.logic.ScheduleForm before the command is sent
+// - the calendar is one CalendarDay for each day of the weeks that cover the shown month; the
+//   schedules are handed on as a new list when one is created, saved or deleted
+// - the peak window, the picked time and the suggestions (gui.logic.SlotSuggestions) are page state of
+//   the edit form; nothing of them is stored until the schedule is saved
+// - the two lists beside the calendar and the dialog with the details and the edit form are
+//   page state too: the selection is the schedule's identifier as a String, so it survives a re-sort
+// - a helper method is used once per file
+page SchedulingOverview(List<Schedule> schedules, int year, int month, String descriptionEntry, String machineEntry,
+    String dateEntry, String durationEntry, String durationUnitEntry, String everyEntry, String repeatUnitEntry,
+    String messageText, boolean detailsOpen, String selectedScheduleId, boolean editing, String editDescription,
+    String editMachine, String editDate, String editTime, String editDuration, String editDurationUnit,
+    String editEvery, String editRepeatUnit, boolean editApply, String editMessage, String peakStartEntry,
+    String peakEndEntry, String pickedTime) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Scheduling Overview", size = "2rem", weight = "bold", height = "auto"),
+
+    newScheduleHeading@GemText(value = "New schedule", size = "1.4rem", weight = "bold", height = "auto"),
+    newScheduleForm@GemColumn(rowGap = "8px", height = "fit-content", components = [
+      descriptionInput@GemTextInput(labelText = "Description", entry = descriptionEntry),
+      machineRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+        machineInput@GemDropdownInput(labelText = "Machine", width = "18rem", options = getMachineOptions(), entry = machineEntry),
+        dateInput@GemTextInput(labelText = "Start date", inputType = "date", width = "14rem", entry = dateEntry)
+      ]),
+      lengthRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+        durationInput@GemTextInput(labelText = "Duration", width = "10rem", entry = durationEntry),
+        durationUnitInput@GemDropdownInput(labelText = "Duration unit", width = "10rem", options = getDurationUnitOptions(), entry = durationUnitEntry),
+        everyInput@GemTextInput(labelText = "Repeat every", width = "10rem", entry = everyEntry),
+        repeatUnitInput@GemDropdownInput(labelText = "Interval unit", width = "10rem", options = getRepeatUnitOptions(), entry = repeatUnitEntry)
+      ]),
+      createButton@GemButton(label = "Create schedule", leftClick = createSchedule()),
+      problemList@GemColumn(rowGap = "2px", height = "fit-content", components = [
+        @iterate(String problemLine : getProblemLines()) {
+          problemText@GemText(value = problemLine, height = "auto", weight = "bold");
+        }
+      ])
+    ]),
+
+    exportRow@GemRow(colGap = "12px", height = "fit-content", components = [
+      exportButton@FileDownloadButton(fileName = getCsvFileName(), content = getCsvText(), contentType = "text/csv", label = "Export schedules (CSV)")
+    ]),
+
+    scheduleMain@GemRow(colGap = "16px", rowGap = "16px", wrap = "wrap", height = "fit-content", components = [
+      calendarColumn@GemColumn(width = "72%", rowGap = "8px", height = "fit-content", components = [
+        monthTitleText@GemText(value = getMonthTitle(), size = "1.4rem", weight = "bold", height = "auto"),
+        monthNavigation@GemRow(colGap = "8px", height = "fit-content", components = [
+          previousButton@GemButton(label = "Previous", leftClick = showPrevious()),
+          todayButton@GemButton(label = "Today", leftClick = showToday()),
+          nextButton@GemButton(label = "Next", leftClick = showNext())
+        ]),
+        weekdayRow@GemRow(height = "fit-content", components = [
+          @iterate(String weekdayText : getWeekdays()) {
+            weekdayCell@GemText(value = weekdayText, weight = "bold", width = "14.28%", height = "auto");
+          }
+        ]),
+        calendarGrid@GemRow(wrap = "wrap", height = "fit-content", components = [
+          @iterate(String gridDay : getDays()) {
+            shownDay@CalendarDay(dayText = gridDay, schedules = schedules, selected = openOccurrence());
+          }
+        ])
+      ]),
+      sideColumn@GemColumn(width = "24%", rowGap = "8px", height = "fit-content", components = [
+        confirmedHeading@GemText(value = "Next maintenance", size = "1.2rem", weight = "bold", height = "auto"),
+        confirmedList@GemColumn(rowGap = "4px", height = "fit-content", components = [
+          @iterate(Schedule confirmedSchedule : getConfirmedSchedules()) {
+            confirmedEntry@GemButton(label = confirmedText(confirmedSchedule), width = "100%", margin = "0", leftClick = openSchedule(confirmedSchedule));
+          }
+        ]),
+        unconfirmedHeading@GemText(value = "Time not confirmed", size = "1.2rem", weight = "bold", height = "auto"),
+        unconfirmedList@GemColumn(rowGap = "4px", height = "fit-content", components = [
+          @iterate(Schedule pendingSchedule : getUnconfirmedSchedules()) {
+            unconfirmedRow@GemRow(colGap = "8px", height = "fit-content", components = [
+              unconfirmedEntry@GemText(value = unconfirmedText(pendingSchedule), width = "70%", height = "auto"),
+              unconfirmedEdit@GemButton(label = "Edit", margin = "0", leftClick = editSchedule(pendingSchedule))
+            ]);
+          }
+        ])
+      ])
+    ]),
+
+    detailsDialog@GemDialog(isOpen = detailsOpen, component = schedulePanel@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      shownScheduleArea@GemColumn(height = "fit-content", components = [
+        @iterate(Schedule chosenSchedule : getSelection()) {
+          shownDetails@ScheduleDetails(schedule = chosenSchedule);
+        }
+      ]),
+      panelBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        modeArea@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        @guard(editing) {
+          editForm@GemColumn(rowGap = "8px", height = "fit-content", components = [
+            editDescriptionInput@GemTextInput(labelText = "Description", entry = editDescription),
+            editMachineRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+              editMachineInput@GemDropdownInput(labelText = "Machine", width = "18rem", options = getEditMachineOptions(), entry = editMachine),
+              editDateInput@GemTextInput(labelText = "Start date", inputType = "date", width = "14rem", entry = editDate),
+              editTimeInput@GemTextInput(labelText = "Time of day", inputType = "time", width = "10rem", entry = editTime)
+            ]),
+            editLengthRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+              editDurationInput@GemTextInput(labelText = "Duration", width = "10rem", entry = editDuration),
+              editDurationUnitInput@GemDropdownInput(labelText = "Duration unit", width = "10rem", options = getEditDurationUnitOptions(), entry = editDurationUnit),
+              editEveryInput@GemTextInput(labelText = "Repeat every", width = "10rem", entry = editEvery),
+              editRepeatUnitInput@GemDropdownInput(labelText = "Interval unit", width = "10rem", options = getEditRepeatUnitOptions(), entry = editRepeatUnit)
+            ]),
+            editApplyInput@GemCheckBoxInput(labelText = "Apply to monitoring", checked = editApply),
+            peakHeading@GemText(value = "Peak window and suggested slots", weight = "bold", height = "auto"),
+            peakRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+              peakStartInput@GemTextInput(labelText = "Peak window start", inputType = "time", width = "10rem", entry = peakStartEntry),
+              peakEndInput@GemTextInput(labelText = "Peak window end", inputType = "time", width = "10rem", entry = peakEndEntry)
+            ]),
+            profileChart@GemLineChart(data = getProfileChart(), enableBackgroundColor = false, maxValue = 100, minValue = 0),
+            suggestionNote@GemText(value = getSuggestionNote(), height = "auto"),
+            suggestionList@GemRow(colGap = "8px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+              @iterate(String suggestion : getSuggestions()) {
+                suggestionButton@GemButton(label = suggestionLabel(suggestion), leftClick = pickSuggestion(suggestion));
+              }
+            ]),
+            editActions@GemRow(colGap = "8px", height = "fit-content", components = [
+              saveButton@GemButton(label = "Save", leftClick = saveEdit()),
+              cancelEditButton@GemButton(label = "Cancel", leftClick = cancelEdit())
+            ])
+          ]);
+        } else {
+          viewActions@GemRow(colGap = "8px", height = "fit-content", components = [
+            editButton@GemButton(label = "Edit", leftClick = startEdit()),
+            deleteButton@GemButton(label = "Delete", leftClick = deleteSelected()),
+            closeDetailsButton@GemButton(label = "Close", leftClick = closeDetails())
+          ]);
+        }
+        ]),
+        editProblemList@GemColumn(rowGap = "2px", height = "fit-content", components = [
+          @iterate(String editProblemLine : getEditProblemLines()) {
+            editProblemText@GemText(value = editProblemLine, height = "auto", weight = "bold");
+          }
+        ])
+      ])
+    ]))
+  ]);
+}

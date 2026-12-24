@@ -1,0 +1,19 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .watchColumn {
+    display: none !important;
+  }
+
+  /* the lists stand beside the calendar and move below it when there is no room */
+  .calendarPlace {
+    flex: 1 1 36rem !important;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  .listPlace {
+    flex: 1 0 14rem !important;
+    width: auto !important;
+  }
+}

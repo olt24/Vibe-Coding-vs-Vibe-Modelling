@@ -1,0 +1,62 @@
+package gui;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemGridCell;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import gui.LineMachineBox;
+
+import Ftdt.MachineState;
+import Ftdt.SimPackage;
+
+// The line along the package path of SRS Figure 2. The states are handed in, so that the caller
+// decides which twins they come from; packages to draw are handed in too (MON-2), with a legend
+// beside the line. Grid cells are given as [column, row].
+component LineSchematic(
+  MachineState sortingLine01State,
+  MachineState vacuumGripper02State,
+  MachineState conveyorBelt01State,
+  MachineState vacuumGripper01State,
+  MachineState multiProcessing01State,
+  MachineState highBay01State,
+  List<SimPackage> packages
+) {
+  schematicRow@GemRow(height = "auto", wrap = "wrap", colGap = "2rem", hAlign = "center", components = [
+  lineGrid@GemGrid(
+    width = "32rem",
+    x = ["14rem", "4rem", "14rem"],
+    y = ["auto", "auto", "auto", "auto", "auto", "auto", "auto"],
+    rowGap = "0.25rem",
+    cells = [
+      @GemGridCell(a = [1, 1], content =
+        sortingLine01Box@LineMachineBox(machineName = "SortingLine01", state = sortingLine01State, packages = packages)),
+      @GemGridCell(a = [1, 2], content = edgeE1@GemText(value = "↓")),
+      @GemGridCell(a = [1, 3], content =
+        vacuumGripper02Box@LineMachineBox(machineName = "VacuumGripper02", state = vacuumGripper02State, packages = packages)),
+      @GemGridCell(a = [1, 4], content = edgeE2@GemText(value = "↓")),
+      @GemGridCell(a = [1, 5], content =
+        conveyorBelt01Box@LineMachineBox(machineName = "ConveyorBelt01", state = conveyorBelt01State, packages = packages)),
+      @GemGridCell(a = [2, 5], content = edgeE3@GemText(value = "→")),
+      @GemGridCell(a = [3, 5], content =
+        vacuumGripper01Box@LineMachineBox(machineName = "VacuumGripper01", state = vacuumGripper01State, packages = packages)),
+      @GemGridCell(a = [3, 6], content = edgeE4E5@GemText(value = "↓ ↑")),
+      @GemGridCell(a = [3, 7], content =
+        multiProcessing01Box@LineMachineBox(machineName = "MultiProcessing01", state = multiProcessing01State, packages = packages)),
+      @GemGridCell(a = [3, 2], b = [3, 4], content = edgeE6@GemText(value = "↑")),
+      @GemGridCell(a = [3, 1], content =
+        highBay01Box@LineMachineBox(machineName = "HighBay01", state = highBay01State, packages = packages))
+    ]
+  ),
+  @guard(hasPackages(packages)) {
+    legend@GemColumn(width = "20rem", height = "auto", components = [
+      legendTitle@GemText(value = "Packages in the line"),
+      legendList@GemColumn(height = "auto", components = [
+        @iterate(SimPackage entry : packages) {
+          legendEntry@GemText(value = getLegendText(entry));
+        }
+      ])
+    ]);
+  }
+  ]);
+}

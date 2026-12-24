@@ -1,0 +1,30 @@
+/* System fonts only: the trusted network may have no internet access. */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body, .mat-typography {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* The colours of the machine states. A state is also always written as text. */
+:root {
+  --state-idle: #9e9e9e;
+  --state-running: #2e7d32;
+  --state-overheated: #c62828;
+  /* The colours of simulated packages; a colour is also always written as a word. */
+  --package-red: #e53935;
+  --package-blue: #1565c0;
+  --package-white: #fff;
+}
+
+/* There for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,24 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.SimMachineResult;
+import Dtps.SimConfig;
+
+// The results of a slot that has started (Table 4.3); the configuration says how many workpieces it has.
+component SlotResultView(SimMachineResult result, SimConfig config) {
+  resultBody@GemColumn(height = "fit-content", components = [
+    resultGrid@GemGrid(colGap = "16px", rowGap = "2px", rows = [
+      [ @GemText(value = "Processed workpieces"), processedValue@GemText(value = processed(result.processedPackagesCount, config.redPackagesCount, config.bluePackagesCount)) ],
+      [ @GemText(value = "Errors"), errorsValue@GemText(value = number(result.errorCount)) ],
+      [ @GemText(value = "Downtime"), downtimeValue@GemText(value = milliseconds(result.downtimeMs)) ],
+      [ @GemText(value = "Plant duration"), plantValue@GemText(value = milliseconds(result.simulatedDurationMs)) ],
+      [ @GemText(value = "Real duration"), realValue@GemText(value = seconds(result.duration)) ],
+      [ @GemText(value = "Consumption"), consumptionValue@GemText(value = wattHours(result.consumption)) ],
+      [ @GemText(value = "Throughput"), throughputValue@GemText(value = throughput(result.throughput)) ]
+    ])
+  ]);
+}

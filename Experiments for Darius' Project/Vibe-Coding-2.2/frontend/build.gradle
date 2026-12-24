@@ -1,0 +1,61 @@
+plugins {
+	id 'base'
+	id 'com.github.node-gradle.node' version '7.1.0'
+}
+
+node {
+	download = true
+	version = '20.19.0'
+	nodeProjectDir = projectDir
+}
+
+def nodeInputs = ['package.json', 'package-lock.json']
+
+// Reproducible install from package-lock.json.
+def npmCi = tasks.register('npmCi', NpmTask) {
+	args = ['ci']
+	inputs.files(nodeInputs)
+	outputs.dir('node_modules')
+}
+
+// Start the UI on http://localhost:4200 (proxy for /api and /ws to 8080).
+tasks.register('serve', NpmTask) {
+	dependsOn npmCi
+	args = ['run', 'start']
+}
+
+def ngBuild = tasks.register('ngBuild', NpmTask) {
+	dependsOn npmCi
+	args = ['run', 'build']
+	inputs.files(nodeInputs)
+	inputs.dir('src')
+	inputs.files('angular.json', 'tsconfig.json', 'tsconfig.app.json')
+	outputs.dir('dist')
+}
+
+// Karma/Jasmine unit tests in headless Chrome (from Puppeteer).
+def testUnit = tasks.register('testUnit', NpmTask) {
+	dependsOn npmCi
+	args = ['run', 'test:unit']
+	inputs.files(nodeInputs)
+	inputs.dir('src')
+	inputs.files('angular.json', 'tsconfig.json', 'tsconfig.spec.json', 'karma.conf.js')
+	outputs.upToDateWhen { false }
+}
+
+def playwrightInstall = tasks.register('playwrightInstall', NpmTask) {
+	dependsOn npmCi
+	npmCommand = ['exec', '--', 'playwright']
+	args = ['install', 'chromium']
+}
+
+// Playwright browser tests: start the backend jar on 8090 and ng serve on 4300 themselves.
+def testApp = tasks.register('testApp', NpmTask) {
+	dependsOn npmCi, playwrightInstall, ':bootJar'
+	args = ['run', 'test:e2e']
+	environment.put('DTPS_JAR', rootProject.tasks.named('bootJar').flatMap { it.archiveFile }.map { it.asFile.absolutePath })
+	outputs.upToDateWhen { false }
+}
+
+tasks.named('assemble') { dependsOn ngBuild }
+tasks.named('check') { dependsOn testUnit, testApp }

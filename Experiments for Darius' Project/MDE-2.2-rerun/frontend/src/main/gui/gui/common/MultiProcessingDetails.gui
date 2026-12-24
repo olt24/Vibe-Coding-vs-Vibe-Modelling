@@ -1,0 +1,23 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.MonitoringMultiProcessing;
+
+component MultiProcessingDetails(MonitoringMultiProcessing station) {
+  typeGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+    [ @GemText(value = "Conveyor running"), conveyorRunningValue@GemText(value = yesNo(station.conveyorRunning)) ],
+    [ @GemText(value = "Oven moving inward"), ovenInwardValue@GemText(value = yesNo(station.actOvenInward)) ],
+    [ @GemText(value = "Oven sensor"), sensOvenValue@GemText(value = yesNo(station.sensOven)) ],
+    [ @GemText(value = "Oven light"), ovenLightValue@GemText(value = yesNo(station.ovenLight)) ],
+    [ @GemText(value = "Gripper moving to oven"), gripperToOvenValue@GemText(value = yesNo(station.actGripperToOven)) ],
+    [ @GemText(value = "Turntable at vacuum gripper"), turntableVacuumValue@GemText(value = yesNo(station.sensTurntablePosVacuum)) ],
+    [ @GemText(value = "Turntable turning clockwise"), clockwiseValue@GemText(value = yesNo(station.actRotClockwise)) ],
+    [ @GemText(value = "Turntable at saw"), turntableSawValue@GemText(value = yesNo(station.sensTurntablePosSaw)) ],
+    [ @GemText(value = "Saw active"), sawValue@GemText(value = yesNo(station.actSaw)) ],
+    [ @GemText(value = "Conveyor moving forward"), conveyorForwardValue@GemText(value = yesNo(station.conveyorForward)) ],
+    [ @GemText(value = "Compressor on"), compressorValue@GemText(value = yesNo(station.compressor)) ]
+  ]);
+}

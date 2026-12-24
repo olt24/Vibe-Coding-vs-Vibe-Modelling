@@ -1,0 +1,5 @@
+:host ::ng-deep {
+  .importProblem, .importProblem * {
+    color: var(--state-error);
+  }
+}

@@ -1,0 +1,39 @@
+package gui;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.RunProgress;
+
+// Part of every page: says that a run is active and how far it is (SIM-6, SIM-7), or which run
+// ended last, and offers its results when a run ends while the application is open (SIM-10).
+component RunBanner(?int answers = 0) {
+  banner@GemColumn(height = "auto", components = [
+    @guard(isRunActive()) {
+      activeBanner@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+        activeText@GemText(value = "A simulation run is active"),
+        bannerProgress@RunProgress()
+      ]);
+    },
+    @guard(hasEndedRun()) {
+      endedBanner@GemRow(colGap = "1rem", vAlign = "center", components = [
+        endedText@GemText(value = getEndedText(), width = "auto"),
+        openResultsButton@GemButton(label = "Open results", leftClick = openResults())
+      ]);
+    },
+    // a panel of its own over the page: a GemDialog that is created open does not show
+    @guard(isResultsOffered(answers)) {
+      offerDialog@GemColumn(height = "auto", components = [
+        offerPanel@GemCard(title = "Run finished", width = "26rem", component = @GemColumn(rowGap = "0.5rem", components = [
+          offerText@GemText(value = getOfferText()),
+          offerRow@GemRow(colGap = "1rem", components = [
+            offerOpenButton@GemButton(label = "Open results", leftClick = acceptOffer()),
+            offerCloseButton@GemButton(label = "Not now", leftClick = declineOffer())
+          ])
+        ]))
+      ]);
+    }
+  ]);
+}

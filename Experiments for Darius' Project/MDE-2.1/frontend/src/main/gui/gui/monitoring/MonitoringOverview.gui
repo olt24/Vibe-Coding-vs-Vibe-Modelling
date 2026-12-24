@@ -1,0 +1,58 @@
+package gui.monitoring;
+
+import Dtps.MonitoringMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import gui.common.MachineDetails;
+
+// - the GUI generator allows one call site per method, hence a list and a click method for
+//   each layout
+// - only parameters (and domain objects) are observed, so whatever changes the view is a
+//   parameter; the dialog's machine is named by its topic, which stays out of the route
+page MonitoringOverview(List<MonitoringMachine> machines, boolean listView, boolean detailsOpen,
+    String selectedTopic) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Monitoring Overview", size = "2rem", weight = "bold", height = "auto"),
+
+    layoutSwitch@GemRow(colGap = "8px", height = "fit-content", components = [
+      cardsButton@GemButton(label = "Cards", leftClick = showCards(), disabled = !listView),
+      rowsButton@GemButton(label = "Rows", leftClick = showRows(), disabled = listView)
+    ]),
+
+    entries@GemColumn(height = "fit-content", components = [
+      @guard(listView) {
+        rowList@GemColumn(rowGap = "6px", height = "fit-content", components = [
+          @iterate(MonitoringMachine rowMachine : getRowMachines()) {
+            rowEntry@GemButton(width = "100%", margin = "0", leftClick = openFromRow(rowMachine), content = [
+              rowName@GemText(value = rowMachine.displayName, weight = "bold", width = "32ch", height = "auto"),
+              rowState@StateBadge(machine = rowMachine)
+            ]);
+          }
+        ]);
+      } else {
+        cardGrid@GemRow(colGap = "12px", rowGap = "12px", wrap = "wrap", height = "fit-content", components = [
+          @iterate(MonitoringMachine cardMachine : getCardMachines()) {
+            cardEntry@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openFromCard(cardMachine), content = [
+              cardName@GemText(value = cardMachine.displayName, weight = "bold", height = "auto"),
+              cardState@StateBadge(machine = cardMachine)
+            ]);
+          }
+        ]);
+      }
+    ]),
+
+    detailsDialog@GemDialog(isOpen = detailsOpen, component = detailsPanel@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      selectedDetails@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selectedMachine : getSelection()) {
+          shownDetails@MachineDetails(machine = selectedMachine);
+        }
+      ]),
+      closeButton@GemButton(label = "Close", leftClick = closeDetails())
+    ]))
+  ]);
+}

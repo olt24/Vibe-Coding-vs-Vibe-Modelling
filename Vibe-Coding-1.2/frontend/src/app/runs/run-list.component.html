@@ -1,0 +1,62 @@
+<h1>Stored runs</h1>
+
+@if (data$ | async; as data) {
+  <app-load-status [failure]="data.failure" [loading]="!data.data" (retry)="retry.next()" />
+
+  @if (data.data; as page) {
+    @if (page.total === 0) {
+      <p class="empty">No runs are stored yet. <a routerLink="/simulation">Start one in the simulation view.</a></p>
+    } @else if (page.runs.length === 0) {
+      <p class="empty">This page has no runs. <a routerLink="/runs">Go to the first page.</a></p>
+    } @else {
+      <div class="scroll">
+        <table class="list">
+          <caption>Runs {{ data.first }}–{{ data.last }} of {{ page.total }}, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Started</th>
+              <th scope="col">Real duration</th>
+              <th scope="col" class="number">s</th>
+              <th scope="col" class="number">g (min)</th>
+              <th scope="col" class="number">Machines with m ≠ 1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (run of page.runs; track run.id) {
+              <tr [attr.data-run]="run.id" (click)="open(run, $event)">
+                <td>
+                  <a class="name" [routerLink]="['/runs', run.id]">{{ run.name }}</a>
+                  @if (marks[run.state]; as mark) {
+                    &ngsp;<span class="run-state" [attr.data-run-state]="run.state">{{ mark }}</span>
+                  }
+                </td>
+                <td class="started">{{ run.timeCreated | date: 'medium' }}</td>
+                <td class="duration">{{ realDuration(run.durationMillis) }}</td>
+                <td class="number speed">{{ run.speedMultiplier }}</td>
+                <td class="number interval">{{ run.packageGenerationInterval.toFixed(1) }}</td>
+                <td class="number adjusted">{{ run.adjustedMachines }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (data.pages > 1 && data.number <= data.pages) {
+      <nav class="pages" aria-label="Pages of the run list">
+        @if (data.number > 1) {
+          <a mat-stroked-button class="newer" routerLink="/runs" [queryParams]="pageQuery(data.number - 1)">
+            <i class="fa fa-angle-left" aria-hidden="true"></i> Newer runs
+          </a>
+        }
+        <span class="position">Page {{ data.number }} of {{ data.pages }}</span>
+        @if (data.number < data.pages) {
+          <a mat-stroked-button class="older" routerLink="/runs" [queryParams]="pageQuery(data.number + 1)">
+            Older runs <i class="fa fa-angle-right" aria-hidden="true"></i>
+          </a>
+        }
+      </nav>
+    }
+  }
+}

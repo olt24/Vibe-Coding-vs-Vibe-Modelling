@@ -1,0 +1,39 @@
+// Styling of the Simulation page. Colours come from the theme custom properties only; the error
+// colour has a fallback because the theme variable is not defined in every app shell.
+
+:host ::ng-deep {
+  .pageColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  .titleText {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .buttonRow {
+    column-gap: 0.5rem;
+  }
+
+  .runText {
+    font-weight: 600;
+  }
+
+  .statusText,
+  .statusText * {
+    color: var(--color-error, #b3261e);
+  }
+
+  // the same progress block as in the banner, in full size
+  .pageProgress .filledSegment,
+  .pageProgress .emptySegment {
+    width: 0.9rem !important;
+    height: 1.4rem !important;
+  }
+
+  .pageProgress gem-text {
+    font-size: 1.1rem;
+  }
+}

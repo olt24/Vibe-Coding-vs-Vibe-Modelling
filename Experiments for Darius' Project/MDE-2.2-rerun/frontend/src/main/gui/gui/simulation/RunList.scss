@@ -1,0 +1,25 @@
+:host {
+  /* column widths shared with the rows */
+  --run-columns: 5rem 6rem minmax(10rem, 1fr) 7rem 6rem 10.5rem 5rem 5.5rem;
+}
+
+:host ::ng-deep {
+  /* a narrow window scrolls the list instead of squeezing it */
+  .runTable {
+    overflow-x: auto;
+  }
+
+  .headerRow {
+    display: grid;
+    grid-template-columns: var(--run-columns);
+    column-gap: 12px;
+    padding: 6px 0;
+    border-bottom: 2px solid var(--app-border-color);
+    font-weight: bold;
+  }
+
+  /* a run that the filter hides takes no room */
+  .groupRows, .runPlace {
+    gap: 0;
+  }
+}

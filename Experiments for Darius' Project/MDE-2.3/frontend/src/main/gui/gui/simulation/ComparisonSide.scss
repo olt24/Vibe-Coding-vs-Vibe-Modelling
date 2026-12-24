@@ -1,0 +1,22 @@
+.sideBox {
+  flex: 0 0 auto;
+  padding: 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+}
+
+:host ::ng-deep .sideTitle,
+:host ::ng-deep .totalLabel,
+:host ::ng-deep .totalValue {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .sideTitle {
+  font-size: 1.25rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .totalLabel {
+  color: var(--dtps-color-muted);
+}

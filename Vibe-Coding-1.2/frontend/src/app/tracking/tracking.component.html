@@ -1,0 +1,95 @@
+<h1>Package tracking</h1>
+
+@if ((connection$ | async) === 'lost') {
+  <p class="connection lost" role="alert">
+    <i class="fa fa-chain-broken" aria-hidden="true"></i>
+    Connection to the backend lost. What is shown may be outdated. Reconnecting…
+  </p>
+}
+
+@if (data$ | async; as data) {
+  <div [class.outdated]="(connection$ | async) === 'lost'">
+    @switch (data.kind) {
+      @case ('unknown') {
+        <p class="state" role="status">
+          <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Connecting to the backend…
+        </p>
+      }
+      @case ('idle') {
+        <p class="state">
+          Package tracking is available while a run is active. No run is active.
+          <a routerLink="/simulation">Start one in the simulation view.</a>
+        </p>
+      }
+      @case ('active') {
+        <p class="state">Packages of run {{ data.runId }}.</p>
+        @if (data.tracking; as tracking) {
+          <dl class="statistics">
+            <div class="statistic">
+              <dt>Packages per colour</dt>
+              <dd class="colours">
+                @for (colour of colours; track colour) {
+                  <span class="colour-count" [attr.data-colour]="colour">
+                    <span class="package-swatch" aria-hidden="true"></span>
+                    {{ colour }} <strong>{{ tracking.packagesPerColour[colour] }}</strong>
+                  </span>
+                }
+              </dd>
+            </div>
+            <div class="statistic">
+              <dt>Average lead time (simulated)</dt>
+              <dd class="lead-time">
+                {{ tracking.averageLeadTimeSeconds === null ? '—' : tracking.averageLeadTimeSeconds.toFixed(1) + ' s' }}
+              </dd>
+            </div>
+            <div class="statistic">
+              <dt>Real throughput</dt>
+              <dd>
+                <span class="throughput">{{ tracking.realThroughput.toFixed(2) }} packages/h</span>
+                <!-- Early in a run this is far below the rate seen, so what it divides by is said. -->
+                <span class="note">over the whole duration T</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="scroll">
+            <table>
+              <caption>
+                @if (tracking.packages.length < data.created) {
+                  The latest {{ tracking.packages.length }} of {{ data.created }} packages created, newest first
+                } @else {
+                  All {{ data.created }} packages created, newest first
+                }
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Colour</th>
+                  <th scope="col">Machine</th>
+                  <th scope="col">Progress</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (each of tracking.packages; track each.id) {
+                  <tr [attr.data-package]="each.id">
+                    <td class="id">{{ each.id }}</td>
+                    <td class="colour" [attr.data-colour]="each.colour">
+                      <span class="package-swatch" aria-hidden="true"></span> {{ each.colour }}
+                    </td>
+                    <td class="machine">{{ each.machine }}</td>
+                    <td class="progress">
+                      <span class="bar" aria-hidden="true"><span [style.width.%]="each.progressPercent"></span></span>
+                      <span class="percent">{{ each.progressPercent.toFixed(1) }} %</span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="waiting" role="status">Waiting for its packages…</p>
+        }
+      }
+    }
+  </div>
+}

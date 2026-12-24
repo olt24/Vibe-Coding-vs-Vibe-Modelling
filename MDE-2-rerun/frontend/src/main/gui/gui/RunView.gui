@@ -1,0 +1,172 @@
+package gui;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.charts.GemBarChart;
+import mc.fenix.charts.GemLineChart;
+import mc.fenix.charts.GemBarChartTypes.GemBarChartData;
+import mc.fenix.charts.GemLineChartTypes.GemLineChartData;
+import mc.fenix.table.GemTable;
+import mc.fenix.table.GemTableHeader;
+import mc.fenix.table.GemTableHeaderCell;
+import mc.fenix.table.GemTableRow;
+import mc.fenix.input.GemCheckBoxInput;
+import gui.navigation.NavContainer;
+
+import Ftdt.SimulationRun;
+import Ftdt.MachineResult;
+
+// The parameters, results, table and charts of one stored run (ANA-3 to ANA-5), and suggestions
+// for better parameters (OPT-1, OPT-2, OPT-4, OPT-5). The run is loaded by the page itself, so
+// that an unknown ID can be reported.
+page RunView(
+  SimulationRun run,
+  ?boolean searched = false,
+  ?boolean fixG = false,
+  ?boolean fixSortingLine01 = false,
+  ?boolean fixVacuumGripper02 = false,
+  ?boolean fixConveyorBelt01 = false,
+  ?boolean fixVacuumGripper01 = false,
+  ?boolean fixMultiProcessing01 = false,
+  ?boolean fixHighBay01 = false,
+  ?int shownGoal = 0,
+  ?int suggestionLoads = 0
+) {
+  @NavContainer(content = [
+    @guard(isMissing(run, searched)) {
+      notFound@GemText(value = "Run not found");
+    },
+    @guard(isFound(run)) {
+      runDetails@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+        title@GemText(value = getTitle(run), size = "2rem"),
+        @guard(isStillRunning(run)) {
+          runningNotice@GemText(value = "This run is still running.");
+        },
+        parameterTitle@GemText(value = "Parameters", size = "1.25rem"),
+        parameterList@GemColumn(height = "auto", components = [
+          @iterate(String parameterLine : getParameterLines(run)) {
+            parameter@GemText(value = parameterLine);
+          }
+        ]),
+        suggestTitle@GemText(value = "Suggest parameters", size = "1.25rem"),
+        fixRow@GemRow(height = "auto", wrap = "wrap", colGap = "1.5rem", rowGap = "0.25rem", components = [
+          keepG@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkG@GemCheckBoxInput(checked = fixG),
+            labelG@GemText(value = "keep g fixed", width = "auto")
+          ]),
+          keepSortingLine01@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkSortingLine01@GemCheckBoxInput(checked = fixSortingLine01),
+            labelSortingLine01@GemText(value = "keep m of SortingLine01 fixed", width = "auto")
+          ]),
+          keepVacuumGripper02@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkVacuumGripper02@GemCheckBoxInput(checked = fixVacuumGripper02),
+            labelVacuumGripper02@GemText(value = "keep m of VacuumGripper02 fixed", width = "auto")
+          ]),
+          keepConveyorBelt01@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkConveyorBelt01@GemCheckBoxInput(checked = fixConveyorBelt01),
+            labelConveyorBelt01@GemText(value = "keep m of ConveyorBelt01 fixed", width = "auto")
+          ]),
+          keepVacuumGripper01@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkVacuumGripper01@GemCheckBoxInput(checked = fixVacuumGripper01),
+            labelVacuumGripper01@GemText(value = "keep m of VacuumGripper01 fixed", width = "auto")
+          ]),
+          keepMultiProcessing01@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkMultiProcessing01@GemCheckBoxInput(checked = fixMultiProcessing01),
+            labelMultiProcessing01@GemText(value = "keep m of MultiProcessing01 fixed", width = "auto")
+          ]),
+          keepHighBay01@GemRow(width = "auto", vAlign = "center", colGap = "0.5rem", components = [
+            checkHighBay01@GemCheckBoxInput(checked = fixHighBay01),
+            labelHighBay01@GemText(value = "keep m of HighBay01 fixed", width = "auto")
+          ])
+        ]),
+        suggestButton@GemButton(label = "Suggest parameters", width = "18rem", leftClick = requestSuggestions()),
+        @guard(hasSuggestions(suggestionLoads)) {
+          suggestionPanel@GemColumn(height = "auto", rowGap = "0.5rem", components = [
+            goalRow@GemRow(height = "auto", wrap = "wrap", colGap = "0.5rem", components = [
+              packagesButton@GemButton(label = "Most packages per hour", leftClick = showMostPackages()),
+              energyButton@GemButton(label = "Least energy per hour", leftClick = showLeastEnergy()),
+              perPackageButton@GemButton(label = "Least energy per package", leftClick = showLeastEnergyPerPackage())
+            ]),
+            goalText@GemText(value = getGoalText(shownGoal)),
+            @guard(hasFreeParameters(suggestionLoads)) {
+              suggestionTable@GemTable(headers = [
+                  @GemTableHeader(cells = [
+                    @GemTableHeaderCell(content = headParameter@GemText(value = "Parameter")),
+                    @GemTableHeaderCell(content = headCurrent@GemText(value = "current")),
+                    @GemTableHeaderCell(content = headSuggested@GemText(value = "suggested"))
+                  ])
+                ],
+                body = [
+                  @iterate(String free : getFreeParameters(suggestionLoads)) {
+                    @GemTableRow(cols = [
+                      cellFree@GemText(value = free),
+                      cellCurrent@GemText(value = getCurrentText(run, free)),
+                      cellSuggested@GemText(value = getSuggestedText(shownGoal, suggestionLoads, free))
+                    ]);
+                  }
+                ]
+              );
+            },
+            @guard(isEverythingFixed(suggestionLoads)) {
+              nothingText@GemText(value = "Everything is kept fixed: there is nothing to change.");
+            },
+            useButton@GemButton(label = "Use these values", width = "18rem", leftClick = useValues())
+          ]);
+        },
+        @guard(isFinished(run)) {
+          results@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+            resultTitle@GemText(value = "Results", size = "1.25rem"),
+            resultList@GemColumn(height = "auto", components = [
+              @iterate(String resultLine : getResultLines(run)) {
+                result@GemText(value = resultLine);
+              }
+            ]),
+            machineTitle@GemText(value = "Machines", size = "1.25rem"),
+            machineTable@GemTable(headers = [
+                @GemTableHeader(cells = [
+                  @GemTableHeaderCell(content = headMachine@GemText(value = "Machine")),
+                  @GemTableHeaderCell(content = headEnergy@GemText(value = "energy (Wh)")),
+                  @GemTableHeaderCell(content = headShare@GemText(value = "share (%)")),
+                  @GemTableHeaderCell(content = headPerPackage@GemText(value = "energy per package (Wh)")),
+                  @GemTableHeaderCell(content = headOverheating@GemText(value = "overheating events")),
+                  @GemTableHeaderCell(content = headSteps@GemText(value = "processedSteps"))
+                ])
+              ],
+              body = [
+                @iterate(MachineResult machine : getMachineRows(run)) {
+                  @GemTableRow(cols = [
+                    cellMachine@GemText(value = getMachineName(machine)),
+                    cellEnergy@GemText(value = getEnergyText(machine)),
+                    cellShare@GemText(value = getShareText(run, machine)),
+                    cellPerPackage@GemText(value = getPerPackageText(run, machine)),
+                    cellOverheating@GemText(value = getOverheatingText(machine)),
+                    cellSteps@GemText(value = getStepsText(machine))
+                  ]);
+                }
+              ]
+            ),
+            mostOverheated@GemText(value = getMostOverheatedText(run)),
+            chartTitle@GemText(value = "Charts", size = "1.25rem"),
+            chartRow@GemRow(height = "auto", wrap = "wrap", colGap = "1rem", rowGap = "1rem", components = [
+              overheatingCard@GemCard(title = "Overheating events per machine", width = "34rem", component =
+                overheatingChart@GemBarChart(data = getOverheatingData(run), minValue = 0, showConfig = false)),
+              perHourCard@GemCard(title = "Packages per simulated hour", width = "34rem", component =
+                perHourChart@GemBarChart(data = getPerHourData(run), minValue = 0, showConfig = false)),
+              throughputCard@GemCard(title = "Throughput (packages/h)", width = "34rem", component =
+                throughputChart@GemBarChart(data = getThroughputData(run), minValue = 0, showConfig = false)),
+              packageTimeCard@GemCard(title = "Time per package (min)", width = "34rem", component =
+                packageTimeChart@GemBarChart(data = getPackageTimeData(run), minValue = 0, showConfig = false)),
+              energyTimeCard@GemCard(title = "Total energy over simulated time (Wh)", width = "34rem", component =
+                energyTimeChart@GemLineChart(data = getEnergyTimeData(run), minValue = 0, showConfig = false)),
+              energyMachineCard@GemCard(title = "Energy per machine (Wh)", width = "34rem", component =
+                energyMachineChart@GemBarChart(data = getEnergyMachineData(run), minValue = 0, showConfig = false))
+            ])
+          ]);
+        }
+      ]);
+    }
+  ]);
+}

@@ -1,0 +1,10 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.basic.GemText;
+
+// Lets the user pick a file and reports its text. Template and behaviour are hand-written (TypeScript).
+component FileUploadButton(Event<String> fileRead) {
+  uploadHint@GemText(value = "Import configuration");
+}

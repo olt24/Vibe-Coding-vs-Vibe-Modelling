@@ -1,0 +1,29 @@
+:host ::ng-deep .lineGrid {
+  align-items: center;
+  justify-items: center;
+}
+
+:host ::ng-deep .sortingButton .gem-button,
+:host ::ng-deep .firstGripperButton .gem-button,
+:host ::ng-deep .beltButton .gem-button,
+:host ::ng-deep .secondGripperButton .gem-button,
+:host ::ng-deep .highBayButton .gem-button,
+:host ::ng-deep .multiProcessingButton .gem-button {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+:host ::ng-deep .lineGrid gem-icon {
+  width: auto;
+  height: auto;
+  color: var(--dtps-color-muted);
+}
+
+// a grid cell scrolls on overflow; the vertical arrows are a few pixels taller than their row
+:host ::ng-deep .verticalCell {
+  overflow: visible;
+}

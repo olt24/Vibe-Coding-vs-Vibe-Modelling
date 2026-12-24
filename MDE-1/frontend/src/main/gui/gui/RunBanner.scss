@@ -1,0 +1,34 @@
+:host ::ng-deep {
+  .runBanner {
+    padding: 6px 0;
+  }
+
+  .activeText {
+    font-weight: 600;
+    color: light-dark(#0b6bb5, #5aa9e6);
+  }
+
+  .endedText {
+    font-weight: 600;
+  }
+}
+
+:host ::ng-deep {
+  .offerCard {
+    position: fixed;
+    top: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 1rem;
+    border: 1px solid light-dark(#b8bdc5, #565c66);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2b2f35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .offerTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  replay:
+    build: ./replay
+    depends_on:
+      - broker
+    environment:
+      BROKER_URL: tcp://broker:1883
+      REPLAY_FILE: /data/simple_process.csv
+      REPLAY_PASSES: "0"
+    volumes:
+      - ./material:/data:ro

@@ -1,0 +1,58 @@
+HELP.md
+.gradle
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Local / secrets ###
+.env
+*.log
+.claude/settings.local.json
+
+### Large media (keep out of git) ###
+*.mp4
+
+### Gradle wrapper (not used; run `gradle`) ###
+gradlew
+gradlew.bat
+gradle/wrapper/
+
+### Frontend ###
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+frontend/test-results/
+frontend/playwright-report/
+.gitlab-ci-local/

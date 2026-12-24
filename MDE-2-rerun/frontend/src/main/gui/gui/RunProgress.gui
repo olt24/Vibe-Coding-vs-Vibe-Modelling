@@ -1,0 +1,18 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// How far the active run is (SIM-7): used by the banner of every page and, in full size, by the
+// simulation page. The bar is a track with a fill as wide as the part that is done.
+component RunProgress() {
+  progressBlock@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+    timeText@GemText(value = getTimeText()),
+    progressTrack@GemColumn(height = "auto", width = "100%", hAlign = "flex-start", components = [
+      progressFill@GemColumn(width = getFillWidth(), height = "0.75rem", components = [
+        fillSpace@GemText(value = "")
+      ])
+    ]),
+    countsText@GemText(value = getCountsText())
+  ]);
+}

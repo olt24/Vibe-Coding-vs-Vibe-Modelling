@@ -1,0 +1,38 @@
+// one fill per state value; the page's background colour is the contrast to it in light and dark mode
+$states: (
+  stopped: stopped,
+  running: running,
+  uninitializedIdle: uninitialized-idle,
+  initializedIdle: initialized-idle,
+  uninitializedActive: uninitialized-active,
+  initializedActive: initialized-active,
+  error: error
+);
+
+@each $instance, $state in $states {
+  :host ::ng-deep .#{$instance}Node {
+    min-width: 9rem;
+    min-height: 5.5rem;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.5rem;
+    background: var(--dtps-state-#{$state});
+    color: Canvas;
+  }
+
+  :host ::ng-deep .#{$instance}Name,
+  :host ::ng-deep .#{$instance}State {
+    width: auto !important;
+    height: auto !important;
+    text-align: center;
+    color: inherit;
+  }
+
+  :host ::ng-deep .#{$instance}Name {
+    font-size: 0.85rem;
+    font-weight: bold !important; // GemText writes an inline font-weight
+  }
+
+  :host ::ng-deep .#{$instance}State {
+    font-size: 0.65rem;
+  }
+}

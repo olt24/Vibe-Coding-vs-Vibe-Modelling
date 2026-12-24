@@ -1,0 +1,65 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations.configureEach {
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	runtimeOnly 'com.h2database:h2:2.1.214'
+	runtimeOnly 'org.slf4j:slf4j-simple:1.7.10'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform {
+		excludeTags 'broker'
+	}
+	// tests never connect to a broker unless they ask for it
+	systemProperty 'dtps.mqtt.enabled', 'false'
+	maxHeapSize = '1g'
+}
+
+// Needs a running broker (docker compose up -d broker, replay stopped), so it is not part of check or build.
+tasks.register('brokerTest', Test) {
+	description = 'Runs the tests against a real MQTT broker.'
+	group = 'verification'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'broker'
+	}
+	maxHeapSize = '1g'
+	outputs.upToDateWhen { false }
+	testLogging {
+		events 'passed', 'failed'
+		exceptionFormat 'full'
+	}
+}
+
+// The UI and the replay source are part of the one build.
+tasks.named('build') {
+	dependsOn ':frontend:build', ':replay:build'
+}

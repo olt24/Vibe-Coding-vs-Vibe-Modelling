@@ -1,0 +1,52 @@
+:host ::ng-deep {
+  .viewTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .parameterTitle,
+  .resultTitle,
+  .machineTitle {
+    font-weight: 600;
+    padding-top: 0.75rem;
+  }
+
+  .runningNote {
+    color: light-dark(#8a5a00, #ffcc66);
+  }
+
+  .notFound {
+    color: light-dark(#b00020, #ff8a80);
+    font-weight: 600;
+  }
+}
+
+:host ::ng-deep {
+  .mostOverheating {
+    font-weight: 600;
+    padding: 0.5rem 0;
+  }
+
+  .tableTitle,
+  .chartsTitle,
+  .overheatTitle,
+  .hourlyTitle,
+  .throughputTitle,
+  .timeTitle,
+  .energyTitle,
+  .machineEnergyTitle {
+    font-weight: 600;
+    padding-top: 0.75rem;
+  }
+}
+
+:host ::ng-deep {
+  .suggestTitle {
+    font-weight: 600;
+    padding-top: 0.75rem;
+  }
+
+  .goalInfo {
+    padding: 0.5rem 0;
+  }
+}

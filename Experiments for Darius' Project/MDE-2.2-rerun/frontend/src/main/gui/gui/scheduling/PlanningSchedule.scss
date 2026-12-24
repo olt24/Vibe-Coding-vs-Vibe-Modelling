@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  /* the same columns as the header */
+  .planningLine {
+    display: grid;
+    grid-template-columns: var(--planning-columns);
+    column-gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--app-border-color);
+  }
+
+  .planningLine > * {
+    overflow-wrap: anywhere;
+  }
+}

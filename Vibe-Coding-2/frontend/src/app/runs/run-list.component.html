@@ -1,0 +1,71 @@
+<h1>Stored runs</h1>
+<p>
+  <a mat-stroked-button routerLink="/runs/compare">
+    <i class="fa fa-columns" aria-hidden="true"></i>
+    Compare the latest three
+  </a>
+</p>
+@if (view$ | async; as view) {
+  @if (view.failed) {
+    <app-load-failed (again)="again$.next()" />
+  }
+  @if (view.data; as data) {
+    @if (data.total === 0) {
+      <p class="empty">No run is stored yet. You can start one in the <a routerLink="/simulation">simulation view</a>.</p>
+    } @else {
+      <p class="total">{{ data.total }} {{ data.total === 1 ? 'run' : 'runs' }}, newest first.</p>
+      @if (data.runs.length) {
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Started</th>
+                <th scope="col">Real duration</th>
+                <th scope="col">s</th>
+                <th scope="col">g</th>
+                <th scope="col">Machines with m ≠ 1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (run of data.runs; track run.id) {
+                <tr [attr.data-run]="run.id">
+                  <th scope="row">
+                    <a [routerLink]="['/runs', run.id]">{{ run.name }}</a>
+                    <app-run-state-mark [state]="run.state" />
+                  </th>
+                  <td>{{ run.timeStarted | date: timeFormat }}</td>
+                  <td>{{ durationText(run.durationMillis) }}</td>
+                  <td>{{ run.speedMultiplier }}</td>
+                  <td>{{ run.packageGenerationInterval.toFixed(1) }}</td>
+                  <td>{{ run.changedMultipliers }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="beyond">This page holds no run. <a routerLink="/runs">Go to the first page</a>.</p>
+      }
+      @if (view.pages > 1) {
+        <nav class="pager" aria-label="Pages">
+          @if (view.page > 1) {
+            <a mat-stroked-button class="newer" routerLink="/runs" [queryParams]="{ page: view.page - 1 }">Newer</a>
+          } @else {
+            <button mat-stroked-button type="button" class="newer" disabled>Newer</button>
+          }
+          <span class="position">Page {{ view.page }} of {{ view.pages }}</span>
+          @if (view.page < view.pages) {
+            <a mat-stroked-button class="older" routerLink="/runs" [queryParams]="{ page: view.page + 1 }">Older</a>
+          } @else {
+            <button mat-stroked-button type="button" class="older" disabled>Older</button>
+          }
+        </nav>
+      }
+    }
+  } @else if (!view.failed) {
+    <p>Loading the runs…</p>
+  }
+} @else {
+  <p>Loading the runs…</p>
+}

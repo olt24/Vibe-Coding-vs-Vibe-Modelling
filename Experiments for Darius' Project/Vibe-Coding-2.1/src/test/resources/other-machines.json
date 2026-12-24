@@ -1,0 +1,17 @@
+{
+  "baseTopic": "PLC/Island 1/",
+  "types": [
+    {
+      "type": "ConveyorBelt",
+      "co2PerEvent": 9.5,
+      "electricityKwhPerEvent": 0.001,
+      "instances": ["ConveyorBelt/ConveyorBelt02", "ConveyorBelt/ConveyorBelt01"]
+    },
+    {
+      "type": "HighBay",
+      "co2PerEvent": 1.4,
+      "electricityKwhPerEvent": 0.006,
+      "instances": ["HighBay/HighBay01"]
+    }
+  ]
+}

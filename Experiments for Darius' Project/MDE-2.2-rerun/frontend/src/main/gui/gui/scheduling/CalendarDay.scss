@@ -1,0 +1,12 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .dayBox {
+    min-height: 5rem;
+    padding: 4px;
+  }
+
+  .outsideNumber {
+    opacity: 0.45;
+  }
+}

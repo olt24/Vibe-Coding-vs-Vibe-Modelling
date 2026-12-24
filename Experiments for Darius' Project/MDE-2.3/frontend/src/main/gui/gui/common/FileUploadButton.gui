@@ -1,0 +1,8 @@
+package gui.common;
+
+import mc.fenix.basic.GemButton;
+
+// Lets the user pick a file and passes its text on. Browser file access is TypeScript (FileUploadButton.ts).
+component FileUploadButton(Event<String> fileRead) {
+  uploadButton@GemButton(label = "Import", leftClick = pickFile());
+}

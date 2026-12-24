@@ -1,0 +1,32 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// What a schedule holds, with the ways to edit and to delete it (SCH-4).
+component ScheduleDetails(Schedule schedule, Event<Void> edit, Event<Void> done) {
+  detailsBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+    detailsGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+      [ @GemText(value = "Description"), descriptionValue@GemText(value = schedule.description) ],
+      [ @GemText(value = "Machine"), machineValue@GemText(value = machineName(schedule.machine)) ],
+      [ @GemText(value = "Start"), startValue@GemText(value = start(schedule.startTime)) ],
+      [ @GemText(value = "Duration"), durationValue@GemText(value = duration(schedule.duration, schedule.durationUnit)) ],
+      [ @GemText(value = "Interval"), intervalValue@GemText(value = interval(schedule.repeatEvery, schedule.repeatUnit)) ],
+      [ @GemText(value = "Applied to monitoring"), appliedValue@GemText(value = yesNo(schedule.applyToMonitoring)) ]
+    ]),
+    @guard(isUnconfirmed(schedule.exactTimeSpecified)) {
+      timeHint@GemText(value = "The time of this schedule is not fixed yet. Edit it to set one.", height = "auto");
+    },
+    actionRow@GemRow(colGap = "12px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+      editButton@GemButton(label = "Edit", leftClick = edit),
+      deleteButton@GemButton(label = "Delete", leftClick = removeSchedule(schedule, done)),
+      closeButton@GemButton(label = "Close", leftClick = done)
+    ])
+  ]);
+}

@@ -1,0 +1,169 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'com.github.node-gradle.node' version '7.0.2'
+	id 'com.google.cloud.tools.jib' version '3.4.2'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+// Node is downloaded because neither developers nor the CI image need to provide it.
+node {
+	version = '20.18.0'
+	download = true
+	nodeProjectDir = file('frontend')
+	// A build installs exactly what the committed lock file says and never rewrites it.
+	npmInstallCommand = 'ci'
+}
+
+// The stack fixes SLF4J Simple 1.7.10, so Spring Boot's default logging is excluded.
+ext['slf4j.version'] = '1.7.10'
+
+configurations.configureEach {
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+// Browser tests live apart from the JUnit tests so that CI can leave them out. They
+// may use the classes of the unit tests, such as fixtures, but not their resources,
+// whose settings would then apply to the applications the browser tests start.
+sourceSets {
+	testApp {
+		compileClasspath += sourceSets.main.output + sourceSets.test.output.classesDirs
+		runtimeClasspath += sourceSets.main.output + sourceSets.test.output.classesDirs
+	}
+}
+
+configurations {
+	testAppImplementation.extendsFrom implementation, testImplementation
+	testAppRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.slf4j:slf4j-simple'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	implementation 'com.h2database:h2:2.1.214'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAppImplementation 'com.microsoft.playwright:playwright:1.44.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+	useJUnitPlatform()
+}
+
+tasks.named('test') {
+	// The acceptance test reads recording M-1, so a changed recording reruns the tests.
+	inputs.file('material/simple_process.csv').withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// ---- UI (frontend/) ----
+
+tasks.named('npmInstall') {
+	args = ['--no-audit', '--no-fund']
+}
+
+def frontendSources = files(
+		fileTree('frontend/src'),
+		'frontend/angular.json',
+		'frontend/package.json',
+		'frontend/package-lock.json',
+		'frontend/tsconfig.json')
+
+def frontendBuild = tasks.register('frontendBuild', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'build'
+	description = 'Builds the production UI.'
+	dependsOn 'npmInstall'
+	args = ['run', 'build']
+	environment = [NG_CLI_ANALYTICS: 'false']
+	inputs.files(frontendSources, 'frontend/tsconfig.app.json').withPathSensitivity(PathSensitivity.RELATIVE)
+	outputs.dir('frontend/dist/ftdt')
+}
+
+def frontendTest = tasks.register('frontendTest', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'verification'
+	description = 'Runs the Karma tests in headless Chrome.'
+	dependsOn 'npmInstall'
+	args = ['run', 'test:ci']
+	environment = [NG_CLI_ANALYTICS: 'false']
+	inputs.files(frontendSources, 'frontend/tsconfig.spec.json', 'frontend/karma.conf.js')
+			.withPathSensitivity(PathSensitivity.RELATIVE)
+	// Karma writes no result file, so a marker lets Gradle skip unchanged tests.
+	def marker = layout.buildDirectory.file('frontend-test/passed')
+	outputs.file(marker)
+	doLast {
+		marker.get().asFile.text = 'passed\n'
+	}
+}
+
+// The backend serves the UI from its own origin.
+tasks.named('processResources') {
+	dependsOn frontendBuild
+	from('frontend/dist/ftdt/browser') {
+		into 'static'
+	}
+}
+
+// ---- Browser tests (src/testApp) ----
+
+def testApp = tasks.register('testApp', Test) {
+	group = 'verification'
+	description = 'Runs the Playwright browser tests; each test starts the application itself.'
+	testClassesDirs = sourceSets.testApp.output.classesDirs
+	classpath = sourceSets.testApp.runtimeClasspath
+	shouldRunAfter tasks.named('test')
+}
+
+tasks.named('check') {
+	dependsOn frontendTest, testApp
+}
+
+// ---- Container images and deployment; none of this is part of `gradle build` ----
+
+// Images are built for the processor of the machine that runs Gradle; Jib's own default is amd64.
+ext.imageArchitecture = System.getProperty('os.arch') in ['aarch64', 'arm64'] ? 'arm64' : 'amd64'
+
+jib {
+	from {
+		image = 'eclipse-temurin:21-jre'
+		platforms {
+			platform {
+				os = 'linux'
+				architecture = project.ext.imageArchitecture
+			}
+		}
+	}
+	to {
+		image = 'ftdt-backend'
+	}
+	container {
+		// Named here so that Jib does not have to search the classes.
+		mainClass = 'com.SE.Vibe.Coding_Base.VibeCodingBaseApplication'
+		ports = ['8080']
+	}
+}
+
+tasks.register('composeUp', Exec) {
+	group = 'deployment'
+	description = 'Builds both images and starts the whole system with Docker Compose.'
+	dependsOn 'jibDockerBuild', ':replay:jibDockerBuild'
+	workingDir = rootDir
+	commandLine 'docker', 'compose', 'up', '-d'
+}

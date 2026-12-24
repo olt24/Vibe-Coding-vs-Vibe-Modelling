@@ -1,0 +1,16 @@
+.form {
+  flex: 0 0 auto;
+  padding: 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+}
+
+:host ::ng-deep .formTitle {
+  height: auto !important;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .formError {
+  height: auto !important;
+  color: var(--dtps-health-low);
+}

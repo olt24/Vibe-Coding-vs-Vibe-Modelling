@@ -1,0 +1,10 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.basic.GemText;
+
+// Offers a text as a file to download. Template and behaviour are hand-written (TypeScript).
+component FileDownloadButton(String fileName, String content, String label) {
+  downloadName@GemText(value = fileName);
+}

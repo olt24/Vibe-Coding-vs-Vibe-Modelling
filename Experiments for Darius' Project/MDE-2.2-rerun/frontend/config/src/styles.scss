@@ -1,0 +1,131 @@
+/* Global stylesheet: MontiGem central theme and application-wide rules. */
+@import "../node_modules/@umlp/theme/src/main/gui/mc/fenix/theme/theme";
+
+@include montigem-theme();
+
+/*
+ * The theme of this MontiGem version has no colour properties and no dark mode, so the
+ * application declares its own, each with a light and a dark value.
+ */
+:root {
+  color-scheme: light dark;
+
+  --app-page-color: light-dark(#ffffff, #1b1c1e);
+  --app-surface-color: light-dark(#ffffff, #27292c);
+  --app-hover-color: light-dark(#eef0f2, #34373b);
+  --app-text-color: light-dark(#222222, #ececec);
+  --app-border-color: light-dark(#d0d0cb, #565b62);
+
+  /* one colour per machine state */
+  --state-stopped: light-dark(#555b63, #b9bfc7);
+  --state-running: light-dark(#1b7a2f, #6fdc86);
+  --state-uninitialized-idle: light-dark(#8a5a00, #ffc35c);
+  --state-initialized-idle: light-dark(#0059a8, #80beff);
+  --state-uninitialized-active: light-dark(#7a2e9e, #dba6f7);
+  --state-initialized-active: light-dark(#006e78, #63d8e0);
+  --state-error: light-dark(#b3261e, #ff8f85);
+
+  /* one colour per machine in schedules, by schedule key */
+  --key-sortingLine: light-dark(#0059a8, #80beff);
+  --key-vacuumGripper1: light-dark(#7a2e9e, #dba6f7);
+  --key-conveyorBelt: light-dark(#1b7a2f, #6fdc86);
+  --key-vacuumGripper2: light-dark(#a8386b, #ff9ec4);
+  --key-multiProcessing: light-dark(#b34700, #ffac70);
+  --key-highBay: light-dark(#006e78, #63d8e0);
+
+  /* the bands of the health score */
+  --health-good: light-dark(#1b7a2f, #6fdc86);
+  --health-fair: light-dark(#8a5a00, #ffc35c);
+  --health-poor: light-dark(#b3261e, #ff8f85);
+}
+
+body {
+  margin: 0;
+  background-color: var(--app-page-color);
+  color: var(--app-text-color);
+}
+
+.viewHeading, .viewHeading * {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* colours of the theme's components, for both colour schemes */
+.gem-nav-item {
+  background: var(--app-surface-color);
+  color: var(--app-text-color);
+  border-color: var(--app-border-color);
+}
+
+.gem-nav-item-active, .gem-nav-item:hover {
+  background: var(--app-hover-color);
+}
+
+.gem-card .gem-card-header, .gem-card .gem-card-body {
+  background-color: var(--app-surface-color);
+  color: var(--app-text-color);
+}
+
+/*
+ * The theme's inputs, for both colour schemes. Its component styles fix literal colours with several
+ * attribute selectors; :not(#theme) matches everything and lifts these rules above them.
+ */
+.gem-label-text-input:not(#theme), .gem-label-checkbox:not(#theme) {
+  color: var(--app-text-color);
+}
+
+.gem-text-input:not(#theme), .gem-dropdown-input:not(#theme), .gem-dropdown-content:not(#theme),
+.gem-dropdown-option:not(#theme) {
+  background-color: var(--app-surface-color);
+  color: var(--app-text-color);
+  border-color: var(--app-border-color);
+}
+
+.gem-dropdown-option:not(#theme):hover {
+  background-color: var(--app-hover-color);
+}
+
+/* a view may be narrower than its widest content, which then scrolls by itself */
+.viewContent {
+  min-width: 0;
+}
+
+/* the details and the editor of a schedule */
+.cdk-overlay-container .scheduleDialogBody {
+  background-color: var(--app-surface-color);
+  color: var(--app-text-color);
+  border: 1px solid var(--app-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  /* GemColumn sets its own width inline, so the overlay is widened through the minimum */
+  min-width: min(44rem, 92vw);
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* the details of a run, in a dialog like the details of a machine */
+.cdk-overlay-container .runDialogBody {
+  background-color: var(--app-surface-color);
+  color: var(--app-text-color);
+  border: 1px solid var(--app-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  /* GemColumn sets its own width inline, so the overlay is widened through the minimum */
+  min-width: min(44rem, 92vw);
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* GemDialog renders its content in an overlay on the body, outside every component */
+.cdk-overlay-container .dialogBody {
+  background-color: var(--app-surface-color);
+  color: var(--app-text-color);
+  border: 1px solid var(--app-border-color);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 24rem;
+  max-height: 90vh;
+  overflow: auto;
+}

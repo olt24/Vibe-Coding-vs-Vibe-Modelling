@@ -1,0 +1,4 @@
+rootProject.name = 'Vibe-Coding-Base'
+
+// The replay source is a separate program: FT-DT itself must never publish (PLAN.md CON-3).
+include 'replay'

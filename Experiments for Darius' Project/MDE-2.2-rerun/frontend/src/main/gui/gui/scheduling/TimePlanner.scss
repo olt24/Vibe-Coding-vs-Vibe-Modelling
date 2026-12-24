@@ -1,0 +1,51 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host {
+  /* column widths shared with the rows */
+  --planning-columns: minmax(10rem, 1fr) 13rem 10rem 7rem 8rem 6rem;
+}
+
+:host ::ng-deep {
+  /* this version of the chart only draws areas; without the fill it is the line chart wanted */
+  .timelineChart .apexcharts-area {
+    fill: transparent !important;
+    fill-opacity: 0 !important;
+  }
+
+  /* the chart writes its axes in a fixed dark grey */
+  .timelineChart .apexcharts-xaxis-label, .timelineChart .apexcharts-yaxis-label {
+    fill: var(--app-text-color) !important;
+  }
+
+  .bestHourText, .secondHourText {
+    align-self: center;
+  }
+
+  .draftBox {
+    padding: 8px;
+    border: 1px dashed var(--app-border-color);
+    border-radius: 6px;
+  }
+
+  /* the text component sets its weight inline */
+  .draftText {
+    font-weight: bold !important;
+  }
+
+  /* a narrow window scrolls the table instead of squeezing it */
+  .planningTable {
+    overflow-x: auto;
+  }
+
+  .planningHeader {
+    display: grid;
+    grid-template-columns: var(--planning-columns);
+    column-gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--app-border-color);
+  }
+
+  .planningHeader > * {
+    font-weight: bold !important;
+  }
+}

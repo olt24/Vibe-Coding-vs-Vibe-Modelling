@@ -1,0 +1,28 @@
+package gui;
+
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+
+// The progress of the active run (SRS SIM-7): simulated time, percentage, a growing bar, package
+// figures and overheating events, all read from the synchronised SimulationService singleton.
+// The banner and the Simulation page use one instance each, with different instance names, so
+// that their stylesheets can make the block compact or full size.
+component RunProgress(SimulationService simulationService) {
+  progressColumn@GemColumn(height = "fit-content", components = [
+    timeText@GemText(value = getTimeText()),
+    percentText@GemText(value = getPercentText()),
+    barRow@GemRow(height = "fit-content", components = [
+      @iterate(String segment : getBarSegments()) {
+        @guard(isFilled(segment)) {
+          filledSegment@GemColumn(components = []);
+        } else {
+          emptySegment@GemColumn(components = []);
+        }
+      }
+    ]),
+    packagesText@GemText(value = getPackagesText()),
+    overheatingText@GemText(value = getOverheatingText())
+  ]);
+}

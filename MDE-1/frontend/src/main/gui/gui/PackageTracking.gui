@@ -1,0 +1,41 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import Ftdt.SimPackage;
+import Ftdt.SimulationService;
+
+component PackageTracking(List<SimPackage> simPackages,
+    SimulationService simulationService) {
+  tracking@GemColumn(height = "fit-content", components = [
+    trackingTitle@GemText(value = "Package tracking"),
+    trackingHint@GemColumn(height = "fit-content", components = [
+      @guard(isTrackingIdle(simulationService)) {
+        noRunHint@GemText(value = "No run active");
+      }
+    ]),
+    trackingActive@GemColumn(height = "fit-content", components = [
+      @guard(isTrackingActive(simulationService)) {
+        colourSummary@GemText(value = colourInfo(simulationService));
+        statisticsSummary@GemText(value = statisticsInfo(simulationService));
+        headerRow@GemRow(height = "fit-content", components = [
+          headerId@GemText(width = "8ch", value = "ID"),
+          headerColour@GemText(width = "10ch", value = "Colour"),
+          headerMachine@GemText(width = "20ch", value = "Machine"),
+          headerProgress@GemText(width = "18ch", value = "Progress")
+        ]);
+        rowList@GemColumn(height = "fit-content", components = [
+          @iterate(SimPackage simPackage : newestFirst(simPackages)) {
+            packageRow@GemRow(height = "fit-content", components = [
+              rowId@GemText(width = "8ch", value = idText(simPackage)),
+              rowColour@GemText(width = "10ch", value = colourText(simPackage)),
+              rowMachine@GemText(width = "20ch", value = machineText(simPackage)),
+              rowProgress@GemText(width = "18ch", value = progressInfo(simPackage))
+            ]);
+          }
+        ]);
+      }
+    ])
+  ]);
+}

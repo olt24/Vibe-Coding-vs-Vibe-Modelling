@@ -1,0 +1,16 @@
+/* the whole entry is the button that opens the details */
+:host ::ng-deep {
+  .rowEntry .gem-button, .cardEntry .gem-button {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--app-border-color);
+    border-radius: 8px;
+    background-color: var(--app-surface-color);
+    color: var(--app-text-color);
+    cursor: pointer;
+  }
+
+  .rowEntry .gem-button:hover:enabled, .cardEntry .gem-button:hover:enabled {
+    background-color: var(--app-hover-color);
+  }
+}

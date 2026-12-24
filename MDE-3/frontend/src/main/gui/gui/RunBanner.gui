@@ -1,0 +1,40 @@
+package gui;
+
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// Shown by NavContainer on every page (SRS SIM-7): while a run is active it says so and shows
+// its progress; when a run has ended it says which one and can be dismissed, with a button that
+// opens its results (SIM-10). When a run ends while the page is open, a dialog offers the same
+// once: its state is computed by overriding the generated getter and setter of resultsDialogOpen.
+component RunBanner(SimulationService simulationService, long dismissedRunId = 0L, ?boolean resultsDialogOpen = false) {
+  bannerColumn@GemColumn(height = "fit-content", components = [
+    @guard(isActive()) {
+      activeBanner@GemColumn(height = "fit-content", components = [
+        activeText@GemText(value = getActiveText()),
+        bannerProgress@RunProgress(simulationService = simulationService)
+      ]);
+    },
+    @guard(isEndedMessageShown()) {
+      endedBanner@GemRow(height = "fit-content", components = [
+        endedText@GemText(value = getEndedText()),
+        @guard(isOpenResultsAvailable()) {
+          openResultsButton@GemButton(label = "Open results", leftClick = openResults());
+        },
+        dismissButton@GemButton(label = "Dismiss", leftClick = dismiss())
+      ]);
+    },
+    resultsDialog@GemDialog(isOpen = resultsDialogOpen, component = @GemCard(title = "Run finished", component = @GemColumn(height = "fit-content", components = [
+      dialogText@GemText(value = getDialogText()),
+      dialogButtons@GemRow(height = "fit-content", components = [
+        dialogOpenButton@GemButton(label = "Open results", leftClick = openResultsFromDialog()),
+        dialogCloseButton@GemButton(label = "Not now", leftClick = closeDialog())
+      ])
+    ])))
+  ]);
+}

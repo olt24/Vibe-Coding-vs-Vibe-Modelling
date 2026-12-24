@@ -1,0 +1,72 @@
+// The replay source of recording M-1: plain Java and Paho, a program of its own.
+// The backend must not depend on it, as FT-DT never publishes to the line.
+plugins {
+	id 'java'
+	id 'application'
+	// The version comes from the root project.
+	id 'com.google.cloud.tools.jib'
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	testImplementation platform('org.junit:junit-bom:5.8.2')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+	mainClass = 'com.SE.Vibe.Coding_Base.replay.ReplayMain'
+}
+
+jib {
+	from {
+		image = 'eclipse-temurin:21-jre'
+		platforms {
+			platform {
+				os = 'linux'
+				architecture = rootProject.ext.imageArchitecture
+			}
+		}
+	}
+	to {
+		image = 'ftdt-replay'
+	}
+	container {
+		mainClass = application.mainClass.get()
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	def recording = rootProject.file('material/simple_process.csv')
+	// The tests read the real recording, so a changed recording reruns them.
+	inputs.file(recording).withPathSensitivity(PathSensitivity.RELATIVE)
+	systemProperty 'recording', recording.absolutePath
+}
+
+// The load generator of SRS PER-1, for a running system; `gradle build` never runs it:
+//   gradle :replay:loadTest -PbrokerUrl=tcp://localhost:1883 -Prate=500 -Pseconds=600
+// It publishes, so it must never be given the broker of the physical line.
+tasks.register('loadTest', JavaExec) {
+	group = 'verification'
+	description = 'Publishes the lines of M-1 to a broker at a fixed rate.'
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.SE.Vibe.Coding_Base.replay.LoadTestMain'
+	// An empty argument stands for the default, which the program holds.
+	args(['brokerUrl', 'rate', 'seconds'].collect { providers.gradleProperty(it).getOrElse('') })
+	args(rootProject.file('material/simple_process.csv').absolutePath)
+}

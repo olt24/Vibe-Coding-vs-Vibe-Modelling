@@ -1,0 +1,32 @@
+// The progress block. Its size comes from the instance that uses it (banner or Simulation page);
+// the bar segments are styled here with theme custom properties.
+
+:host ::ng-deep {
+  .progressColumn {
+    row-gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .barRow {
+    column-gap: 1px;
+    flex-wrap: nowrap;
+  }
+
+  // gem-column writes its default width and height as inline styles on its host, so the size
+  // of the segments needs !important
+  .filledSegment,
+  .emptySegment {
+    width: 0.5rem !important;
+    height: 1rem !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .filledSegment {
+    background-color: var(--color-primary, #00549f);
+  }
+
+  .emptySegment {
+    background-color: var(--color-border, #d0d4d9);
+  }
+}

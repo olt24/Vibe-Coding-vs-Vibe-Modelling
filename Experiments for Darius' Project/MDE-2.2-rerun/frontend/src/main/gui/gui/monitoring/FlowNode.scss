@@ -1,0 +1,50 @@
+:host ::ng-deep {
+  /* the instance the state badge selected names the colour of the place */
+  .flowNode:has(.stateStopped) { --node-colour: var(--state-stopped); }
+  .flowNode:has(.stateRunning) { --node-colour: var(--state-running); }
+  .flowNode:has(.stateUninitializedIdle) { --node-colour: var(--state-uninitialized-idle); }
+  .flowNode:has(.stateInitializedIdle) { --node-colour: var(--state-initialized-idle); }
+  .flowNode:has(.stateUninitializedActive) { --node-colour: var(--state-uninitialized-active); }
+  .flowNode:has(.stateInitializedActive) { --node-colour: var(--state-initialized-active); }
+  .flowNode:has(.stateError) { --node-colour: var(--state-error); }
+
+  /* GemButton sets a margin of 0.5ch inline on its host; leave that room so the border stays
+     inside the grid cell */
+  .flowNode {
+    box-sizing: border-box;
+    padding-right: 1ch;
+  }
+
+  .flowNode .cardEntry .gem-button, .flowNode .cardEntry .gem-button:hover:enabled {
+    min-width: 0;
+    margin: 0;
+    border: 4px solid var(--node-colour);
+    background-color: color-mix(in srgb, var(--node-colour) 22%, var(--app-surface-color));
+    overflow-wrap: anywhere;
+  }
+
+  /* narrow nodes: small enough that the longest name and state stay unbroken */
+  .flowNode .cardEntry .gem-button {
+    padding: 12px 2px;
+  }
+
+  .flowNode .cardName, .flowNode .cardName * {
+    font-size: 0.75rem;
+  }
+
+  .flowNode .badge [class^="state"] {
+    padding: 2px 4px;
+    font-size: 0.65rem;
+  }
+
+  .flowNode .cardEntry .gem-button:hover:enabled {
+    filter: brightness(1.08);
+  }
+
+  .missingMachine {
+    border: 2px dashed var(--app-border-color);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+}

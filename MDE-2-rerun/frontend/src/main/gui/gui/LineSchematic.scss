@@ -1,0 +1,93 @@
+/* The state colours: taken from the theme where it names them, with a value of their own for themes
+   (such as the installed one) that do not. */
+:host {
+  display: block;
+  --line-idle: var(--text-muted, #6b7280);
+  --line-running: var(--color-success, #2e7d32);
+  --line-overheated: var(--color-error, #c62828);
+}
+
+:host ::ng-deep {
+  .idleBox,
+  .runningBox,
+  .overheatedBox {
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--text-on-primary, #fff);
+  }
+
+  .idleBox {
+    background-color: var(--line-idle);
+  }
+
+  .runningBox {
+    background-color: var(--line-running);
+  }
+
+  .overheatedBox {
+    background-color: var(--line-overheated);
+  }
+
+  /* the marker of the package a machine holds, in the corner of its box */
+  .boxFrame {
+    position: relative;
+    overflow: visible !important;
+  }
+
+  /* as high as its text; a text component would otherwise fill the whole box */
+  .markerRed,
+  .markerBlue,
+  .markerWhite {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    height: auto !important;
+    padding: 0 0.35rem;
+    border: 2px solid #fff;
+    border-radius: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  /* the colours of the packages are those of the real ones, whatever the theme */
+  .markerRed {
+    background-color: #b71c1c;
+    color: #fff;
+  }
+
+  .markerBlue {
+    background-color: #0d47a1;
+    color: #fff;
+  }
+
+  .markerWhite {
+    border-color: #111;
+    background-color: #fff;
+    color: #111;
+  }
+
+  /* the title and the entries stay together at the top, however high the line beside them is */
+  .legend {
+    align-self: flex-start;
+    height: auto !important;
+    justify-content: flex-start !important;
+  }
+
+  .legendList {
+    flex: 0 0 auto !important;
+  }
+
+  /* arrows sit in the middle of their cells */
+  .edgeE1,
+  .edgeE2,
+  .edgeE3,
+  .edgeE4E5,
+  .edgeE6 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 1.5rem;
+  }
+}

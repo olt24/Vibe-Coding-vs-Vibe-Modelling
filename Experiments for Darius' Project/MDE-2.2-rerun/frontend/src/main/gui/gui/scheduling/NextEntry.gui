@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// One confirmed schedule with its next occurrence.
+component NextEntry(Schedule schedule, int ticks) {
+  nextBox@GemColumn(rowGap = "2px", height = "fit-content", components = [
+    nextMachine@GemText(value = machineName(schedule.machine), height = "auto"),
+    nextDuration@GemText(value = duration(schedule.duration, schedule.durationUnit), height = "auto"),
+    nextTime@GemText(value = upcoming(schedule.startTime, schedule.repeatEvery, schedule.repeatUnit, ticks), height = "auto")
+  ]);
+}

@@ -1,0 +1,15 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.MonitoringSortingLine;
+
+component SortingLineDetails(MonitoringSortingLine sortingLine) {
+  typeGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+    [ @GemText(value = "Conveyor running"), conveyorRunningValue@GemText(value = yesNo(sortingLine.conveyorRunning)) ],
+    [ @GemText(value = "Compressor running"), compressorRunningValue@GemText(value = yesNo(sortingLine.compressorRunning)) ],
+    [ @GemText(value = "Red ejector active"), redEjectorValue@GemText(value = yesNo(sortingLine.actRedEjector)) ]
+  ]);
+}

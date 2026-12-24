@@ -1,0 +1,64 @@
+# The whole system on one host. Start it with "gradle composeUp", which builds the two ftdt images
+# first; stop it with "docker compose down". For a trusted local network only: nothing needs a login.
+#
+# No project name is set, so Compose uses the directory name; volumes of other projects are not touched.
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    # The broker keeps nothing. The image declares these two as volumes; without this, every new
+    # broker container would leave two anonymous volumes behind.
+    tmpfs:
+      - /mosquitto/data
+      - /mosquitto/log
+    restart: unless-stopped
+
+  backend:
+    image: ftdt-backend:vibe-coding-3
+    # Built locally; never fetch an image of this name from a public registry.
+    pull_policy: never
+    ports:
+      - "8080:8080"
+    environment:
+      # The bundled broker, unless these are set in the shell or in .env.
+      FTDT_MQTT_URL: ${FTDT_MQTT_URL:-tcp://mosquitto:1883}
+      FTDT_MQTT_USERNAME: ${FTDT_MQTT_USERNAME:-}
+      FTDT_MQTT_PASSWORD: ${FTDT_MQTT_PASSWORD:-}
+      FTDT_DB_URL: jdbc:h2:file:/data/ftdt;DB_CLOSE_ON_EXIT=FALSE
+      # For testing: a whole number makes the random draws repeatable. Empty, they are random.
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+    volumes:
+      # The database. It survives "docker compose down"; "down -v" deletes it.
+      - ftdt-data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+    # At "docker compose down" or "stop", an active simulation run is ended and stored first; for a long
+    # run that can take longer than the 10 s Docker allows by default.
+    stop_grace_period: 60s
+
+  replay:
+    image: ftdt-replay:vibe-coding-3
+    pull_policy: never
+    # Runs only with this profile, which .env enables.
+    profiles:
+      - replay
+    environment:
+      # Fixed on purpose: the replay must never publish to the line's broker.
+      REPLAY_BROKER_URL: tcp://mosquitto:1883
+      REPLAY_FILE: /replay/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-1000000}
+    volumes:
+      - ./material/simple_process.csv:/replay/simple_process.csv:ro
+    depends_on:
+      - mosquitto
+    # Not restarted after its last repetition, which ends with exit code 0.
+    restart: on-failure
+
+# Without a project name, the volume is named after the directory, for example vibe-coding-3_ftdt-data.
+volumes:
+  ftdt-data:

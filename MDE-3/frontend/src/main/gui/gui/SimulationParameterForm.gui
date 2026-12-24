@@ -1,0 +1,40 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemTextInput;
+
+// The run parameters of SRS Table 3.2 as text entries. The entries are two-way bound to the
+// page that uses the form; their defaults are the initial values, so another page can prefill
+// the form by passing other strings.
+component SimulationParameterForm(?String daysEntry = "0", ?String hoursEntry = "2", ?String minutesEntry = "30", ?String speedEntry = "2", ?String intervalEntry = "1.0", ?String sortingLine01Entry = "1.0", ?String vacuumGripper02Entry = "1.0", ?String conveyorBelt01Entry = "1.0", ?String vacuumGripper01Entry = "1.0", ?String multiProcessing01Entry = "1.0", ?String highBay01Entry = "1.0") {
+  formColumn@GemColumn(height = "fit-content", components = [
+    timeRow@GemRow(height = "fit-content", components = [
+      daysInput@GemTextInput(labelText = "Days (0 to 365)", entry = daysEntry),
+      hoursInput@GemTextInput(labelText = "Hours (0 to 23)", entry = hoursEntry),
+      minutesInput@GemTextInput(labelText = "Minutes (0 to 59)", entry = minutesEntry)
+    ]),
+    runRow@GemRow(height = "fit-content", components = [
+      speedInput@GemTextInput(labelText = "Speed multiplier s (1 to 500)", entry = speedEntry),
+      intervalInput@GemTextInput(labelText = "Package generation interval g in minutes (1.0 to 5.0)", entry = intervalEntry)
+    ]),
+    multiplierRow@GemRow(height = "fit-content", wrap = "wrap", components = [
+      sortingLine01Input@GemTextInput(labelText = "SortingLine01 multiplier m (0.5 to 2.0)", entry = sortingLine01Entry),
+      vacuumGripper02Input@GemTextInput(labelText = "VacuumGripper02 multiplier m (0.5 to 2.0)", entry = vacuumGripper02Entry),
+      conveyorBelt01Input@GemTextInput(labelText = "ConveyorBelt01 multiplier m (0.5 to 2.0)", entry = conveyorBelt01Entry),
+      vacuumGripper01Input@GemTextInput(labelText = "VacuumGripper01 multiplier m (0.5 to 2.0)", entry = vacuumGripper01Entry),
+      multiProcessing01Input@GemTextInput(labelText = "MultiProcessing01 multiplier m (0.5 to 2.0)", entry = multiProcessing01Entry),
+      highBay01Input@GemTextInput(labelText = "HighBay01 multiplier m (0.5 to 2.0)", entry = highBay01Entry)
+    ]),
+    durationText@GemText(value = getDurationLine()),
+    realDurationText@GemText(value = getRealDurationLine()),
+    errorRow@GemColumn(height = "fit-content", components = [
+      @guard(hasError()) {
+        errorText@GemText(value = getErrorText());
+      }
+    ]),
+    restoreButton@GemButton(label = "Restore defaults", leftClick = restoreDefaults())
+  ]);
+}

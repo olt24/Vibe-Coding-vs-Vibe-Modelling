@@ -1,0 +1,20 @@
+:host ::ng-deep {
+  .stripHeading *, .previewHeading * {
+    font-size: 1.3rem;
+  }
+
+  .strip .stripItem {
+    flex: 0 0 14rem;
+  }
+
+  .preview, .overviewLink {
+    display: block;
+    max-width: 32rem;
+  }
+
+  .previewRow {
+    padding: 8px 12px;
+    border: 1px solid var(--app-border-color);
+    border-radius: 8px;
+  }
+}

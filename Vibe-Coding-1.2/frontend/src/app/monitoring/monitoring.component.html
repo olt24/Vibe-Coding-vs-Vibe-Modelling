@@ -1,0 +1,39 @@
+<h1>Monitoring</h1>
+
+@if (data$ | async; as data) {
+  <!-- Which twins are shown is said at all times. -->
+  <p class="source" role="status" [attr.data-source]="data.runId === null ? 'live' : 'simulated'">
+    @if (data.runId === null) {
+      <i class="fa fa-rss" aria-hidden="true"></i>
+      Showing <strong>live twins</strong>: the current state of the production line.
+    } @else {
+      <i class="fa fa-flask" aria-hidden="true"></i>
+      Showing <strong>simulated twins</strong> of run {{ data.runId }}: the simulation, not the real line.
+    }
+  </p>
+
+  @if (connection$ | async; as connection) {
+    @if (connection === 'connecting') {
+      <p class="connection" role="status">
+        <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Connecting to the backend…
+      </p>
+    } @else if (connection === 'lost') {
+      <p class="connection lost" role="alert">
+        <i class="fa fa-chain-broken" aria-hidden="true"></i>
+        Connection to the backend lost. The values shown may be outdated. Reconnecting…
+      </p>
+    }
+
+    <div class="live-data" [class.outdated]="connection === 'lost'">
+      @if (data.twins.length) {
+        <app-line-schematic class="schematic" [twins]="data.twins" [packages]="data.packages" />
+      }
+      <div class="cards">
+        @for (twin of data.twins; track twin.machineName) {
+          <app-machine-card [twin]="twin" [samples]="data.activity.get(twin.machineName) ?? noSamples"
+                            (details)="openDetails($event)" />
+        }
+      </div>
+    </div>
+  }
+}

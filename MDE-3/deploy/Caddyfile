@@ -1,0 +1,35 @@
+# Web server of the FT-DT frontend.
+# UMLP_DEPLOYED_DOMAIN is the site address. With a scheme (http://...) Caddy does not ask for a
+# certificate; a bare host name makes Caddy provision TLS (see the montigem-deployment skill).
+
+{$UMLP_DEPLOYED_DOMAIN:http://localhost} {
+
+  # REST and WebSocket traffic of the application goes to the backend container
+  handle /umlp/api/* {
+    reverse_proxy backend:8081
+  }
+
+  handle {
+    root * /srv
+
+    encode gzip zstd
+
+    @cachedFiles {
+      path *.jpg *.jpeg *.png *.svg *.gif *.ico *.mp4 *.css *.js
+    }
+    header @cachedFiles Cache-Control "private, max-age=3600, must-revalidate"
+
+    @notCachedFiles {
+      not path *.jpg *.jpeg *.png *.svg *.gif *.ico *.mp4 *.css *.js
+    }
+    header @notCachedFiles Cache-Control "no-cache"
+
+    header {
+      -Last-Modified
+    }
+
+    # serve static files, otherwise the single page application
+    try_files {path} /index.html
+    file_server
+  }
+}

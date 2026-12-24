@@ -1,0 +1,51 @@
+package gui.monitoring;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// One machine of the flow, filled with the colour of its state (MON-4). One guard per state, because
+// the instance name is the only CSS class a component can carry.
+component FlowNode(String machineName, String state) {
+  @guard(isStopped(state)) {
+    stoppedNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      stoppedName@GemText(value = machineName),
+      stoppedState@GemText(value = state)
+    ]);
+  }
+  @guard(isRunning(state)) {
+    runningNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      runningName@GemText(value = machineName),
+      runningState@GemText(value = state)
+    ]);
+  }
+  @guard(isUninitializedIdle(state)) {
+    uninitializedIdleNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      uninitializedIdleName@GemText(value = machineName),
+      uninitializedIdleState@GemText(value = state)
+    ]);
+  }
+  @guard(isInitializedIdle(state)) {
+    initializedIdleNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      initializedIdleName@GemText(value = machineName),
+      initializedIdleState@GemText(value = state)
+    ]);
+  }
+  @guard(isUninitializedActive(state)) {
+    uninitializedActiveNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      uninitializedActiveName@GemText(value = machineName),
+      uninitializedActiveState@GemText(value = state)
+    ]);
+  }
+  @guard(isInitializedActive(state)) {
+    initializedActiveNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      initializedActiveName@GemText(value = machineName),
+      initializedActiveState@GemText(value = state)
+    ]);
+  }
+  @guard(isError(state)) {
+    errorNode@GemColumn(height = "fit-content", hAlign = "center", vAlign = "center", rowGap = "0.35rem", components = [
+      errorName@GemText(value = machineName),
+      errorState@GemText(value = state)
+    ]);
+  }
+}

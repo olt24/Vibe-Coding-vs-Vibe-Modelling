@@ -1,0 +1,39 @@
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.charts.GemLineChart;
+import mc.fenix.charts.GemLineChartTypes.GemLineChartData;
+import mc.fenix.input.GemTextInput;
+
+// Suggests maintenance slots for a duration outside a peak window, which is not stored (SCH-6).
+component SlotAdvisor(Event<String> picked, ?String duration = "", ?String durationUnit = "MINUTES",
+                      ?String peakStart = "1970-01-01T08:00", ?String peakEnd = "1970-01-01T16:00") {
+  advisorBox@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+    advisorTitle@GemText(value = "Suggested slots"),
+    windowRow@GemRow(height = "fit-content", colGap = "1rem", components = [
+      peakStartInput@GemTextInput(labelText = "Peak from", inputType = "time", entry = peakStart, width = "14ch"),
+      peakEndInput@GemTextInput(labelText = "Peak to", inputType = "time", entry = peakEnd, width = "14ch")
+    ]),
+    @guard(lacksWindow(peakStart, peakEnd)) {
+      windowHint@GemText(value = "Enter the peak window to see suggestions");
+    },
+    @guard(hasWindow(peakStart, peakEnd)) {
+      profileChart@GemLineChart(data = getProfileData(peakStart, peakEnd), minValue = 0, maxValue = 100);
+    },
+    @guard(hasWindow(peakStart, peakEnd)) {
+      bestRow@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+        bestText@GemText(value = getBestText(duration, durationUnit, peakStart, peakEnd)),
+        bestButton@GemButton(label = "Pick best", leftClick = pickBest())
+      ]);
+    },
+    @guard(hasAlternative(duration, durationUnit, peakStart, peakEnd)) {
+      alternativeRow@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+        alternativeText@GemText(value = getAlternativeText(duration, durationUnit, peakStart, peakEnd)),
+        alternativeButton@GemButton(label = "Pick alternative", leftClick = pickAlternative())
+      ]);
+    }
+  ]);
+}

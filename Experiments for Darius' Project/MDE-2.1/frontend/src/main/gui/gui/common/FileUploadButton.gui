@@ -1,0 +1,9 @@
+package gui.common;
+
+import mc.fenix.basic.GemButton;
+
+// a button that lets the user pick a file and hands its text to fileRead (SRS SIM-9); the
+// browser's file input is used by the TypeScript HWC of this component, which implements pickFile()
+component FileUploadButton(String label, Object fileRead) {
+  uploadButton@GemButton(label = label, leftClick = pickFile());
+}

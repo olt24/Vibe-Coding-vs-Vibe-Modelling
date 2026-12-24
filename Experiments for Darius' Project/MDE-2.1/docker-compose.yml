@@ -1,0 +1,18 @@
+# Stands in for the production line: `docker compose up --build` starts broker and replay.
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  replay:
+    build: ./replay
+    depends_on:
+      - broker
+    # no restart policy: with REPLAY_LOOP=false the replay ends and stays ended
+    environment:
+      REPLAY_FILE: /data/simple_process.csv
+    volumes:
+      - ./material/simple_process.csv:/data/simple_process.csv:ro

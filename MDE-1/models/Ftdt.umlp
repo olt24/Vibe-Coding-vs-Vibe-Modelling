@@ -1,0 +1,240 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+import java.time.LocalDateTime;
+
+umlp Ftdt {
+
+  enum MachineState {
+    IDLE,
+    RUNNING,
+    OVERHEATED;
+  }
+
+  enum Colour {
+    NONE,
+    RED,
+    BLUE,
+    WHITE;
+  }
+
+  enum Goal {
+    MAX_PACKAGES_PER_HOUR,
+    MIN_ENERGY_PER_HOUR,
+    MIN_ENERGY_PER_PACKAGE;
+  }
+
+  enum Branch {
+    NONE,
+    LEFT,
+    MIDDLE,
+    RIGHT;
+  }
+
+  enum GripperPosition {
+    NONE,
+    OVEN,
+    MOVING,
+    TURNTABLE;
+  }
+
+  // Common data of every machine record (live twin or snapshot).
+  abstract class MachineData {
+    String machineName;
+    MachineState state = MachineState.IDLE;
+    LocalDateTime timestamp;
+  }
+
+  // SRS Table 3.1: attributes per machine type.
+  abstract class SortingLineData extends MachineData {
+    boolean conveyorRunning = false;
+    Colour colorPresent = Colour.NONE;
+    Branch ejectedToBranch = Branch.NONE;
+  }
+
+  abstract class VacuumGripperData extends MachineData {
+    double rotation = 0.0;
+    int height = 0;
+    int forward = 0;
+  }
+
+  abstract class ConveyorBeltData extends MachineData {
+    boolean forward = false;
+    boolean conveyorRunning = false;
+  }
+
+  abstract class MultiProcessingData extends MachineData {
+    GripperPosition gripperPosition = GripperPosition.NONE;
+    boolean turntablePosVacuum = false;
+    boolean turntablePosBelt = false;
+    boolean turntablePosSaw = false;
+    boolean sensOven = false;
+    boolean ovenLight = false;
+    boolean compressorOn = false;
+  }
+
+  abstract class HighBayData extends MachineData {
+    boolean cantileverForward = false;
+    boolean cantileverBackward = false;
+    boolean cantileverUp = false;
+    boolean cantileverDown = false;
+    boolean conveyorForward = false;
+    boolean conveyorBackward = false;
+    long horizontal = 0L;
+    long height = 0L;
+  }
+
+  // Live twins: the current record of one machine.
+  class SortingLineTwin extends SortingLineData {}
+  class VacuumGripperTwin extends VacuumGripperData {}
+  class ConveyorBeltTwin extends ConveyorBeltData {}
+  class MultiProcessingTwin extends MultiProcessingData {}
+  class HighBayTwin extends HighBayData {}
+
+  // Snapshots: history of a machine, one record per change.
+  class SortingLineSnapshot extends SortingLineData {}
+  class VacuumGripperSnapshot extends VacuumGripperData {}
+  class ConveyorBeltSnapshot extends ConveyorBeltData {}
+  class MultiProcessingSnapshot extends MultiProcessingData {}
+  class HighBaySnapshot extends HighBayData {}
+
+  // Recent-activity data for the monitoring cards.
+  class ActivitySample {
+    String machineName;
+    LocalDateTime timestamp;
+    boolean running;
+  }
+
+  // Simulation runs (SRS Table 5.1, Figure 3). Runs are stored permanently and never deleted.
+  class SimulationRun {
+    String name;
+    LocalDateTime timeCreated;
+    LocalDateTime timeEnded;
+    long duration = 0L;
+    double vectorG = 0.0;
+    double vectorMSortingLine01 = 0.0;
+    double vectorMVacuumGripper02 = 0.0;
+    double vectorMConveyorBelt01 = 0.0;
+    double vectorMVacuumGripper01 = 0.0;
+    double vectorMMultiProcessing01 = 0.0;
+    double vectorMHighBay01 = 0.0;
+    int expectedPackages = 0;
+    int generatedPackages = 0;
+    int estimatedThroughput = 0;
+    double realThroughput = 0.0;
+    int estimatedTimePerPackage = 0;
+    double realTimePerPackage = 0.0;
+    java.util.List<Integer> packagesPerHour;
+    double totalEnergy = 0.0;
+    java.util.List<Double> energySeries;
+    boolean running = false;
+  }
+
+  class SimulationParameters {
+    int simulationDays = 0;
+    int simulationHours = 0;
+    int simulationMinutes = 0;
+    int speedMultiplier = 1;
+    double packageGenerationInterval = 1.0;
+    java.util.List<Double> machinePowerMultipliers;
+  }
+
+  class MachineResult {
+    String machineName;
+    double energy = 0.0;
+    int overheatingCounter = 0;
+    int processedSteps = 0;
+  }
+
+  composition [1] SimulationRun (run) -> (params) SimulationParameters [1];
+  composition [1] SimulationRun (run) -> (results) MachineResult [*];
+
+  // A package of the active run, mirrored from the simulation engine about every 250 ms (SIM-8);
+  // at most MAX_PACKETS remain, the ones with the highest packageId.
+  class SimPackage {
+    long packageId;
+    Colour colour;
+    String machineName;
+    int progressPercent;
+    boolean completed;
+  }
+
+  // The simulated twin of a machine, one per machine in process order; updated by the run
+  // controller about every 250 ms while a run is active (MON-5).
+  class SimulatedTwin {
+    String machineName;
+    MachineState state = MachineState.IDLE;
+    String stateName;
+    int heatLevel;
+    int overloadPercent;
+    int overheatingCounter;
+  }
+
+  // Recent activity of a simulated twin for the monitoring cards, written like ActivitySample.
+  class SimulatedActivitySample {
+    String machineName;
+    LocalDateTime timestamp;
+    boolean running;
+  }
+
+  // A request for parameter suggestions for a stored run (OPT-1, OPT-2): which parameters stay
+  // at the run's values. It owns exactly three suggestions, one per goal.
+  class OptimizationRequest {
+    long runId;
+    boolean fixG;
+    boolean fixMSortingLine01;
+    boolean fixMVacuumGripper02;
+    boolean fixMConveyorBelt01;
+    boolean fixMVacuumGripper01;
+    boolean fixMMultiProcessing01;
+    boolean fixMHighBay01;
+  }
+
+  // The best parameters for one goal (OPT-3); the multipliers are in process order.
+  class Suggestion {
+    Goal goal;
+    int simulationDays;
+    int simulationHours;
+    int simulationMinutes;
+    int speedMultiplier;
+    double packageGenerationInterval;
+    java.util.List<Double> machinePowerMultipliers;
+  }
+
+  composition [1] OptimizationRequest (req) -> (suggestions) Suggestion [*];
+
+  <<singleton>>
+  class OptimizationService {
+    void requestSuggestions(long runId, boolean fixG, boolean fixMSortingLine01,
+        boolean fixMVacuumGripper02, boolean fixMConveyorBelt01, boolean fixMVacuumGripper01,
+        boolean fixMMultiProcessing01, boolean fixMHighBay01);
+
+    void discardRequest(long requestId);
+  }
+
+  // Control and live state of simulation runs; the behaviour of its methods is hand-written.
+  <<singleton>>
+  class SimulationService {
+    boolean runActive = false;
+    long activeRunId = 0L;
+    String statusMessage = "";
+    long elapsedSimSeconds = 0L;
+    long totalSimSeconds = 0L;
+    int expectedPackages = 0;
+    int generatedPackages = 0;
+    int completedPackages = 0;
+    int overheatingEvents = 0;
+    int packagesRed = 0;
+    int packagesBlue = 0;
+    int packagesWhite = 0;
+    double averageLeadTimeSeconds = 0.0;
+    double realThroughput = 0.0;
+    long lastEndedRunId = 0L;
+
+    void startRun(int simulationDays, int simulationHours, int simulationMinutes,
+        int speedMultiplier, double packageGenerationInterval, double mSortingLine01,
+        double mVacuumGripper02, double mConveyorBelt01, double mVacuumGripper01,
+        double mMultiProcessing01, double mHighBay01);
+
+    void stopRun();
+  }
+}

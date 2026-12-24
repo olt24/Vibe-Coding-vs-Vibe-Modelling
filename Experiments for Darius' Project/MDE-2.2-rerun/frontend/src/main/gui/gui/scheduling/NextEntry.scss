@@ -1,0 +1,13 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .nextBox {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--app-border-color);
+  }
+
+  /* the text component sets its weight inline */
+  .nextTime {
+    font-weight: bold !important;
+  }
+}

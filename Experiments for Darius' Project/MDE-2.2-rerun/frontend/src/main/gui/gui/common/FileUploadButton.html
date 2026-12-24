@@ -1,0 +1,3 @@
+<!-- (c) https://github.com/MontiCore/monticore -->
+<button type="button" class="fileButton uploadButton" (click)="chooser.click()">Import configuration</button>
+<input #chooser type="file" class="fileChooser" accept=".json,application/json,text/plain" hidden (change)="picked($event)">

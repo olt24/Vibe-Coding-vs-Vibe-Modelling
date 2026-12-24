@@ -1,0 +1,12 @@
+﻿.gradle/
+build/
+node_modules/
+.angular/
+.env
+*.hprof
+*.log
+*.mv.db
+settings.local.json
+
+.agents/
+.claude/

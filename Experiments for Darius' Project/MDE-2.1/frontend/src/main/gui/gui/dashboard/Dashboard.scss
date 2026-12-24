@@ -1,0 +1,99 @@
+// the layout of the dashboard; colours, the look of a strip entry and the dialog's panel are
+// in styles.scss
+:host ::ng-deep {
+  .figures,
+  .strip {
+    display: grid;
+    padding-right: 25px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    max-width: 64rem;
+  }
+
+  .strip {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+
+  .healthTile,
+  .co2Tile,
+  .energyTile {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    background-color: var(--surface-bg);
+    color: var(--surface-text);
+    overflow-wrap: anywhere;
+  }
+
+  // the theme has no dark mode, so only the badge follows the browser's colour scheme
+  .bandGood,
+  .bandFair,
+  .bandPoor {
+    color-scheme: light dark;
+    display: inline-block;
+    padding: 0.15rem 0.8rem;
+    border-radius: 999px;
+    line-height: 1.5;
+  }
+
+  .bandGood {
+    background-color: var(--health-good-bg);
+    color: var(--health-good-text);
+  }
+
+  .bandFair {
+    background-color: var(--health-fair-bg);
+    color: var(--health-fair-text);
+  }
+
+  .bandPoor {
+    background-color: var(--health-poor-bg);
+    color: var(--health-poor-text);
+  }
+
+  .stripEntry .gem-button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  // an entry keeps its height while the mark comes and goes
+  .stripActivity {
+    min-height: 1.4rem;
+  }
+
+  // a running machine: the word "Active", and a heavier border around the whole entry
+  .stripEntry:has(.activeMark) .gem-button {
+    border-color: var(--active-border);
+    box-shadow: 0 0 0 3px var(--active-border);
+  }
+
+  .activeMark {
+    color: var(--active-border);
+  }
+
+  // a navigation entry used as a single link: only as wide as its text, with a frame
+  .overviewLink {
+    align-self: flex-start;
+    width: auto;
+  }
+
+  .overviewLink .gem-nav-item {
+    width: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .previewRow {
+    max-width: 52rem;
+    align-items: center;
+  }
+}

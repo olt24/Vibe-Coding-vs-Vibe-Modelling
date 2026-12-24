@@ -1,0 +1,91 @@
+package gui.dashboard;
+
+import Dtps.GlobalStats;
+import Dtps.MonitoringMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.navigation.GemNavItem;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import gui.common.MachineDetails;
+
+// the home view (SRS MON-1). GlobalStats has one instance; it is taken as a list, because a
+// parameter of a single domain object can enter the route
+page Dashboard(List<GlobalStats> stats, List<MonitoringMachine> machines, boolean detailsOpen,
+    String selectedTopic) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Dashboard", size = "2rem", weight = "bold", height = "auto"),
+
+    figures@GemRow(colGap = "12px", rowGap = "12px", wrap = "wrap", height = "fit-content", components = [
+      healthTile@GemColumn(rowGap = "8px", height = "100%", components = [
+        healthLabel@GemText(value = "Health score", height = "auto"),
+        healthValue@GemText(value = getHealthText(), size = "2rem", weight = "bold", height = "auto"),
+        healthBand@GemColumn(height = "fit-content", components = [
+          @guard(isHealthGood()) {
+            bandGood@GemText(value = "Good", width = "fit-content", height = "auto");
+          } else {
+            bandRest@GemColumn(height = "fit-content", components = [
+              @guard(isHealthFair()) {
+                bandFair@GemText(value = "Fair", width = "fit-content", height = "auto");
+              } else {
+                bandLow@GemColumn(height = "fit-content", components = [
+                  @guard(isHealthPoor()) {
+                    bandPoor@GemText(value = "Poor", width = "fit-content", height = "auto");
+                  }
+                ]);
+              }
+            ]);
+          }
+        ])
+      ]),
+      co2Tile@GemColumn(rowGap = "8px", height = "100%", components = [
+        co2Label@GemText(value = "CO2 total", height = "auto"),
+        co2Value@GemText(value = getCo2Text(), size = "2rem", weight = "bold", height = "auto")
+      ]),
+      energyTile@GemColumn(rowGap = "8px", height = "100%", components = [
+        energyLabel@GemText(value = "Energy total", height = "auto"),
+        energyValue@GemText(value = getEnergyText(), size = "2rem", weight = "bold", height = "auto")
+      ])
+    ]),
+
+    stripHeading@GemText(value = "Line", size = "1.25rem", weight = "bold", height = "auto"),
+    strip@GemRow(colGap = "8px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+      @iterate(MonitoringMachine stripMachine : getStripMachines()) {
+        stripEntry@GemButton(width = "100%", height = "100%", margin = "0", leftClick = openDetails(stripMachine), content = [
+          stripName@GemText(value = stripMachine.displayName, weight = "bold", height = "auto"),
+          stripState@StateBadge(machine = stripMachine),
+          stripActivity@GemColumn(height = "fit-content", components = [
+            @guard(isActive(stripMachine)) {
+              activeMark@GemText(value = "Active", weight = "bold", height = "auto");
+            }
+          ])
+        ]);
+      }
+    ]),
+
+    previewHeading@GemText(value = "Preview", size = "1.25rem", weight = "bold", height = "auto"),
+    preview@GemColumn(rowGap = "6px", height = "fit-content", components = [
+      @iterate(MonitoringMachine previewMachine : getPreviewMachines()) {
+        previewRow@GemRow(colGap = "16px", height = "fit-content", components = [
+          previewName@GemText(value = previewMachine.displayName, width = "32ch", height = "auto"),
+          previewState@StateBadge(machine = previewMachine)
+        ]);
+      }
+    ]),
+    // GemNavItem navigates inside the application; GemButton ignores its routerLink
+    overviewLink@GemNavItem(title = "Open the monitoring overview",
+        target = "/gui/monitoring/MonitoringOverview"),
+
+    detailsDialog@GemDialog(isOpen = detailsOpen, component = detailsPanel@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      selectedDetails@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selectedMachine : getSelection()) {
+          shownDetails@MachineDetails(machine = selectedMachine);
+        }
+      ]),
+      closeButton@GemButton(label = "Close", leftClick = closeDetails())
+    ]))
+  ]);
+}

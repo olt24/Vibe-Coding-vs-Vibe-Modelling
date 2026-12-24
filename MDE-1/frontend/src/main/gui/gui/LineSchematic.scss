@@ -1,0 +1,95 @@
+// Box colours come from the theme custom properties. The framework version in use does not define
+// them yet, so each has a light-dark() fallback; the boxes follow light and dark mode either way.
+:host {
+  --schematic-idle-bg: var(--color-surface, light-dark(#e3e5e8, #3b3f45));
+  --schematic-idle-text: var(--text-muted, light-dark(#4a4f57, #c9ced6));
+  --schematic-running-bg: var(--color-success, light-dark(#2e7d32, #4caf50));
+  --schematic-overheated-bg: var(--color-error, light-dark(#c62828, #ef5350));
+  --schematic-on-colour: var(--text-on-primary, light-dark(#ffffff, #10130f));
+  --schematic-border: var(--color-border, light-dark(#b8bdc5, #565c66));
+}
+
+:host ::ng-deep {
+  .boxRow {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .boxIdle,
+  .boxRunning,
+  .boxOverheated {
+    flex: 0 0 auto;
+    padding: 0.75rem 0.5rem;
+    border: 1px solid var(--schematic-border);
+    border-radius: 0.4rem;
+    text-align: center;
+  }
+
+  .boxIdle {
+    background: var(--schematic-idle-bg);
+    color: var(--schematic-idle-text);
+  }
+
+  .boxRunning {
+    background: var(--schematic-running-bg);
+    color: var(--schematic-on-colour);
+  }
+
+  .boxOverheated {
+    background: var(--schematic-overheated-bg);
+    color: var(--schematic-on-colour);
+  }
+
+  .boxIdle gem-text,
+  .boxRunning gem-text,
+  .boxOverheated gem-text {
+    color: inherit;
+  }
+
+  .arrow {
+    flex: 0 0 auto;
+    color: var(--schematic-idle-text);
+  }
+
+  .boxIdle .markerRedIdle,
+  .boxRunning .markerRedRunning,
+  .boxOverheated .markerRedOverheated {
+    color: light-dark(#ff1744, #ff5252);
+    text-shadow: 0 0 2px light-dark(#ffffff, #000000);
+    min-height: 1.2em;
+  }
+
+  .boxIdle .markerBlueIdle,
+  .boxRunning .markerBlueRunning,
+  .boxOverheated .markerBlueOverheated {
+    color: light-dark(#2979ff, #82b1ff);
+    text-shadow: 0 0 2px light-dark(#ffffff, #000000);
+    min-height: 1.2em;
+  }
+
+  .boxIdle .markerWhiteIdle,
+  .boxRunning .markerWhiteRunning,
+  .boxOverheated .markerWhiteOverheated {
+    color: #ffffff;
+    text-shadow: 0 0 2px #000000, 0 0 2px #000000;
+    min-height: 1.2em;
+  }
+
+  .lineLayout {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .legendEntry {
+    white-space: nowrap;
+  }
+
+  .linkRow {
+    color: var(--schematic-idle-text);
+    padding-bottom: 0.5rem;
+  }
+}

@@ -1,0 +1,2 @@
+// Used when the folder is built on its own (replay/Dockerfile).
+rootProject.name = 'replay'

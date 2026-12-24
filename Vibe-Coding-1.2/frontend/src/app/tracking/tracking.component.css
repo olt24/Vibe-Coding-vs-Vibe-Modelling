@@ -1,0 +1,128 @@
+h1 {
+  margin: 0 0 12px;
+}
+
+.connection.lost {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #fff3cd;
+  color: #6d4c00;
+}
+
+.outdated {
+  opacity: 0.55;
+}
+
+.statistics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.statistic {
+  padding: 8px 16px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+.statistic dt {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.statistic dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-weight: 400;
+}
+
+.colour-count {
+  white-space: nowrap;
+}
+
+.note {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* In a narrow window the table scrolls by itself; the page never scrolls sideways. */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  max-width: 760px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding: 4px 0 8px;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #eeeeee;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Wide enough for the longest content, so that the columns do not shift as the rows change. */
+th:nth-child(1) {
+  width: 72px;
+}
+
+th:nth-child(2) {
+  width: 88px;
+}
+
+th:nth-child(3) {
+  width: 160px;
+}
+
+.bar {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #3f51b5;
+}
+
+@media (max-width: 560px) {
+  /* The number says it all. */
+  .bar {
+    display: none;
+  }
+
+  th,
+  td {
+    padding: 4px 3px;
+    font-size: 12px;
+  }
+
+  th:nth-child(n) {
+    width: auto;
+  }
+}

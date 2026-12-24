@@ -1,0 +1,48 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.charts.GemTimeSeriesChart;
+import gui.common.NavContainer;
+
+// - a prototype (SRS SCH-9): the timeline is simulated by gui.logic.MaintenanceTimeline, nothing of it
+//   is stored; the machine and the draft are page state, the schedules are only read
+// - applying a suggested hour only sets the draft text: no schedule is created or changed and no
+//   command is sent
+// - a helper method is used once per file
+page TimePlanning(List<Schedule> schedules, String machineEntry, String draftText) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Time Planning", size = "2rem", weight = "bold", height = "auto"),
+    prototypeNote@GemText(value = "Prototype: the throughput below is simulated for the current month. Applying an hour only records a draft on this page.", height = "auto"),
+
+    machineInput@GemDropdownInput(labelText = "Machine", width = "18rem", options = getMachineOptions(), entry = machineEntry),
+
+    timelineChart@GemTimeSeriesChart(data = getTimelineChart(), hideLiveDataToggle = true, height = "320px"),
+
+    suggestionHeading@GemText(value = "Suggested maintenance hours", size = "1.4rem", weight = "bold", height = "auto"),
+    bestRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+      bestText@GemText(value = getBestText(), height = "auto"),
+      applyBestButton@GemButton(label = "Apply best hour", leftClick = applyBest())
+    ]),
+    secondRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+      secondText@GemText(value = getSecondText(), height = "auto"),
+      applySecondButton@GemButton(label = "Apply second-best hour", leftClick = applySecond())
+    ]),
+
+    draftRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+      draftLine@GemText(value = getDraftLine(), height = "auto", weight = "bold"),
+      clearDraftButton@GemButton(label = "Clear draft", leftClick = clearDraft())
+    ]),
+
+    scheduleHeading@GemText(value = "Schedules (read only)", size = "1.4rem", weight = "bold", height = "auto"),
+    scheduleList@GemColumn(rowGap = "4px", height = "fit-content", components = [
+      @iterate(String line : getScheduleLines()) {
+        scheduleLine@GemText(value = line, height = "auto");
+      }
+    ])
+  ]);
+}

@@ -1,0 +1,18 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.scheduling.NewScheduleForm;
+import gui.scheduling.ScheduleBoard;
+import Dtps.Schedule;
+
+// Maintenance schedules (SCH-1 to SCH-5, SCH-7). The page's list grows in place, so the parts get a copy.
+page SchedulingOverview(List<Schedule> schedules) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Scheduling overview", height = "fit-content"),
+    newSchedule@NewScheduleForm(),
+    board@ScheduleBoard(schedules = current(schedules))
+  ]);
+}

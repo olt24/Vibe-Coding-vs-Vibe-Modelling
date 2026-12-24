@@ -1,0 +1,17 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.common.FileUploadButton;
+
+// Starts a run from a configuration file at once, or says why the file starts nothing (SIM-9).
+component RunImport(String problem = "") {
+  importColumn@GemColumn(rowGap = "6px", height = "fit-content", components = [
+    upload@FileUploadButton(fileRead = importText()),
+    @guard(hasProblem(problem)) {
+      importProblem@GemText(value = problem, height = "auto");
+    }
+  ]);
+}

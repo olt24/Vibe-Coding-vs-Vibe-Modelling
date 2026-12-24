@@ -1,0 +1,79 @@
+<section aria-labelledby="optimization-heading">
+  <h2 id="optimization-heading">Parameter suggestions</h2>
+  <p class="hint">Get values for g and m to try next. They are predicted from stored runs with similar values;
+    nothing is simulated.</p>
+
+  <fieldset class="keep">
+    <legend>Keep at this run's values</legend>
+    @for (value of values; track value) {
+      <mat-checkbox [attr.data-keep]="value" [checked]="ticked().has(value)"
+                    (change)="tick(value, $event.checked)">{{ checkboxLabel(value) }}</mat-checkbox>
+    }
+  </fieldset>
+
+  <button mat-flat-button color="primary" type="button" class="suggest" (click)="request()" [disabled]="pending()">
+    <i class="fa fa-lightbulb-o" aria-hidden="true"></i> Suggest parameters
+  </button>
+  <!-- Always there, so that a screen reader hears what appears in it. -->
+  <p class="computing" role="status">
+    @if (pending()) {
+      <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Computing suggestions…
+    }
+  </p>
+  @if (failure(); as message) {
+    <p class="failure" role="alert">{{ message }}</p>
+  }
+
+  @if (answer(); as answered) {
+    <mat-radio-group class="goals" aria-label="Goal" [value]="goal()" (change)="goal.set($event.value)">
+      @for (option of goals; track option.goal) {
+        <mat-radio-button [value]="option.goal" [attr.data-goal]="option.goal">{{ option.label }}</mat-radio-button>
+      }
+    </mat-radio-group>
+
+    <p class="kept">{{ keptText(answered) }}</p>
+    @if (rows(answered); as lines) {
+      @if (lines.length > 0) {
+        <div class="scroll">
+          <table class="suggested-values">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col" class="number">This run</th>
+                <th scope="col" class="number">Suggested</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of lines; track row.value) {
+                <tr [attr.data-value]="row.value">
+                  <th scope="row">{{ row.label }}</th>
+                  <td class="number current">{{ row.current }}</td>
+                  <td class="number suggested">{{ row.suggested }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="nothing">Every value was kept, so there is nothing to suggest.</p>
+      }
+    }
+
+    @if (suggestionOf(answered); as suggestion) {
+      <h3>Predicted from similar stored runs</h3>
+      <dl class="predictions">
+        <dt>Packages per hour</dt>
+        <dd class="predicted-packages">{{ two(suggestion.predictedPackagesPerHour) }}</dd>
+        <dt>Energy per hour</dt>
+        <dd class="predicted-energy">{{ two(suggestion.predictedEnergyPerHour) }} Wh</dd>
+        <dt>Energy per package</dt>
+        <dd class="predicted-per-package">{{ two(suggestion.predictedEnergyPerPackage) }} Wh</dd>
+      </dl>
+    }
+
+    <button mat-stroked-button type="button" class="use" (click)="use(answered)">
+      <i class="fa fa-share" aria-hidden="true"></i> Use these parameters
+    </button>
+    <p class="hint">This fills the form on the Simulation view. No run starts until you select Start run there.</p>
+  }
+</section>

@@ -1,0 +1,311 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+umlp Dtps {
+
+  /* Global statistics of the monitored line. Exactly one instance, created at backend start. */
+  class GlobalStats {
+    // health score in percent, -1 while unknown
+    int healthScore;
+    // g
+    double totalCo2Emissions;
+    // kWh
+    double totalEnergyConsumption;
+  }
+
+  /* Monitored machines: DTPS's live record of the machines of the line (SRS Tables 3.1, 5.1). */
+
+  enum MachineState {
+    STOPPED,
+    RUNNING,
+    UNINITIALIZED_IDLE,
+    INITIALIZED_IDLE,
+    UNINITIALIZED_ACTIVE,
+    INITIALIZED_ACTIVE,
+    ERROR;
+  }
+
+  abstract class MonitoringMachine {
+    // position in the machine configuration file, from 0
+    int registrationOrder;
+    // the machine type of the configuration file
+    String name;
+    String displayName;
+    String mqttTopic;
+    MachineState state;
+    // degrees Celsius, invented at registration
+    double temperature;
+    // revolutions per minute, invented at registration
+    int rpm;
+    // g per counted message
+    double co2PerEvent;
+    // kWh per counted message
+    double electricityKwhPerEvent;
+    // yyyy-MM-dd, or Never
+    String lastMaintenance;
+    // yyyy-MM-dd, or Unknown
+    String maintenanceDue;
+  }
+
+  class MonitoringSortingLine extends MonitoringMachine {
+    boolean conveyorRunning;
+    boolean compressorRunning;
+    boolean actRedEjector;
+  }
+
+  class MonitoringVacuumGripper extends MonitoringMachine {
+    boolean actVerticalUp;
+    boolean actVerticalDown;
+    boolean actRotRight;
+    boolean actRotLeft;
+    boolean actArmOut;
+    boolean actArmIn;
+    boolean compressorOn;
+    boolean valve;
+    // degrees in [0, 360)
+    double rotation;
+    // mm
+    int height;
+    // mm
+    int forward;
+  }
+
+  class MonitoringConveyorBelt extends MonitoringMachine {
+    // true: forward, false: backward
+    boolean forward;
+    boolean conveyorRunning;
+  }
+
+  class MonitoringMultiProcessing extends MonitoringMachine {
+    boolean conveyorRunning;
+    boolean actOvenInward;
+    boolean sensOven;
+    boolean ovenLight;
+    boolean actGripperToOven;
+    boolean sensTurntablePosVacuum;
+    boolean actRotClockwise;
+    boolean sensTurntablePosSaw;
+    boolean actSaw;
+    boolean conveyorForward;
+    boolean compressor;
+  }
+
+  class MonitoringHighBay extends MonitoringMachine {
+    boolean actDown;
+    boolean actUp;
+    boolean actCantileverForward;
+    boolean actCantileverBackward;
+  }
+
+  /* Simulation runs (SRS Tables 3.3, 4.3 and 5.1). */
+
+  enum SimulationState {
+    RUNNING,
+    FINISHED,
+    FAILED;
+  }
+
+  // the order of a run's workpieces (SRS Table 3.3)
+  enum SimPackageOrder {
+    COLOR_SORTED,
+    RANDOM;
+  }
+
+  // every state a simulated slot can be in (SRS Table 4.1), and ERROR
+  enum SimMachineState {
+    INIT,
+    DETECT_COLOR,
+    SORT_ITEM,
+    ROTATE_ARM_LEFT,
+    GRAB_ITEM,
+    ROTATE_ARM_RIGHT,
+    RELEASE_ITEM,
+    TRANSPORT_ITEM,
+    LOAD_OVEN,
+    BAKE,
+    UNLOAD_OVEN,
+    TRANSFER_TO_TURNTABLE,
+    SAW,
+    TRANSFER_TO_CONVEYOR,
+    TRANSPORT_OUT,
+    RECEIVE_ITEM,
+    MOVE_TO_CONVEYOR,
+    PICK_ITEM,
+    MOVE_TO_SLOT,
+    STORE_ITEM,
+    RETURN_HOME,
+    FINALIZING,
+    ERROR;
+  }
+
+  enum SimTurntablePosition {
+    VACUUM,
+    SAW,
+    BELT;
+  }
+
+  enum SimCranePosition {
+    HOME,
+    CONVEYOR,
+    RACK;
+  }
+
+  /* One run. */
+  class Simulation {
+    // the identifier of the object, as text
+    String simulationId;
+    String name;
+    SimulationState state;
+    // empty, the reason of the first permanent failure, or "Stopped by user"
+    String failureReason;
+    boolean fullSimulation;
+    // empty for a full run, else the slot keys in line order, separated by commas
+    String machineKeys;
+    // local time, yyyy-MM-ddTHH:mm:ss.SSS
+    String startTime;
+    // whole seconds since the start
+    int duration;
+    // Wh
+    int totalConsumption;
+    // Wh, rounded down
+    int avgConsumption;
+    int countMachines;
+  }
+
+  class SimConfig {
+    int speedModifier;
+    // 0 to 1
+    double errorChance;
+    // 0 to 1
+    double nonRecoverableErrorChance;
+    int maxRetriesPerPackage;
+    long errorRecoveryTimeMs;
+    // the seed that was used, never 0
+    int randomSeed;
+    int redPackagesCount;
+    int bluePackagesCount;
+    SimPackageOrder packageOrder;
+    boolean verboseLog;
+    // in a slot's copy the process of Table 4.1, empty in the run's configuration
+    String processName;
+  }
+
+  /* One slot of a run: a machine with its process. Its internal attributes are not shown. */
+  abstract class SimMachine {
+    // the slot machine name: sortingLine, vacuumGripper, conveyorBelt, multiProcessing, highBay
+    String name;
+    SimMachineState currentState;
+    boolean running;
+    // the lines of the log joined by a line feed
+    String actionLog;
+  }
+
+  class SimSortingLine extends SimMachine {
+  }
+
+  class SimVacuumGripper extends SimMachine {
+    boolean itemGrabbed;
+  }
+
+  class SimConveyorBelt extends SimMachine {
+  }
+
+  class SimMultiProcessing extends SimMachine {
+    boolean ovenLight;
+    boolean itemInOven;
+    boolean sawRunning;
+    SimTurntablePosition turntablePosition;
+  }
+
+  class SimHighBay extends SimMachine {
+    boolean itemOnCantilever;
+    SimCranePosition cranePosition;
+    int storedItems;
+  }
+
+  class SimMachineResult {
+    // the identifier of the object, as text
+    String simMachineResultId;
+    String machineName;
+    int processedPackagesCount;
+    int errorCount;
+    long downtimeMs;
+    long simulatedDurationMs;
+    long realDurationMs;
+    // whole seconds, 0 for a slot ended by a stop
+    int duration;
+    // Wh
+    long consumption;
+    // workpieces per hour
+    double throughput;
+  }
+
+  composition [0..1] Simulation -> (config) SimConfig [1];
+  composition [0..1] SimMachine -> (config) SimConfig [1];
+  composition [0..1] Simulation -> (slots) SimMachine [*] {ordered};
+  composition [0..1] SimMachine -> (result) SimMachineResult [0..1];
+
+  /* What the UI asks DTPS to do with runs; the commands are implemented in the backend. */
+  <<singleton>>
+  class SimulationService {
+    // the parameters of SRS Table 3.3: chances and recovery time as the user enters them;
+    // packageOrder is COLOR_SORTED or RANDOM as text, because a command cannot take an enum
+    // (the generator turns it into the identifier of a domain object)
+    void startSimulation(String simulationName, int simulationSpeed, boolean allMachines, String machineKeys,
+        int errorChancePercent, int nonRecoverableErrorChancePercent, int maxRetriesPerPackage,
+        int errorRecoveryTimeSec, int redPackagesCount, int bluePackagesCount, String packageOrder,
+        int randomSeed, boolean verboseLog);
+
+    void stopSimulation(Simulation simulation);
+
+    void restartSimulation(Simulation simulation);
+  }
+
+  /* Recurring maintenance schedules (SRS Table 5.1). A schedule names its machine by schedule key
+     (Table 1.2) and is linked to nothing else. */
+
+  enum ScheduleDurationUnit {
+    MINUTES,
+    HOURS;
+  }
+
+  enum ScheduleRepeatUnit {
+    HOURS,
+    DAYS,
+    WEEKS,
+    MONTHS,
+    YEARS;
+  }
+
+  class Schedule {
+    String description;
+    // the schedule key: sortingLine, vacuumGripper1, conveyorBelt, vacuumGripper2, multiProcessing, highBay
+    String machine;
+    int duration;
+    ScheduleDurationUnit durationUnit;
+    // the interval: every repeatEvery repeatUnit
+    int repeatEvery;
+    ScheduleRepeatUnit repeatUnit;
+    // local time, yyyy-MM-ddTHH:mm
+    String startTime;
+    // true once the user has confirmed the time (a new schedule is unconfirmed)
+    boolean exactTimeSpecified;
+    boolean applyToMonitoring;
+  }
+
+  /* What the UI asks DTPS to do with schedules; the commands are implemented in the backend. */
+  <<singleton>>
+  class SchedulingService {
+    // the units as lower-case text (minutes, hours; hours, days, weeks, months, years), because a
+    // command cannot take an enum; startDate is yyyy-MM-dd and the schedule starts at 00:00
+    void createSchedule(String description, String machine, String startDate, int duration, String durationUnit,
+        int repeatEvery, String repeatUnit);
+
+    // the schedule is addressed by its identifier; startTimeOfDay is HH:mm; timePicked says that the time
+    // was picked from a suggestion, which confirms the schedule
+    void saveSchedule(Schedule schedule, String description, String machine, String startDate,
+        String startTimeOfDay, int duration, String durationUnit, int repeatEvery, String repeatUnit,
+        boolean applyToMonitoring, boolean timePicked);
+
+    void deleteSchedule(Schedule schedule);
+  }
+}

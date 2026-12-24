@@ -1,0 +1,30 @@
+package gui.common;
+
+import Dtps.MonitoringMachine;
+import mc.fenix.basic.GemText;
+
+// the state of a machine as its name on the colour of the state; the instance name is the
+// CSS class, so every state has its own (colours in styles.scss)
+component StateBadge(MonitoringMachine machine) {
+  @guard(showsStopped()) {
+    badgeStopped@GemText(value = "STOPPED", width = "fit-content", height = "auto");
+  }
+  @guard(showsRunning()) {
+    badgeRunning@GemText(value = "RUNNING", width = "fit-content", height = "auto");
+  }
+  @guard(showsUninitializedIdle()) {
+    badgeUninitializedIdle@GemText(value = "UNINITIALIZED_IDLE", width = "fit-content", height = "auto");
+  }
+  @guard(showsInitializedIdle()) {
+    badgeInitializedIdle@GemText(value = "INITIALIZED_IDLE", width = "fit-content", height = "auto");
+  }
+  @guard(showsUninitializedActive()) {
+    badgeUninitializedActive@GemText(value = "UNINITIALIZED_ACTIVE", width = "fit-content", height = "auto");
+  }
+  @guard(showsInitializedActive()) {
+    badgeInitializedActive@GemText(value = "INITIALIZED_ACTIVE", width = "fit-content", height = "auto");
+  }
+  @guard(showsError()) {
+    badgeError@GemText(value = "ERROR", width = "fit-content", height = "auto");
+  }
+}

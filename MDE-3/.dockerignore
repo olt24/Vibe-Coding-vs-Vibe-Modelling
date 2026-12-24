@@ -1,0 +1,18 @@
+# Keeps the build context of the images small and free of local state.
+**/build
+**/data
+**/node_modules
+**/.gradle
+.git
+.env
+*.hprof
+*.log
+.claude
+.agents
+openspec
+mg-plugins
+telemetry
+arch.png
+killfe.*
+material/*
+!material/simple_process.csv

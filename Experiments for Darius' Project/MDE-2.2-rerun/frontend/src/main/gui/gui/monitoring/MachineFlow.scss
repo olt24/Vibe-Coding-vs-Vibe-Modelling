@@ -1,0 +1,25 @@
+:host ::ng-deep {
+  /* the grid keeps its column widths and scrolls sideways in a narrow window */
+  .flowGrid {
+    padding: 4px 0;
+  }
+
+  .arrowSortingToGripperOne, .arrowGripperOneToBelt, .arrowBeltToGripperTwo, .arrowGripperTwoToHighBay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  /* the icon element fills its host by default, which leaves the glyph at the top */
+  .arrowSortingToGripperOne mat-icon, .arrowGripperOneToBelt mat-icon, .arrowBeltToGripperTwo mat-icon,
+  .arrowGripperTwoToHighBay mat-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .arrowGripperTwoToProcessing, .arrowProcessingToGripperTwo {
+    display: block;
+    width: auto;
+  }
+}

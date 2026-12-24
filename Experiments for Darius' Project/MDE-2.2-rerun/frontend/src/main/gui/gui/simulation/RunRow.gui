@@ -1,0 +1,22 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import Dtps.Simulation;
+
+// One run of the list with its key values (SIM-4).
+component RunRow(Simulation run, Event<Simulation> picked) {
+  runRow@GemRow(height = "fit-content", components = [
+    idCell@GemText(value = run.simulationId),
+    statusCell@GemText(value = statusText(run.state)),
+    nameCell@GemText(value = run.name),
+    durationCell@GemText(value = number(run.duration)),
+    machinesCell@GemText(value = number(run.countMachines)),
+    consumptionCell@GemText(value = number(run.totalConsumption)),
+    modeCell@GemText(value = modeText(run.fullSimulation)),
+    detailsButton@GemButton(label = "Details", leftClick = pick(run, picked))
+  ]);
+}

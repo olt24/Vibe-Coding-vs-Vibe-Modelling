@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.MonitoringHighBay;
+
+component HighBayDetails(MonitoringHighBay highBay) {
+  typeGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+    [ @GemText(value = "Moving down"), downValue@GemText(value = yesNo(highBay.actDown)) ],
+    [ @GemText(value = "Moving up"), upValue@GemText(value = yesNo(highBay.actUp)) ],
+    [ @GemText(value = "Cantilever moving forward"), cantileverForwardValue@GemText(value = yesNo(highBay.actCantileverForward)) ],
+    [ @GemText(value = "Cantilever moving backward"), cantileverBackwardValue@GemText(value = yesNo(highBay.actCantileverBackward)) ]
+  ]);
+}

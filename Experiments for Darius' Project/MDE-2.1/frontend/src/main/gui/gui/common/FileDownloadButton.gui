@@ -1,0 +1,9 @@
+package gui.common;
+
+import mc.fenix.basic.GemButton;
+
+// a button that downloads a text as a file (SRS SIM-8); the browser's Blob and link are used
+// by the TypeScript HWC of this component, which implements download()
+component FileDownloadButton(String fileName, String content, String contentType, String label) {
+  downloadButton@GemButton(label = label, leftClick = download());
+}

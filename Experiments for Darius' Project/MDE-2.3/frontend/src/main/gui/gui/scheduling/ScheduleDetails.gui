@@ -1,0 +1,30 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// Everything about one schedule, with edit and delete (SCH-4).
+component ScheduleDetails(Schedule schedule, Event<Void> closed, Event<Void> editRequested) {
+  detailsBox@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+    detailsTitle@GemText(value = "Maintenance schedule"),
+    detailLines@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+      @iterate(String label : getDetailLabels()) {
+        detailLine@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+          detailLabel@GemText(value = label),
+          detailValue@GemText(value = getDetailValue(schedule, label))
+        ]);
+      }
+    ]),
+    @guard(isUnconfirmed(schedule)) {
+      confirmHint@GemText(value = "⚠ Unconfirmed: edit the schedule to fix its time.");
+    },
+    detailActions@GemRow(height = "fit-content", colGap = "0.5rem", components = [
+      editButton@GemButton(label = "Edit", leftClick = edit()),
+      deleteButton@GemButton(label = "Delete", leftClick = discard(schedule)),
+      closeButton@GemButton(label = "Close", leftClick = close())
+    ])
+  ]);
+}

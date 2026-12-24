@@ -1,0 +1,21 @@
+// Layout of the line schematic: the grid itself and the arrow labels. State colours live in
+// MachineBox.scss.
+:host {
+  display: block;
+}
+
+:host ::ng-deep .schematicGrid {
+  width: max-content;
+  align-items: center;
+}
+
+:host ::ng-deep .edgeE1,
+:host ::ng-deep .edgeE2,
+:host ::ng-deep .edgeE3,
+:host ::ng-deep .edgeE6,
+:host ::ng-deep .edgeE4E5 {
+  text-align: center;
+  font-weight: bold;
+  white-space: pre;
+  align-self: center;
+}

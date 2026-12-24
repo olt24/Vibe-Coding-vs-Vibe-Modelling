@@ -1,0 +1,66 @@
+# The whole system on one host, for a trusted local network: there is no login.
+# Start it with `gradle composeUp`, which builds the two FT-DT images first.
+# A fixed name, so that names do not depend on the folder. It is more specific than "ftdt",
+# which other projects on a host could use too and would then share containers and volumes.
+name: ftdt-island1
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    # The image declares volumes for these two. The broker stores nothing and logs to its output, and
+    # without these lines every start would leave two more unnamed volumes on the host.
+    tmpfs:
+      - /mosquitto/data
+      - /mosquitto/log
+    restart: unless-stopped
+
+  backend:
+    image: ftdt-backend
+    # The image exists only on this host; it is built by Jib.
+    pull_policy: never
+    ports:
+      - "8080:8080"
+    environment:
+      # The bundled broker, unless FTDT_MQTT_URL names another one, such as the line's.
+      FTDT_MQTT_URL: ${FTDT_MQTT_URL:-tcp://mosquitto:1883}
+      FTDT_MQTT_USERNAME: ${FTDT_MQTT_USERNAME:-}
+      FTDT_MQTT_PASSWORD: ${FTDT_MQTT_PASSWORD:-}
+      # Empty unless set where Compose is run; set, it makes package colours and suggestions repeatable.
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+      # The database lives in the volume below, so it survives `docker compose down`.
+      FTDT_DB_URL: jdbc:h2:file:/data/ftdt;DB_CLOSE_ON_EXIT=FALSE
+    volumes:
+      - data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+    # On stopping, the backend disconnects from the broker, ends and stores an active simulation run
+    # and writes the last snapshots. It may take up to 30 s for a long run; without this, a Docker
+    # installation with a short default kills it before it has stored them.
+    stop_grace_period: 40s
+
+  replay:
+    image: ftdt-replay
+    pull_policy: never
+    # Runs only when .env has COMPOSE_PROFILES=replay.
+    profiles:
+      - replay
+    environment:
+      # Fixed on purpose: the replay must never publish to the broker of the physical line.
+      REPLAY_BROKER_URL: tcp://mosquitto:1883
+      REPLAY_FILE: /recording/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-1000000}
+    volumes:
+      - ./material/simple_process.csv:/recording/simple_process.csv:ro
+    depends_on:
+      - mosquitto
+    # Starts again after a lost connection, but not after the last repetition.
+    restart: on-failure
+
+volumes:
+  # Deleted only by `docker compose down -v`.
+  data:

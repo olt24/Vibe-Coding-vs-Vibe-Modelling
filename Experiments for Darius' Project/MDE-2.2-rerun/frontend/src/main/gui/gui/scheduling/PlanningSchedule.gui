@@ -1,0 +1,19 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// One schedule, to look at only.
+component PlanningSchedule(Schedule schedule) {
+  planningLine@GemRow(height = "fit-content", components = [
+    lineDescription@GemText(value = schedule.description),
+    lineMachine@GemText(value = machineName(schedule.machine)),
+    lineStart@GemText(value = start(schedule.startTime)),
+    lineDuration@GemText(value = duration(schedule.duration, schedule.durationUnit)),
+    lineInterval@GemText(value = interval(schedule.repeatEvery, schedule.repeatUnit)),
+    lineConfirmed@GemText(value = yesNo(schedule.exactTimeSpecified))
+  ]);
+}

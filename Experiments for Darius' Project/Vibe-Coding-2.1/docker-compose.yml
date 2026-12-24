@@ -1,0 +1,15 @@
+# "docker compose up --build" starts the broker and the endless replay of M-1.
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  replay:
+    build: ./replay
+    depends_on:
+      - broker
+    volumes:
+      - ./material:/data:ro

@@ -1,0 +1,17 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import Ftdt.SimulationService;
+
+component RunProgressBlock(SimulationService simulationService,
+    String barHeight,
+    String barWidth) {
+  progressBlock@GemColumn(height = "fit-content", components = [
+    progressTime@GemText(value = timeInfo(simulationService)),
+    progressTrack@GemColumn(width = barWidth, height = barHeight, components = [
+      progressFill@GemColumn(width = fillWidth(simulationService), height = barHeight, components = [])
+    ]),
+    progressPackages@GemText(value = packagesInfo(simulationService))
+  ]);
+}

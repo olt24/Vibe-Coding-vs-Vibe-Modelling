@@ -1,0 +1,81 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* The colours of a twin's state, used by every element that shows one, so that they cannot disagree. */
+[data-state="IDLE"] {
+  --state-background: #e0e0e0;
+  --state-colour: #424242;
+}
+
+[data-state="RUNNING"] {
+  --state-background: #c8e6c9;
+  --state-colour: #1b5e20;
+}
+
+[data-state="OVERHEATED"] {
+  --state-background: #ffcdd2;
+  --state-colour: #b71c1c;
+}
+
+/* The state of a twin as a label. The state is always written out; the colour only repeats it. */
+.state-badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--state-background);
+  color: var(--state-colour);
+}
+
+/* The colour of a package, used by every element that shows one, so that they cannot disagree. */
+[data-colour="RED"] {
+  --package-colour: #d32f2f;
+}
+
+[data-colour="BLUE"] {
+  --package-colour: #1565c0;
+}
+
+[data-colour="WHITE"] {
+  --package-colour: #ffffff;
+}
+
+/* A dot in a package's colour. The dark outline lets the white one be seen. The colour is always written
+   out beside it as well. */
+.package-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border: 1.5px solid #212121;
+  border-radius: 50%;
+  background: var(--package-colour, #9e9e9e);
+  vertical-align: -2px;
+}
+
+/* The mark of a stored run that has no results: the word says which, the colour repeats it. */
+.run-state {
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.run-state[data-run-state="ACTIVE"] {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+.run-state[data-run-state="INTERRUPTED"] {
+  background: #ffe0b2;
+  color: #8a3b00;
+}

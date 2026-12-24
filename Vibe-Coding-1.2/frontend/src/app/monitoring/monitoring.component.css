@@ -1,0 +1,40 @@
+h1 {
+  margin: 0 0 4px;
+}
+
+.source {
+  margin: 0 0 12px;
+}
+
+/* Simulated twins must not be mistaken for the real line. */
+.source[data-source="simulated"] {
+  padding: 8px 12px;
+  border-left: 6px solid #6a1b9a;
+  background: #f3e5f5;
+  color: #4a148c;
+}
+
+.connection {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #eeeeee;
+}
+
+.connection.lost {
+  background: #fff3cd;
+  color: #6d4c00;
+}
+
+.schematic {
+  margin-bottom: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.live-data.outdated {
+  opacity: 0.55;
+}

@@ -1,0 +1,32 @@
+// Plain Java application. It must also build without the surrounding project (see Dockerfile).
+plugins {
+  id 'application'
+}
+
+repositories {
+  mavenCentral()
+}
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
+}
+
+dependencies {
+  implementation 'com.hivemq:hivemq-mqtt-client:1.3.3'
+
+  testImplementation platform('org.junit:junit-bom:5.10.2')
+  testImplementation 'org.junit.jupiter:junit-jupiter'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+  applicationName = 'replay'
+  mainClass = 'dtps.replay.ReplayMain'
+}
+
+test {
+  useJUnitPlatform()
+  systemProperty 'dtps.recording', file('../material/simple_process.csv').absolutePath
+}

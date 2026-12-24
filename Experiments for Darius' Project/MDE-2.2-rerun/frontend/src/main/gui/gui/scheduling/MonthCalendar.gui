@@ -1,0 +1,40 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.scheduling.CalendarDay;
+import Dtps.Schedule;
+
+// One month in weeks from Monday, with every occurrence of every schedule (SCH-2).
+component MonthCalendar(List<Schedule> schedules, Event<Schedule> picked, int year = 0, int month = 0) {
+  calendarColumn@GemColumn(rowGap = "8px", height = "fit-content", components = [
+    navigationRow@GemRow(colGap = "12px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+      previousButton@GemButton(label = "Previous", leftClick = previousMonth()),
+      todayButton@GemButton(label = "Today", leftClick = showToday()),
+      nextButton@GemButton(label = "Next", leftClick = nextMonth()),
+      monthTitle@GemText(value = title(year, month), width = "auto", height = "auto")
+    ]),
+    monthBody@GemColumn(height = "fit-content", components = [
+      weekdayRow@GemRow(height = "fit-content", components = [
+        weekdayMon@GemText(value = "Mon", height = "auto"),
+        weekdayTue@GemText(value = "Tue", height = "auto"),
+        weekdayWed@GemText(value = "Wed", height = "auto"),
+        weekdayThu@GemText(value = "Thu", height = "auto"),
+        weekdayFri@GemText(value = "Fri", height = "auto"),
+        weekdaySat@GemText(value = "Sat", height = "auto"),
+        weekdaySun@GemText(value = "Sun", height = "auto")
+      ]),
+      @iterate(String week : weeks(year, month)) {
+        weekRow@GemRow(height = "fit-content", components = [
+          @iterate(String cell : cells(year, month, week)) {
+            day@CalendarDay(schedules = schedules, cell = cell, picked = picked);
+          }
+        ]);
+      }
+    ])
+  ]);
+}

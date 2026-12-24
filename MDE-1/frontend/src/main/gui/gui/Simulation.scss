@@ -1,0 +1,14 @@
+:host ::ng-deep {
+  .pageTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .runState {
+    font-weight: 600;
+  }
+
+  .statusMessage {
+    min-height: 1.5em;
+  }
+}

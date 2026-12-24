@@ -1,0 +1,20 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.MonitoringVacuumGripper;
+
+component VacuumGripperDetails(MonitoringVacuumGripper gripper) {
+  typeGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+    [ @GemText(value = "Vertical movement"), verticalValue@GemText(value = vertical(gripper.actVerticalUp, gripper.actVerticalDown)) ],
+    [ @GemText(value = "Rotation movement"), turningValue@GemText(value = turning(gripper.actRotRight, gripper.actRotLeft)) ],
+    [ @GemText(value = "Arm movement"), armValue@GemText(value = arm(gripper.actArmOut, gripper.actArmIn)) ],
+    [ @GemText(value = "Compressor on"), compressorOnValue@GemText(value = yesNo(gripper.compressorOn)) ],
+    [ @GemText(value = "Valve open"), valveValue@GemText(value = yesNo(gripper.valve)) ],
+    [ @GemText(value = "Rotation"), rotationValue@GemText(value = degrees(gripper.rotation)) ],
+    [ @GemText(value = "Height"), heightValue@GemText(value = millimetres(gripper.height)) ],
+    [ @GemText(value = "Forward"), forwardValue@GemText(value = millimetres(gripper.forward)) ]
+  ]);
+}

@@ -1,0 +1,41 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemDropdownInput;
+import gui.simulation.ComparedRun;
+import Dtps.Simulation;
+
+// The two choices and, under each, the chosen run. A side shows its run through a loop over at most
+// one run, so that another choice builds it anew.
+component ComparisonBoard(List<Simulation> simulations, String leftId = "", String rightId = "") {
+  boardColumn@GemColumn(height = "fit-content", components = [
+    sides@GemRow(colGap = "24px", rowGap = "24px", wrap = "wrap", height = "fit-content", components = [
+      leftSide@GemColumn(width = "28rem", rowGap = "10px", height = "fit-content", components = [
+        leftInput@GemDropdownInput(width = "100%", labelText = "Left run", options = choices(simulations), entry = leftId),
+        leftPlace@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation leftRun : chosen(simulations, leftId)) {
+            leftValues@ComparedRun(run = leftRun);
+          }
+        ]),
+        @guard(isMissing(simulations, leftId)) {
+          leftNone@GemText(value = "No run chosen", height = "auto");
+        }
+      ]),
+      rightSide@GemColumn(width = "28rem", rowGap = "10px", height = "fit-content", components = [
+        rightInput@GemDropdownInput(width = "100%", labelText = "Right run", options = choices(simulations), entry = rightId),
+        rightPlace@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation rightRun : chosen(simulations, rightId)) {
+            rightValues@ComparedRun(run = rightRun);
+          }
+        ]),
+        @guard(isMissing(simulations, rightId)) {
+          rightNone@GemText(value = "No run chosen", height = "auto");
+        }
+      ])
+    ])
+  ]);
+}

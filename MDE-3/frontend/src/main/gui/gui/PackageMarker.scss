@@ -1,0 +1,33 @@
+// The package markers. The three package colours are data (the colour of the package), not theme
+// colours, so they are fixed here; the white marker has a border so that it shows on any
+// background. gem-text writes its width and height inline, hence !important.
+
+:host ::ng-deep {
+  .redMarker,
+  .blueMarker,
+  .whiteMarker {
+    display: inline-block;
+    width: auto !important;
+    height: auto !important;
+    margin-top: 0.25rem;
+    padding: 0 0.5rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #5a5a5a;
+  }
+
+  .redMarker {
+    background-color: #d32f2f;
+    color: #ffffff;
+  }
+
+  .blueMarker {
+    background-color: #1565c0;
+    color: #ffffff;
+  }
+
+  .whiteMarker {
+    background-color: #ffffff;
+    color: #1a1a1a;
+  }
+}

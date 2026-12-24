@@ -1,0 +1,18 @@
+<!-- Always there, so that a screen reader hears what appears in it; each notice by itself. -->
+<div role="status" aria-atomic="false">
+  @if (runs().length > 0) {
+    <ul>
+      @for (runId of runs(); track runId) {
+        <li [attr.data-run]="runId">
+          <span class="text"><i class="fa fa-flag-checkered" aria-hidden="true"></i> Run {{ runId }} has ended.</span>
+          <a mat-flat-button color="primary" class="open" [href]="'/runs/' + runId"
+             [attr.aria-label]="'Open results of run ' + runId" (click)="open(runId, $event)">Open results</a>
+          <button mat-icon-button type="button" class="dismiss"
+                  [attr.aria-label]="'Dismiss the notice about run ' + runId" (click)="dismiss(runId)">
+            <i class="fa fa-times" aria-hidden="true"></i>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

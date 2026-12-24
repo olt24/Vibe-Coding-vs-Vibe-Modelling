@@ -1,0 +1,32 @@
+// State colours of the line schematic. This framework version ships no central colour variables,
+// so the three state colours are defined here once, as variables; light-dark() gives both the
+// light and the dark mode value (which one applies follows the color-scheme the framework sets on the page, not the operating system). No colour is a component parameter or appears anywhere else.
+:host {
+  --schematic-idle: light-dark(#d9d9d9, #4a4a4a);
+  --schematic-running: light-dark(#9bd39b, #2e7d32);
+  --schematic-overheated: light-dark(#f2a0a0, #b71c1c);
+  --schematic-text: light-dark(#1a1a1a, #f2f2f2);
+  display: block;
+}
+
+:host ::ng-deep .idleBox,
+:host ::ng-deep .runningBox,
+:host ::ng-deep .overheatedBox {
+  min-width: 11rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  color: var(--schematic-text);
+}
+
+:host ::ng-deep .idleBox {
+  background: var(--schematic-idle);
+}
+
+:host ::ng-deep .runningBox {
+  background: var(--schematic-running);
+}
+
+:host ::ng-deep .overheatedBox {
+  background: var(--schematic-overheated);
+}

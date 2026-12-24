@@ -1,0 +1,36 @@
+package gui.simulation;
+
+import Dtps.SimMachine;
+import Dtps.Simulation;
+import gui.common.FileDownloadButton;
+import gui.simulation.SlotDetails;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// Everything about one run, with stop while it runs and restart once it has ended (SIM-5, SIM-6), and the
+// export of its configuration (SIM-8). It asks to
+// be closed with an event: a two-way parameter set by the component's own code does not reach the page.
+component RunDetails(Simulation run, Event<Void> closed) {
+  runDetails@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+    runTitle@GemText(value = getTitle(run)),
+    runId@GemText(value = getIdText(run)),
+    runSummary@GemText(value = getSummary(run)),
+    runMode@GemText(value = getModeText(run)),
+    runActions@GemRow(height = "fit-content", colGap = "0.5rem", components = [
+      @guard(isRunning(run)) {
+        stopButton@GemButton(label = "Stop", leftClick = stop(run));
+      } else {
+        restartButton@GemButton(label = "Restart", leftClick = restart(run));
+      },
+      @FileDownloadButton(fileName = getExportName(run), content = getExportContent(run)),
+      closeButton@GemButton(label = "Close", leftClick = close())
+    ]),
+    slotList@GemColumn(height = "fit-content", components = [
+      @iterate(SimMachine slot : getSlots(run)) {
+        @SlotDetails(slot = slot);
+      }
+    ])
+  ]);
+}

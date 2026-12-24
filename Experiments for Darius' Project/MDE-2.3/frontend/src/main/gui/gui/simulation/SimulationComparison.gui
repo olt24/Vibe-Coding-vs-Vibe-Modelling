@@ -1,0 +1,33 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import gui.common.NavContainer;
+import gui.simulation.ComparisonSide;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.input.GemDropdownInput;
+
+// Two runs chosen by the user, side by side (SIM-10). The choices have a fixed width: the dropdown draws a
+// mark beyond its right edge, which a full-width one pushes off the page.
+page SimulationComparison(List<Simulation> simulations, ?String leftRun = "", ?String rightRun = "") {
+  @NavContainer(heading = "Simulation comparison", content = [
+    sides@GemRow(height = "fit-content", wrap = "wrap", colGap = "1.5rem", rowGap = "1.5rem", components = [
+      leftColumn@GemColumn(height = "fit-content", rowGap = "0.75rem", components = [
+        leftChoice@GemDropdownInput(labelText = "First run", options = getRunOptions(simulations), entry = leftRun, width = "32ch"),
+        leftSide@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation left : getChosen(simulations, leftRun)) {
+            @ComparisonSide(run = left);
+          }
+        ])
+      ]),
+      rightColumn@GemColumn(height = "fit-content", rowGap = "0.75rem", components = [
+        rightChoice@GemDropdownInput(labelText = "Second run", options = getRunOptions(simulations), entry = rightRun, width = "32ch"),
+        rightSide@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation right : getChosen(simulations, rightRun)) {
+            @ComparisonSide(run = right);
+          }
+        ])
+      ])
+    ])
+  ]);
+}

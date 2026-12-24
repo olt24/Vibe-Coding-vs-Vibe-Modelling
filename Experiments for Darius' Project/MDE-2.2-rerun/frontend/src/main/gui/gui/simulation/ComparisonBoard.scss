@@ -1,0 +1,8 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  /* side by side while there is room, below each other otherwise */
+  .leftSide, .rightSide {
+    max-width: 100%;
+  }
+}

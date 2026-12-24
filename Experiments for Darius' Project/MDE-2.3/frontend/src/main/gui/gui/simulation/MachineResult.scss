@@ -1,0 +1,22 @@
+.machineBox {
+  flex: 0 0 auto;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--dtps-color-border);
+}
+
+:host ::ng-deep .machineName,
+:host ::ng-deep .machineLabel,
+:host ::ng-deep .machineValue,
+:host ::ng-deep .notStarted {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .machineName {
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .machineLabel,
+:host ::ng-deep .notStarted {
+  color: var(--dtps-color-muted);
+}

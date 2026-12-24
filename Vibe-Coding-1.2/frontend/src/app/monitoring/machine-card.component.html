@@ -1,0 +1,31 @@
+<!-- A click anywhere on the card asks for the details. The button is for keyboard users; its click arrives here too. -->
+<mat-card class="card" [attr.data-machine]="twin.machineName" (click)="details.emit(twin.machineName)">
+  <mat-card-header class="header">
+    <mat-card-title>
+      <button type="button" class="open-details" aria-haspopup="dialog">{{ twin.machineName }}</button>
+    </mat-card-title>
+    <span class="state state-badge" [attr.data-state]="twin.state">
+      <i class="fa {{ stateIcon }}" aria-hidden="true"></i> {{ twin.state }}
+    </span>
+  </mat-card-header>
+  <mat-card-content>
+    <dl class="summary">
+      @for (line of summary; track line.label) {
+        <div class="line">
+          <dt>{{ line.label }}</dt>
+          <dd>{{ line.value }}</dd>
+        </div>
+      }
+    </dl>
+    <figure class="activity">
+      <app-plotly-chart [data]="trace" [layout]="layout" [config]="config" />
+      <figcaption>
+        @if (samples.length) {
+          Running in {{ runningSamples }} of the last {{ samples.length }} s
+        } @else {
+          No activity samples yet
+        }
+      </figcaption>
+    </figure>
+  </mat-card-content>
+</mat-card>

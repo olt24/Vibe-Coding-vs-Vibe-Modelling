@@ -1,0 +1,17 @@
+package gui;
+
+import mc.fenix.basic.GemText;
+
+// A small marker for a package in a machine box of the schematic (SRS MON-2): its label (the
+// package ID) in the package's colour. Exactly one of the three variants is drawn.
+component PackageMarker(String label, String colourName) {
+  @guard(isRed()) {
+    redMarker@GemText(value = label);
+  }
+  @guard(isBlue()) {
+    blueMarker@GemText(value = label);
+  }
+  @guard(isWhite()) {
+    whiteMarker@GemText(value = label);
+  }
+}

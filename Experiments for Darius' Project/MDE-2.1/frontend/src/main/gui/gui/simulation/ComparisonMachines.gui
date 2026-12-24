@@ -1,0 +1,39 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import Dtps.SimMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// the results of every machine of one run that has one (SRS SIM-10, Table 4.3), one row each
+// in line order; it brings no toggle, the view decides when to draw it
+component ComparisonMachines(Simulation run) {
+  machinesBody@GemColumn(rowGap = "2px", height = "fit-content", components = [
+    machinesTitle@GemText(value = getTitle(), size = "1.2rem", weight = "bold", height = "auto"),
+    machinesHeader@GemRow(colGap = "8px", height = "fit-content", components = [
+      keyHeader@GemText(value = "Machine", weight = "bold", width = "11rem", height = "auto"),
+      processedHeader@GemText(value = "Processed", weight = "bold", width = "6rem", height = "auto"),
+      errorsHeader@GemText(value = "Errors", weight = "bold", width = "5rem", height = "auto"),
+      downtimeHeader@GemText(value = "Downtime", weight = "bold", width = "8rem", height = "auto"),
+      plantHeader@GemText(value = "Plant duration", weight = "bold", width = "9rem", height = "auto"),
+      realMsHeader@GemText(value = "Real (ms)", weight = "bold", width = "8rem", height = "auto"),
+      realSecondsHeader@GemText(value = "Real (s)", weight = "bold", width = "6rem", height = "auto"),
+      consumptionHeader@GemText(value = "Consumption", weight = "bold", width = "7rem", height = "auto"),
+      throughputHeader@GemText(value = "Throughput", weight = "bold", width = "9rem", height = "auto")
+    ]),
+    @iterate(SimMachine slot : getSlots()) {
+      machineRow@GemRow(colGap = "8px", height = "fit-content", components = [
+        keyCell@GemText(value = keyOf(slot), width = "11rem", height = "auto"),
+        processedCell@GemText(value = processedOf(slot), width = "6rem", height = "auto"),
+        errorsCell@GemText(value = errorsOf(slot), width = "5rem", height = "auto"),
+        downtimeCell@GemText(value = downtimeOf(slot), width = "8rem", height = "auto"),
+        plantCell@GemText(value = plantOf(slot), width = "9rem", height = "auto"),
+        realMsCell@GemText(value = realMsOf(slot), width = "8rem", height = "auto"),
+        realSecondsCell@GemText(value = realSecondsOf(slot), width = "6rem", height = "auto"),
+        consumptionCell@GemText(value = consumptionOf(slot), width = "7rem", height = "auto"),
+        throughputCell@GemText(value = throughputOf(slot), width = "9rem", height = "auto")
+      ]);
+    }
+  ]);
+}

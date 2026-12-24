@@ -1,0 +1,46 @@
+<h2>Results</h2>
+<dl class="facts">
+  @for (fact of facts; track fact.key) {
+    <dt>{{ fact.label }}</dt>
+    <dd [attr.data-result]="fact.key">{{ fact.value }}</dd>
+  }
+</dl>
+
+<h2>Machines</h2>
+<p class="most-overheated">{{ mostOverheated }}</p>
+<div class="scroll">
+  <table class="machines">
+    <thead>
+      <tr>
+        <th scope="col">Machine</th>
+        <th scope="col">Energy (Wh)</th>
+        <th scope="col">Share of total energy (%)</th>
+        <th scope="col">Energy per generated package (Wh)</th>
+        <th scope="col">Overheating events</th>
+        <th scope="col">Processed packages</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (machine of results.machines; track machine.machineName) {
+        <tr [attr.data-machine]="machine.machineName">
+          <th scope="row">{{ machine.machineName }}</th>
+          <td>{{ two(machine.energyWh) }}</td>
+          <td>{{ two(machine.energySharePercent) }}</td>
+          <td>{{ two(machine.energyPerPackageWh) }}</td>
+          <td>{{ machine.overheatingCounter }}</td>
+          <td>{{ machine.processedSteps }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<h2>Charts</h2>
+<div class="charts">
+  @for (chart of charts; track chart.key) {
+    <figure [attr.data-chart]="chart.key">
+      <figcaption>{{ chart.title }}</figcaption>
+      <app-plotly-chart [data]="chart.data" [layout]="chart.layout" [config]="chartConfig" />
+    </figure>
+  }
+</div>

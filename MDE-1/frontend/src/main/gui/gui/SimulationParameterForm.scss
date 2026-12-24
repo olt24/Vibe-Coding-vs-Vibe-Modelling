@@ -1,0 +1,20 @@
+:host ::ng-deep {
+  .form {
+    gap: 8px;
+  }
+
+  .formTitle,
+  .machineTitle {
+    font-weight: 600;
+  }
+
+  .problemText {
+    color: light-dark(#b00020, #ff8a80);
+    min-height: 1.5em;
+  }
+
+  .durationText {
+    font-variant-numeric: tabular-nums;
+    padding: 4px 0;
+  }
+}

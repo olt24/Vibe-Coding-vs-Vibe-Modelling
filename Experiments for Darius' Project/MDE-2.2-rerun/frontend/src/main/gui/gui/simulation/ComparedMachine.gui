@@ -1,0 +1,21 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.simulation.ComparedResult;
+import Dtps.SimMachine;
+import Dtps.SimConfig;
+
+// One machine of a compared run, named by its slot key; its results appear when it starts.
+component ComparedMachine(SimMachine slot, SimConfig config) {
+  machineBody@GemColumn(rowGap = "4px", height = "fit-content", components = [
+    machineName@GemText(value = keyOf(config.processName), height = "auto"),
+    @guard(hasResult(slot)) {
+      machineResult@ComparedResult(result = slot.result);
+    } else {
+      noResult@GemText(value = "No result", height = "auto");
+    }
+  ]);
+}

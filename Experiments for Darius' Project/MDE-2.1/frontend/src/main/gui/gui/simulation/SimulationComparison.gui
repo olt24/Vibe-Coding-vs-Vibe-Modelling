@@ -1,0 +1,54 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.input.GemDropdownInput;
+import gui.common.NavContainer;
+import gui.simulation.ComparisonMachines;
+
+// - the two sides are chosen by the run's identifier (page parameters), so a choice survives a
+//   new run and a re-sort; the runs are handed on again when one is added
+// - the rows are one list of labels, each row a GemRow with the label and the two values, so the
+//   sides line up; a helper method is used once per file
+// - the machine results of a side are drawn only while it is expanded: the iterable is empty
+//   otherwise, which needs no guard
+page SimulationComparison(List<Simulation> simulations, String leftId, String rightId, boolean leftExpanded,
+    boolean rightExpanded) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Simulation Comparison", size = "2rem", weight = "bold", height = "auto"),
+
+    chooseRow@GemRow(colGap = "16px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+      leftChoice@GemDropdownInput(labelText = "Left run", width = "20rem", options = getLeftOptions(), entry = leftId),
+      rightChoice@GemDropdownInput(labelText = "Right run", width = "20rem", options = getRightOptions(), entry = rightId)
+    ]),
+
+    comparisonRows@GemColumn(rowGap = "4px", height = "fit-content", components = [
+      @iterate(String label : getRowLabels()) {
+        comparisonRow@GemRow(colGap = "16px", height = "fit-content", components = [
+          rowLabel@GemText(value = label, weight = "bold", width = "20rem", height = "auto"),
+          leftValue@GemText(value = getLeftValue(label), width = "14rem", height = "auto"),
+          rightValue@GemText(value = getRightValue(label), width = "14rem", height = "auto")
+        ]);
+      }
+    ]),
+
+    toggleRow@GemRow(colGap = "16px", height = "fit-content", components = [
+      leftToggle@GemButton(label = leftToggleText(), leftClick = toggleLeft()),
+      rightToggle@GemButton(label = rightToggleText(), leftClick = toggleRight())
+    ]),
+
+    leftMachines@GemColumn(rowGap = "4px", height = "fit-content", components = [
+      @iterate(Simulation openLeft : getLeftExpandedRuns()) {
+        leftMachineResults@ComparisonMachines(run = openLeft);
+      }
+    ]),
+    rightMachines@GemColumn(rowGap = "4px", height = "fit-content", components = [
+      @iterate(Simulation openRight : getRightExpandedRuns()) {
+        rightMachineResults@ComparisonMachines(run = openRight);
+      }
+    ])
+  ]);
+}

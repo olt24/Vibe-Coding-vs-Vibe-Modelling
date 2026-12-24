@@ -1,0 +1,41 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemTextInput;
+import mc.fenix.input.GemDropdownInput;
+
+// The form for a new schedule; every field is required (SCH-1).
+component NewScheduleForm(String description = "",
+    String machine = "",
+    String startDate = "",
+    String duration = "",
+    String durationUnit = "MINUTES",
+    String repeatEvery = "",
+    String repeatUnit = "WEEKS",
+    String problem = "") {
+  formCard@GemCard(title = "New schedule", component =
+    formBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+      whatRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+        descriptionInput@GemTextInput(width = "22rem", labelText = "Description", entry = description),
+        machineInput@GemDropdownInput(width = "18rem", labelText = "Machine", options = machineOptions(), entry = machine),
+        startInput@GemTextInput(width = "12rem", labelText = "Start date", inputType = "date", entry = startDate)
+      ]),
+      whenRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+        durationInput@GemTextInput(width = "9rem", labelText = "Duration", inputType = "number", entry = duration),
+        durationUnitInput@GemDropdownInput(width = "10rem", labelText = "Unit of duration", options = durationUnitOptions(), entry = durationUnit),
+        everyInput@GemTextInput(width = "9rem", labelText = "Repeat every", inputType = "number", entry = repeatEvery),
+        repeatUnitInput@GemDropdownInput(width = "10rem", labelText = "Unit of interval", options = repeatUnitOptions(), entry = repeatUnit)
+      ]),
+      @guard(hasProblem(problem)) {
+        problemText@GemText(value = problem, height = "auto");
+      },
+      createButton@GemButton(label = "Create schedule", leftClick = createSchedule())
+    ])
+  );
+}

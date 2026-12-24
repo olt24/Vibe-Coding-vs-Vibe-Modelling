@@ -1,0 +1,57 @@
+# The whole system on one host. Start it with "gradle composeUp", which first builds the two ftdt images,
+# and stop it with "docker compose down". Settings can come from the environment or from the .env file.
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  backend:
+    image: ftdt-backend
+    # Built locally. Compose must never fetch an image of this name from a registry.
+    pull_policy: never
+    ports:
+      - "8080:8080"
+    environment:
+      # The bundled broker, unless another one, such as the line's, is configured.
+      FTDT_MQTT_URL: ${FTDT_MQTT_URL:-tcp://mosquitto:1883}
+      FTDT_MQTT_USERNAME: ${FTDT_MQTT_USERNAME:-}
+      FTDT_MQTT_PASSWORD: ${FTDT_MQTT_PASSWORD:-}
+      # A whole number to repeat runs and suggestions for testing; empty for a random seed.
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+      # The database lives in the volume below.
+      FTDT_DB_URL: jdbc:h2:file:/data/ftdt;DB_CLOSE_ON_EXIT=FALSE
+    volumes:
+      # Kept by "docker compose down"; "docker compose down -v" deletes it.
+      - ftdt-data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+    # On a stop the backend still stores an active simulation run, which for a very large one takes a
+    # while. Docker would otherwise kill it after 10 seconds, and the run's results would be lost.
+    stop_grace_period: 2m
+
+  replay:
+    image: ftdt-replay
+    pull_policy: never
+    # Runs only while COMPOSE_PROFILES contains "replay".
+    profiles:
+      - replay
+    environment:
+      # Deliberately not a variable: the replay must never publish to the line's broker.
+      REPLAY_BROKER_URL: tcp://mosquitto:1883
+      REPLAY_FILE: /recording/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-1000000}
+    volumes:
+      - ./material/simple_process.csv:/recording/simple_process.csv:ro
+    depends_on:
+      - mosquitto
+    # No restart: after its last pass the replay stays ended.
+
+volumes:
+  # Compose puts the project name in front of this name.
+  ftdt-data:

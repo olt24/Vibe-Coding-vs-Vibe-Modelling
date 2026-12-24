@@ -1,0 +1,45 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+
+// one day of the month calendar (SRS SCH-2): the day number and, for each machine, the labelled
+// occurrences of its schedules on that day; an element is coloured by its instance name, so each
+// machine has its own loop and its own names
+component CalendarDay(String dayText, List<Schedule> schedules, Event<String> selected) {
+  calendarDay@GemColumn(width = "100%", rowGap = "2px", height = "fit-content", components = [
+    dayNumberText@GemText(value = getDayNumber(), weight = "bold", height = "auto"),
+    sortingLineColumn@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String sortingLineItem : sortingLineEntries()) {
+        sortingLineEntry@GemButton(label = sortingLineLabel(sortingLineItem), leftClick = selectSortingLine(sortingLineItem), margin = "0");
+      }
+    ]),
+    vacuumGripper1Column@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String vacuumGripper1Item : vacuumGripper1Entries()) {
+        vacuumGripper1Entry@GemButton(label = vacuumGripper1Label(vacuumGripper1Item), leftClick = selectVacuumGripper1(vacuumGripper1Item), margin = "0");
+      }
+    ]),
+    conveyorBeltColumn@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String conveyorBeltItem : conveyorBeltEntries()) {
+        conveyorBeltEntry@GemButton(label = conveyorBeltLabel(conveyorBeltItem), leftClick = selectConveyorBelt(conveyorBeltItem), margin = "0");
+      }
+    ]),
+    vacuumGripper2Column@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String vacuumGripper2Item : vacuumGripper2Entries()) {
+        vacuumGripper2Entry@GemButton(label = vacuumGripper2Label(vacuumGripper2Item), leftClick = selectVacuumGripper2(vacuumGripper2Item), margin = "0");
+      }
+    ]),
+    multiProcessingColumn@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String multiProcessingItem : multiProcessingEntries()) {
+        multiProcessingEntry@GemButton(label = multiProcessingLabel(multiProcessingItem), leftClick = selectMultiProcessing(multiProcessingItem), margin = "0");
+      }
+    ]),
+    highBayColumn@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String highBayItem : highBayEntries()) {
+        highBayEntry@GemButton(label = highBayLabel(highBayItem), leftClick = selectHighBay(highBayItem), margin = "0");
+      }
+    ])
+  ]);
+}

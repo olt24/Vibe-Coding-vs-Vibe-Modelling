@@ -1,0 +1,9 @@
+:host ::ng-deep {
+  .machineList {
+    max-width: 40rem;
+  }
+
+  .machineCards .cardItem {
+    flex: 0 0 18rem;
+  }
+}

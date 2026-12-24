@@ -1,0 +1,20 @@
+**/.gradle/
+**/.idea/
+**/package-lock.json      # only use yarn
+**/build/
+**/target/
+yarn.lock
+**/gradlew
+**/gradlew.bat
+gradle/
+**/*.log
+.npmrc
+**/.npmrc
+*.class
+.claude/skills
+CLAUDE.md
+
+data/
+
+# secrets of a deployment
+.env

@@ -1,0 +1,19 @@
+@mixin badge($color) {
+  display: inline-block;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  border: 2px solid $color;
+  color: $color;
+  font-size: 0.85rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .stoppedBadge { @include badge(var(--dtps-state-stopped)); }
+:host ::ng-deep .runningBadge { @include badge(var(--dtps-state-running)); }
+:host ::ng-deep .uninitializedIdleBadge { @include badge(var(--dtps-state-uninitialized-idle)); }
+:host ::ng-deep .initializedIdleBadge { @include badge(var(--dtps-state-initialized-idle)); }
+:host ::ng-deep .uninitializedActiveBadge { @include badge(var(--dtps-state-uninitialized-active)); }
+:host ::ng-deep .initializedActiveBadge { @include badge(var(--dtps-state-initialized-active)); }
+:host ::ng-deep .errorBadge { @include badge(var(--dtps-state-error)); }

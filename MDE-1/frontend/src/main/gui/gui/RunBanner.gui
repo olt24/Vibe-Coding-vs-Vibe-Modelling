@@ -1,0 +1,41 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import Ftdt.SimulationService;
+
+component RunBanner(SimulationService simulationService,
+    ?long dismissedRunId = 0L) {
+  runBanner@GemColumn(height = "fit-content", components = [
+    bannerActive@GemColumn(height = "fit-content", components = [
+      @guard(isBannerActive(simulationService)) {
+        activeText@GemText(value = activeInfo(simulationService));
+        activeProgress@RunProgressBlock(simulationService = simulationService,
+            barHeight = "8px", barWidth = "300px");
+      }
+    ]),
+    bannerEnded@GemColumn(height = "fit-content", components = [
+      @guard(isBannerEnded(simulationService)) {
+        endedText@GemText(value = endedInfo(simulationService));
+        openResults@GemButton(label = "Open results",
+            leftClick = openEndedResults(simulationService));
+      }
+    ]),
+    offerOverlay@GemColumn(height = "fit-content", components = [
+      @guard(offerOpen(simulationService, dismissedRunId)) {
+        offerCard@GemColumn(width = "40ch", height = "fit-content", components = [
+          offerTitle@GemText(value = "Run ended"),
+          offerText@GemText(value = endedInfo(simulationService)),
+          offerButtons@GemRow(height = "fit-content", components = [
+            offerOpenResults@GemButton(label = "Open results",
+                leftClick = openOfferedResults(simulationService)),
+            offerClose@GemButton(label = "Close",
+                leftClick = dismissOffer(simulationService))
+          ])
+        ]);
+      }
+    ])
+  ]);
+}

@@ -1,0 +1,19 @@
+:host ::ng-deep {
+  /* the same columns as the header of the list */
+  .runRow {
+    display: grid;
+    grid-template-columns: var(--run-columns);
+    column-gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--app-border-color);
+  }
+
+  .runRow > * {
+    overflow-wrap: anywhere;
+  }
+
+  .runRow .detailsButton .gem-button {
+    min-width: 0;
+    margin: 0;
+  }
+}

@@ -1,0 +1,55 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemButton;
+
+// The occurrences of one schedule on one day, each selectable (SCH-4), coloured by machine; the label of an unconfirmed schedule begins
+// with a warning mark (SCH-2). The colour is chosen by guards, because instance names are the only CSS
+// classes. They stand outside the loop, so that a day with many occurrences stays quick to draw.
+component CalendarEntry(Schedule schedule, String day, Event<Void> selected) {
+  entryBox@GemColumn(height = "fit-content", components = [
+    @guard(isSortingLine(schedule)) {
+      sortingLineList@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          sortingLineEntry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    },
+    @guard(isFirstGripper(schedule)) {
+      vacuumGripper1List@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          vacuumGripper1Entry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    },
+    @guard(isConveyorBelt(schedule)) {
+      conveyorBeltList@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          conveyorBeltEntry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    },
+    @guard(isSecondGripper(schedule)) {
+      vacuumGripper2List@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          vacuumGripper2Entry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    },
+    @guard(isMultiProcessing(schedule)) {
+      multiProcessingList@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          multiProcessingEntry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    },
+    @guard(isHighBay(schedule)) {
+      highBayList@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+        @iterate(String time : getTimes(schedule, day)) {
+          highBayEntry@GemButton(label = getLabel(schedule, time), width = "100%", margin = "0", leftClick = select());
+        }
+      ]);
+    }
+  ]);
+}

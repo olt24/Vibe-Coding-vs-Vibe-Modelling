@@ -1,0 +1,43 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemTextInput;
+import mc.fenix.charts.GemLineChart;
+
+// The daily throughput profile around a peak window and the slots it suggests for a maintenance of
+// the entered duration (SCH-6). The window belongs to this view alone and is not stored.
+component SlotSuggestions(String duration,
+    String durationUnit,
+    Event<String> picked,
+    String peakStart = "08:00",
+    String peakEnd = "16:00") {
+  slotsBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+    slotsTitle@GemText(value = "Maintenance slot suggestions", height = "auto"),
+    peakRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+      peakStartInput@GemTextInput(width = "9rem", labelText = "Peak from", inputType = "time", entry = peakStart),
+      peakEndInput@GemTextInput(width = "9rem", labelText = "Peak to", inputType = "time", entry = peakEnd)
+    ]),
+    @guard(isWindow(peakStart, peakEnd)) {
+      slotsResult@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        profileChart@GemLineChart(data = profileData(peakStart, peakEnd), maxValue = 100, minValue = 0, showConfig = false),
+        bestRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+          bestText@GemText(value = bestLabel(duration, durationUnit, peakStart, peakEnd), width = "auto", height = "auto"),
+          bestButton@GemButton(label = "Use best slot", leftClick = pickBest(duration, durationUnit, peakStart, peakEnd))
+        ]),
+        @guard(hasAlternative(duration, durationUnit, peakStart, peakEnd)) {
+          alternativeRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+            alternativeText@GemText(value = alternativeLabel(duration, durationUnit, peakStart, peakEnd), width = "auto", height = "auto"),
+            alternativeButton@GemButton(label = "Use alternative", leftClick = pickAlternative(duration, durationUnit, peakStart, peakEnd))
+          ]);
+        }
+      ]);
+    } else {
+      windowProblem@GemText(value = "Enter the start and end of the peak window.", height = "auto");
+    }
+  ]);
+}

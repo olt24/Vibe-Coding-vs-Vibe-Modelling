@@ -1,0 +1,37 @@
+.planning {
+  flex: 0 0 auto;
+}
+
+.chartBox {
+  flex: 0 0 auto;
+}
+
+:host ::ng-deep .prototypeNote,
+:host ::ng-deep .timelineTitle,
+:host ::ng-deep .suggestionTitle,
+:host ::ng-deep .draftTitle,
+:host ::ng-deep .scheduleTitle,
+:host ::ng-deep .noDraft,
+:host ::ng-deep .draftLine,
+:host ::ng-deep .scheduleLine {
+  height: auto !important;
+}
+
+:host ::ng-deep .timelineTitle,
+:host ::ng-deep .suggestionTitle,
+:host ::ng-deep .draftTitle,
+:host ::ng-deep .scheduleTitle {
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .bestText,
+:host ::ng-deep .secondText {
+  width: auto !important;
+  height: auto !important;
+  min-width: 34rem;
+}
+
+:host ::ng-deep .bestButton button,
+:host ::ng-deep .secondButton button {
+  white-space: nowrap;
+}

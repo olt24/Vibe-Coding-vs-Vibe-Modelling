@@ -1,0 +1,15 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemTextInput;
+
+// One run parameter: an input and, while its entry is outside the range of its kind, the range.
+component RunParameterField(String label, String kind, ?String entry) {
+  field@GemColumn(width = "14rem", height = "auto", components = [
+    fieldInput@GemTextInput(labelText = label, entry = entry),
+    @guard(isOutsideRange(kind, entry)) {
+      fieldError@GemText(value = getRangeText(kind));
+    }
+  ]);
+}

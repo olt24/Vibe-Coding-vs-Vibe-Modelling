@@ -1,0 +1,22 @@
+package gui.simulation;
+
+import Dtps.SimMachine;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// One slot of a run with its action log, collapsed until it is asked for (SIM-5, SIM-7).
+component SlotDetails(SimMachine slot, ?boolean logOpen = false) {
+  slotBox@GemColumn(height = "fit-content", rowGap = "0.25rem", components = [
+    slotHead@GemRow(height = "fit-content", wrap = "wrap", vAlign = "center", colGap = "1rem", components = [
+      slotName@GemText(value = getSlotKey(slot)),
+      slotCount@GemText(value = getProcessedText(slot)),
+      slotState@GemText(value = getStateText(slot)),
+      logButton@GemButton(label = getLogToggleLabel(logOpen), leftClick = toggleLog())
+    ]),
+    @guard(isLogShown(logOpen)) {
+      logText@GemText(value = getLogText(slot));
+    }
+  ]);
+}

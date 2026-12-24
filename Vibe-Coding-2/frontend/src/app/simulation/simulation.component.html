@@ -1,0 +1,105 @@
+<h1>Simulation</h1>
+@if (view$ | async; as view) {
+  <div role="status">
+    @if (view.lost) {
+      <p class="notice lost">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        Connection to the backend lost. Reconnecting…
+        @if (view.active) {
+          The progress shown may be out of date.
+        }
+      </p>
+    }
+  </div>
+
+  <div class="layout">
+    <form [formGroup]="form" (ngSubmit)="start()" novalidate>
+      <fieldset formGroupName="duration">
+        <legend>Simulation duration</legend>
+        <div class="fields">
+          @for (part of [['days', 'Days'], ['hours', 'Hours'], ['minutes', 'Minutes']]; track part[0]) {
+            <mat-form-field>
+              <mat-label>{{ part[1] }}</mat-label>
+              <input matInput type="number" inputmode="numeric" step="1" [formControlName]="part[0]">
+              <mat-error>{{ form.get(['duration', part[0]])?.errors?.['limits'] }}</mat-error>
+            </mat-form-field>
+          }
+        </div>
+        @if (form.controls.duration.errors?.['total']; as message) {
+          <p class="field-error" role="alert">{{ message }}</p>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Speed and packages</legend>
+        <div class="fields">
+          <mat-form-field>
+            <mat-label>Speed multiplier s</mat-label>
+            <input matInput type="number" inputmode="numeric" step="1" formControlName="speedMultiplier">
+            <mat-error>{{ form.controls.speedMultiplier.errors?.['limits'] }}</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Package generation interval g</mat-label>
+            <input matInput type="number" inputmode="decimal" step="0.1" formControlName="packageGenerationInterval">
+            <mat-error>{{ form.controls.packageGenerationInterval.errors?.['limits'] }}</mat-error>
+          </mat-form-field>
+        </div>
+      </fieldset>
+
+      <fieldset formGroupName="machinePowerMultipliers">
+        <legend>Machine power multipliers m</legend>
+        <div class="fields">
+          @for (machine of machines; track machine) {
+            <mat-form-field>
+              <mat-label>{{ machine }}</mat-label>
+              <input matInput type="number" inputmode="decimal" step="0.1" [formControlName]="machine">
+              <mat-error>{{ form.controls.machinePowerMultipliers.controls[machine].errors?.['limits'] }}</mat-error>
+            </mat-form-field>
+          }
+        </div>
+      </fieldset>
+
+      <dl class="derived">
+        <dt>Simulation duration T</dt>
+        <dd class="duration-minutes">{{ durationText() }}</dd>
+        <dt>Real duration T ÷ s</dt>
+        <dd class="real-duration">{{ realDurationText() }}</dd>
+      </dl>
+
+      <!-- For who is here for the first time: the defaults take long, and a run need not be waited for. -->
+      <p class="first-run">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        With the default settings a run takes 75 minutes. You can stop it at any time with
+        <strong>Stop run</strong>; its results are kept.
+      </p>
+
+      <div class="buttons">
+        <!-- Usable during a run too: whether a run may start is for the backend to say. -->
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || pending">
+          <i class="fa fa-play" aria-hidden="true"></i>
+          Start run
+        </button>
+        <button mat-stroked-button type="button" [disabled]="!view.active || pending" (click)="stop()">
+          <i class="fa fa-stop" aria-hidden="true"></i>
+          Stop run
+        </button>
+        <!-- Changes the form only. -->
+        <button mat-button type="button" (click)="values.restoreDefaults()">
+          <i class="fa fa-undo" aria-hidden="true"></i>
+          Restore defaults
+        </button>
+      </div>
+      @if (failure) {
+        <p class="notice failure" role="alert">{{ failure }}</p>
+      }
+    </form>
+
+    <section class="progress" aria-label="Progress of the run" [class.stale]="view.lost">
+      @if (view.active) {
+        <app-run-progress [run]="view.active" />
+      } @else if (view.known) {
+        <p>No run is active.</p>
+      }
+    </section>
+  </div>
+}

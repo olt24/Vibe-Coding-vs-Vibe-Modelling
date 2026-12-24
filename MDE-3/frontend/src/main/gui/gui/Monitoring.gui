@@ -1,0 +1,48 @@
+package gui;
+
+import Ftdt.SortingLineTwin;
+import Ftdt.VacuumGripperTwin;
+import Ftdt.ConveyorBeltTwin;
+import Ftdt.MultiProcessingTwin;
+import Ftdt.HighBayTwin;
+import Ftdt.ActivitySample;
+import Ftdt.SimulationService;
+import Ftdt.SimPackage;
+import Ftdt.SimulatedTwin;
+import Ftdt.SimulatedSample;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.charts.GemTimeSeriesChart;
+import gui.navigation.NavContainer;
+
+page Monitoring(SimulationService simulationService, List<SortingLineTwin> sortingLineTwins, List<VacuumGripperTwin> vacuumGripperTwins, List<ConveyorBeltTwin> conveyorBeltTwins, List<MultiProcessingTwin> multiProcessingTwins, List<HighBayTwin> highBayTwins, List<ActivitySample> activitySamples, List<SimPackage> simPackages, List<SimulatedTwin> simulatedTwins, List<SimulatedSample> simulatedSamples, ?boolean detailsOpen = false, String selectedMachine = "") {
+  @NavContainer(simulationService = simulationService, content = [
+    pageColumn@GemColumn(components = [
+      headerRow@GemRow(components = [
+        @GemText(value = "Monitoring"),
+        sourceLabel@GemText(value = getSourceLabel())
+      ]),
+      schematic@LineSchematic(sortingLine01State = getSortingLine01State(), vacuumGripper02State = getVacuumGripper02State(), conveyorBelt01State = getConveyorBelt01State(), vacuumGripper01State = getVacuumGripper01State(), multiProcessing01State = getMultiProcessing01State(), highBay01State = getHighBay01State(), simPackages = getSchematicPackages()),
+      cardRow@GemRow(wrap = "wrap", components = [
+        @iterate(String machine : getMachineNames()) {
+          cardButton@GemButton(leftClick = openDetails(machine), content = [
+            machineCard@GemCard(title = machine, component = @GemColumn(components = [
+              @GemText(value = getStateText(machine)),
+              @GemText(value = getSummaryText(machine)),
+              activityChart@GemTimeSeriesChart(data = getChartData(machine), viewPort = "60p", hideLiveDataToggle = true, height = "150px")
+            ]))
+          ]);
+        }
+      ]),
+      detailsDialog@GemDialog(isOpen = detailsOpen, component = @GemCard(title = selectedMachine, component = @GemColumn(components = [
+        @iterate(String line : getDetailLines()) {
+          @GemText(value = line);
+        }
+      ])))
+    ])
+  ]);
+}

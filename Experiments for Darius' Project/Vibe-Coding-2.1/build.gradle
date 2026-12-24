@@ -1,0 +1,72 @@
+import java.net.InetSocketAddress
+import java.net.Socket
+
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations.all {
+	// SLF4J Simple is the only binding, so Spring's default Logback logging is removed.
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.slf4j:slf4j-simple:1.7.10'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	runtimeOnly 'com.h2database:h2:2.1.214'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	// The broker tests need a running broker and are run by brokerTest only.
+	useJUnitPlatform {
+		excludeTags 'broker'
+	}
+}
+
+// Tests of the backend against a real MQTT broker (SRS MAI-2). Not part of check or build.
+tasks.register('brokerTest', Test) {
+	group = 'verification'
+	description = 'Runs the tests tagged broker against a broker on 127.0.0.1:1883.'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'broker'
+	}
+	// A test run is always a new one: it depends on the broker, not only on the files.
+	outputs.upToDateWhen { false }
+	testLogging {
+		events 'failed'
+		exceptionFormat 'full'
+	}
+	doFirst {
+		try {
+			new Socket().withCloseable { socket ->
+				socket.connect(new InetSocketAddress('127.0.0.1', 1883), 2000)
+			}
+		} catch (IOException unreachable) {
+			throw new GradleException('No MQTT broker answers on 127.0.0.1:1883. Start it with '
+					+ '`docker compose up -d broker` (and stop the replay if it runs), then run brokerTest again.')
+		}
+	}
+}

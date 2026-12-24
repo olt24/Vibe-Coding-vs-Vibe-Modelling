@@ -1,0 +1,24 @@
+:host ::ng-deep {
+  .tracking {
+    gap: 4px;
+  }
+
+  .trackingTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .headerRow {
+    font-weight: 600;
+    border-bottom: 1px solid light-dark(#b8bdc5, #565c66);
+  }
+
+  .rowList {
+    max-height: 24rem;
+    overflow-y: auto;
+  }
+
+  .packageRow {
+    font-variant-numeric: tabular-nums;
+  }
+}

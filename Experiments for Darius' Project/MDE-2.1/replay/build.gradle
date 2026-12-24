@@ -1,0 +1,33 @@
+plugins {
+  id 'application'
+}
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
+}
+
+// Declared here as well so that the project builds on its own.
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'com.hivemq:hivemq-mqtt-client:1.3.3'
+
+  testImplementation platform('org.junit:junit-bom:5.10.2')
+  testImplementation 'org.junit.jupiter:junit-jupiter'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+  mainClass = 'dtps.replay.ReplayApplication'
+}
+
+tasks.named('test', Test) {
+  useJUnitPlatform()
+  def recording = file('../material/simple_process.csv')
+  inputs.files(recording)
+  systemProperty 'dtps.recording', recording.absolutePath
+}

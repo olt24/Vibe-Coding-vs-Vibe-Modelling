@@ -1,0 +1,24 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.navigation.GemNavList;
+import mc.fenix.navigation.GemNavItem;
+
+// Frame of every view: the navigation to all seven views beside the view's content.
+component NavContainer(List<GUIViewElement> content) {
+  navLayout@GemRow(colGap = "25px", components = [
+    mainNav@GemNavList(width = "32ch", components = [
+      navDashboard@GemNavItem(title = "Home dashboard", target = "/gui/dashboard/Dashboard"),
+      navMonitoringOverview@GemNavItem(title = "Monitoring: Overview", target = "/gui/monitoring/MonitoringOverview"),
+      navMachineFlow@GemNavItem(title = "Monitoring: Machine flow", target = "/gui/monitoring/MachineFlow"),
+      navSimulationOverview@GemNavItem(title = "Simulation: Overview", target = "/gui/simulation/SimulationOverview"),
+      navSimulationComparison@GemNavItem(title = "Simulation: Comparison", target = "/gui/simulation/SimulationComparison"),
+      navSchedulingOverview@GemNavItem(title = "Scheduling: Overview", target = "/gui/scheduling/SchedulingOverview"),
+      navTimePlanning@GemNavItem(title = "Scheduling: Time planning", target = "/gui/scheduling/TimePlanning")
+    ]),
+    viewContent@GemColumn(rowGap = "10px", components = content)
+  ]);
+}

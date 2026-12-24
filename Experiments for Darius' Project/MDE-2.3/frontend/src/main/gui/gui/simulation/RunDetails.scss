@@ -1,0 +1,25 @@
+// Shown in a GemDialog, whose content sits outside the page; these rules travel with the component.
+.runDetails {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: min(60rem, 90vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+:host ::ng-deep .runTitle,
+:host ::ng-deep .runId,
+:host ::ng-deep .runSummary,
+:host ::ng-deep .runMode {
+  height: auto !important;
+}
+
+:host ::ng-deep .runTitle {
+  font-size: 1.25rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}

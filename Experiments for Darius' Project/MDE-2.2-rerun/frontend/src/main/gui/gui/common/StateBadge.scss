@@ -1,0 +1,18 @@
+:host ::ng-deep {
+  .stateStopped, .stateRunning, .stateUninitializedIdle, .stateInitializedIdle,
+  .stateUninitializedActive, .stateInitializedActive, .stateError {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.85rem;
+  }
+
+  .stateStopped, .stateStopped * { color: var(--state-stopped); }
+  .stateRunning, .stateRunning * { color: var(--state-running); }
+  .stateUninitializedIdle, .stateUninitializedIdle * { color: var(--state-uninitialized-idle); }
+  .stateInitializedIdle, .stateInitializedIdle * { color: var(--state-initialized-idle); }
+  .stateUninitializedActive, .stateUninitializedActive * { color: var(--state-uninitialized-active); }
+  .stateInitializedActive, .stateInitializedActive * { color: var(--state-initialized-active); }
+  .stateError, .stateError * { color: var(--state-error); }
+}

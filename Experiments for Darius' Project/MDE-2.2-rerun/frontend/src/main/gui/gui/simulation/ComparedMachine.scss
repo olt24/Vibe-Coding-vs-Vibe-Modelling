@@ -1,0 +1,13 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .machineBody {
+    padding-top: 8px;
+    border-top: 1px solid var(--app-border-color);
+  }
+
+  /* the text component sets its weight inline */
+  .machineName {
+    font-weight: bold !important;
+  }
+}

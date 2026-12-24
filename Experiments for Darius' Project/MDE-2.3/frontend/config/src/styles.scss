@@ -1,0 +1,33 @@
+/* Global stylesheet of DTPS: the MontiGem central theme. */
+@import "../node_modules/@umlp/theme/src/main/gui/mc/fenix/theme/theme";
+
+@include montigem-theme();
+
+// DTPS colours. This theme version declares no CSS custom properties of its own.
+:root {
+  --dtps-color-border: light-dark(#d6d6d6, #4a4a4a);
+  --dtps-color-muted: light-dark(#5f6368, #b0b3b8);
+  // one colour per machine state
+  --dtps-state-stopped: light-dark(#6b6b6b, #a8a8a8);
+  --dtps-state-running: light-dark(#1b7f3b, #4ccf75);
+  --dtps-state-uninitialized-idle: light-dark(#8a6d00, #e3bd2a);
+  --dtps-state-initialized-idle: light-dark(#1d5fb8, #6aa8ff);
+  --dtps-state-uninitialized-active: light-dark(#a8500a, #f29a4a);
+  --dtps-state-initialized-active: light-dark(#7a2fa8, #c583ee);
+  --dtps-state-error: light-dark(#c01c28, #ff6b72);
+  // one colour per machine in the maintenance calendar, by schedule key
+  --dtps-schedule-sorting-line: light-dark(#1d5fb8, #6aa8ff);
+  --dtps-schedule-vacuum-gripper-1: light-dark(#1b7f3b, #4ccf75);
+  --dtps-schedule-conveyor-belt: light-dark(#a8500a, #f29a4a);
+  --dtps-schedule-vacuum-gripper-2: light-dark(#7a2fa8, #c583ee);
+  --dtps-schedule-multi-processing: light-dark(#00707a, #3fc9d6);
+  --dtps-schedule-high-bay: light-dark(#a3195b, #f47ab0);
+  // the bands of the health score
+  --dtps-health-high: light-dark(#1b7f3b, #4ccf75);
+  --dtps-health-middle: light-dark(#a8500a, #f29a4a);
+  --dtps-health-low: light-dark(#c01c28, #ff6b72);
+}
+
+body {
+  margin: 0;
+}

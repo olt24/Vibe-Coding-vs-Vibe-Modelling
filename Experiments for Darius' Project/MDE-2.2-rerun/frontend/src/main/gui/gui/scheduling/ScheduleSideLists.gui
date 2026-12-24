@@ -1,0 +1,36 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.scheduling.NextEntry;
+import gui.scheduling.UnconfirmedEntry;
+import Dtps.Schedule;
+
+// What is due next, and what still needs a time (SCH-3). The ticks let a passed occurrence move on.
+component ScheduleSideLists(List<Schedule> schedules, Event<Schedule> edit, int ticks = 0) {
+  sideColumn@GemColumn(rowGap = "12px", height = "fit-content", components = [
+    nextCard@GemCard(title = "Next maintenance", component =
+      nextBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        @iterate(Schedule due : nextConfirmed(schedules, ticks)) {
+          dueEntry@NextEntry(schedule = due, ticks = ticks);
+        },
+        @guard(hasNoConfirmed(schedules, ticks)) {
+          noNext@GemText(value = "No confirmed schedule", height = "auto");
+        }
+      ])
+    ),
+    openCard@GemCard(title = "Without fixed time", component =
+      openBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        @iterate(Schedule untimed : unconfirmed(schedules)) {
+          openEntry@UnconfirmedEntry(schedule = untimed, edit = edit);
+        },
+        @guard(hasNoUnconfirmed(schedules)) {
+          noOpen@GemText(value = "Every schedule has a time", height = "auto");
+        }
+      ])
+    )
+  ]);
+}

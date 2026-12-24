@@ -1,0 +1,81 @@
+<h2>Results</h2>
+
+<dl class="figures">
+  <dt>Expected packages</dt>
+  <dd class="expected">{{ results.expectedPackages }}</dd>
+  <dt>Generated packages</dt>
+  <dd class="generated">{{ results.generatedPackages }}</dd>
+  <dt>Completed packages</dt>
+  <dd class="completed">{{ results.completedPackages }}</dd>
+  <dt>Packages per colour</dt>
+  <dd class="per-colour">
+    @for (colour of colours; track colour) {
+      <span class="colour-count" [attr.data-colour]="colour">
+        <span class="package-swatch" aria-hidden="true"></span>{{ colour }} {{ results.packagesPerColour[colour] }}
+      </span>
+    }
+  </dd>
+  <dt>Estimated throughput</dt>
+  <dd class="estimated-throughput">{{ two(results.estimatedThroughput) }} packages/h</dd>
+  <dt>Real throughput</dt>
+  <dd class="real-throughput">{{ two(results.realThroughput) }} packages/h</dd>
+  <dt>Estimated time per package</dt>
+  <dd class="estimated-time">{{ two(results.estimatedTimePerPackage) }} min</dd>
+  <dt>Real time per package</dt>
+  <dd class="real-time">{{ two(results.realTimePerPackage) }} min</dd>
+  <dt>Average lead time (simulated)</dt>
+  <dd class="lead-time">{{ leadTime }}</dd>
+  <dt>Total energy</dt>
+  <dd class="total-energy">{{ two(results.totalEnergy) }} Wh</dd>
+  <dt>Energy per generated package</dt>
+  <dd class="energy-per-package">{{ two(results.energyPerPackage) }} Wh</dd>
+</dl>
+
+<h3 id="per-hour-heading">Packages per hour</h3>
+<!-- A long run has thousands of hours: the list scrolls by itself, also with the keyboard. -->
+<ol class="hours" start="0" tabindex="0" aria-labelledby="per-hour-heading">
+  @for (packages of results.packagesPerHour; track $index) {
+    <li><span class="hour">Hour {{ $index }}:</span>&ngsp;<strong>{{ packages }}</strong></li>
+  }
+</ol>
+
+<h2>Per machine</h2>
+<!-- The roles are spelled out because on a phone the stylesheet lays the table out as blocks. -->
+<div class="scroll">
+  <table class="machines" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Machine</th>
+        <th role="columnheader" scope="col" class="number">Energy (Wh)</th>
+        <th role="columnheader" scope="col" class="number">Share of total (%)</th>
+        <th role="columnheader" scope="col" class="number">Per generated package (Wh)</th>
+        <th role="columnheader" scope="col" class="number">Overheating events</th>
+        <th role="columnheader" scope="col" class="number">Processed packages</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      @for (machine of results.machines; track machine.machineName) {
+        <tr role="row" [attr.data-machine]="machine.machineName">
+          <th role="rowheader" scope="row">{{ machine.machineName }}</th>
+          <td role="cell" class="number energy">{{ two(machine.energy) }}</td>
+          <td role="cell" class="number share">{{ two(machine.energyShare) }}</td>
+          <td role="cell" class="number per-package">{{ two(machine.energyPerPackage) }}</td>
+          <td role="cell" class="number overheatings">{{ machine.overheatingEvents }}</td>
+          <td role="cell" class="number processed">{{ machine.processedPackages }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="most-overheated">{{ mostOverheated }}</p>
+
+<h2>Charts</h2>
+<div class="charts">
+  @for (chart of charts; track chart.key) {
+    <figure [attr.data-chart]="chart.key">
+      <figcaption>{{ chart.title }}</figcaption>
+      <app-plotly-chart role="img" [attr.aria-label]="chart.title" [data]="chart.data" [layout]="chart.layout"
+                        [config]="config" />
+    </figure>
+  }
+</div>

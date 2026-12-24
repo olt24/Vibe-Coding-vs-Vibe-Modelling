@@ -1,0 +1,52 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import gui.common.NavContainer;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.charts.GemTimeSeriesChart;
+import mc.fenix.charts.GemTimeSeriesChartTypes.TimeSeriesData;
+import mc.fenix.input.GemDropdownInput;
+
+// A prototype: a made-up hourly throughput of a machine in the current month, the two best hours for its
+// maintenance, which can be noted as drafts of this view, and all schedules, read-only (SCH-9). The page sends
+// no command. The schedules are listed by the page itself, which is told about new and deleted ones.
+page TimePlanning(List<Schedule> schedules, ?String machine = "sortingLine", ?String month = "",
+                  ?String drafts = "") {
+  @NavContainer(heading = "Time planning", content = [
+    planning@GemColumn(height = "fit-content", rowGap = "0.75rem", components = [
+      prototypeNote@GemText(value = "Prototype: the throughput is simulated and not measured on the line."),
+      machineChoice@GemDropdownInput(labelText = "Machine", options = getMachineOptions(), entry = machine, width = "32ch"),
+      timelineTitle@GemText(value = getTimelineTitle(machine, month)),
+      chartBox@GemColumn(height = "fit-content", components = [
+        timelineChart@GemTimeSeriesChart(data = getChartData(machine, month), hideLiveDataToggle = true)
+      ]),
+      suggestionTitle@GemText(value = "Suggested maintenance hours"),
+      bestRow@GemRow(height = "fit-content", wrap = "wrap", vAlign = "center", colGap = "1rem", components = [
+        bestText@GemText(value = getBestText(machine, month)),
+        bestButton@GemButton(label = "Apply best", leftClick = applyBest())
+      ]),
+      secondRow@GemRow(height = "fit-content", wrap = "wrap", vAlign = "center", colGap = "1rem", components = [
+        secondText@GemText(value = getSecondText(machine, month)),
+        secondButton@GemButton(label = "Apply second best", leftClick = applySecond())
+      ]),
+      draftTitle@GemText(value = "Drafts (kept on this view only)"),
+      @guard(hasNoDraft(drafts)) {
+        noDraft@GemText(value = "No draft");
+      },
+      draftList@GemColumn(height = "fit-content", rowGap = "0.25rem", components = [
+        @iterate(String line : getDraftLines(drafts)) {
+          draftLine@GemText(value = line);
+        }
+      ]),
+      scheduleTitle@GemText(value = "All schedules"),
+      scheduleList@GemColumn(height = "fit-content", rowGap = "0.25rem", components = [
+        @iterate(Schedule schedule : getListed(schedules)) {
+          scheduleLine@GemText(value = getScheduleLine(schedule));
+        }
+      ])
+    ])
+  ]);
+}

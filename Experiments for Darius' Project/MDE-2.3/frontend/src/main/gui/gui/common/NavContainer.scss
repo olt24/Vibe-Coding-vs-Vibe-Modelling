@@ -1,0 +1,23 @@
+.navigation {
+  flex: 0 0 auto;
+}
+
+.pageColumn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+:host ::ng-deep .monitoringHeader,
+:host ::ng-deep .simulationHeader,
+:host ::ng-deep .schedulingHeader {
+  height: auto !important;
+  color: var(--dtps-color-muted);
+  font-weight: bold !important; // GemText writes an inline font-weight
+  padding: 0.75rem 0.5rem 0.25rem;
+}
+
+:host ::ng-deep .pageHeading {
+  height: auto !important;
+  font-size: 1.75rem;
+  font-weight: bold !important;
+}

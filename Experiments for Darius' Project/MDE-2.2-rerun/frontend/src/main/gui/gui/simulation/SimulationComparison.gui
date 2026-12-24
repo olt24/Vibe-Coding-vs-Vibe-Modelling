@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.simulation.ComparisonBoard;
+import Dtps.Simulation;
+
+// Two runs side by side (SIM-10). The page's list grows in place, so the board gets a copy.
+page SimulationComparison(List<Simulation> simulations) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Simulation comparison", height = "fit-content"),
+    board@ComparisonBoard(simulations = current(simulations))
+  ]);
+}

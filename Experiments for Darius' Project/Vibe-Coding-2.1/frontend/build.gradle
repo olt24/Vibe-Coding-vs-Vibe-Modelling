@@ -1,0 +1,67 @@
+plugins {
+	id 'base'
+	id 'jvm-toolchains'
+	id 'com.github.node-gradle.node' version '7.1.0'
+}
+
+node {
+	version = '20.19.0'
+	download = true
+	// Packages are always installed exactly as package-lock.json records them.
+	npmInstallCommand = 'ci'
+}
+
+def buildUi = tasks.register('buildUi', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'build'
+	description = 'Builds the Angular application.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'build']
+	inputs.dir('src')
+	inputs.files('angular.json', 'package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.app.json')
+	outputs.dir('dist')
+}
+
+tasks.register('serve', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'application'
+	description = 'Serves the UI on http://localhost:4200 and forwards /api and /ws to port 8080.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'start']
+}
+
+def testUnit = tasks.register('testUnit', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'verification'
+	description = 'Runs the Karma/Jasmine unit tests in headless Chrome.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'test']
+}
+
+def installBrowsers = tasks.register('installBrowsers', com.github.gradle.node.npm.task.NpmTask) {
+	description = 'Downloads the Chromium build that Playwright drives.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'e2e:install']
+}
+
+def backendJar = rootProject.tasks.named('bootJar').flatMap { it.archiveFile }
+def javaExecutable = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+		.map { it.executablePath.asFile.absolutePath }
+
+def testApp = tasks.register('testApp', com.github.gradle.node.npm.task.NpmTask) {
+	group = 'verification'
+	description = 'Runs the Playwright browser tests against their own backend (port 8090) and UI (port 4300).'
+	dependsOn installBrowsers, ':bootJar'
+	args = ['run', 'e2e']
+	environment.put('DTPS_BACKEND_JAR', backendJar.map { it.asFile.absolutePath })
+	environment.put('DTPS_JAVA', javaExecutable)
+}
+
+tasks.named('check') {
+	dependsOn testUnit, testApp
+}
+
+tasks.named('assemble') {
+	dependsOn buildUi
+}
+
+tasks.named('clean') {
+	delete 'dist', 'test-results', 'playwright-report'
+}

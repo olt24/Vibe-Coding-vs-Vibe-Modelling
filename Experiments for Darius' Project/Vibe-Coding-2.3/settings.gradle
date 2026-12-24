@@ -1,0 +1,3 @@
+rootProject.name = 'Vibe-Coding-Base'
+include 'frontend'
+include 'replay'

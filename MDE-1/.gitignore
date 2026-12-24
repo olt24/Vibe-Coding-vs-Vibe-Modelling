@@ -1,0 +1,21 @@
+**/.gradle/
+**/.idea/
+**/package-lock.json      # only use yarn
+**/build/
+**/target/
+yarn.lock
+**/gradlew
+**/gradlew.bat
+gradle/
+**/*.log
+.npmrc
+**/.npmrc
+*.class
+.claude/skills
+CLAUDE.md
+
+# Local H2 database files
+data/
+
+# deployment configuration
+.env

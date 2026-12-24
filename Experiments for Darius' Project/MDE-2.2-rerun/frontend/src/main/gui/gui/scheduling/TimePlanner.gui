@@ -1,0 +1,66 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.charts.GemTimeSeriesChart;
+import gui.scheduling.PlanningSchedule;
+import Dtps.Schedule;
+
+// The simulated throughput of a machine this month, the two best hours for its maintenance and all
+// schedules (SCH-9). Machine and draft are state of this view alone: applying an hour sends nothing
+// and stores nothing.
+component TimePlanner(List<Schedule> schedules, String machine = "sortingLine", String draft = "") {
+  plannerBody@GemColumn(rowGap = "12px", height = "fit-content", components = [
+    machineChoice@GemRow(height = "fit-content", wrap = "wrap", components = [
+      planMachineInput@GemDropdownInput(width = "18rem", labelText = "Machine", options = machineOptions(), entry = machine)
+    ]),
+    timelineCard@GemCard(title = "Simulated hourly throughput", component =
+      timelineBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        timelineTitle@GemText(value = headline(machine), height = "auto"),
+        timelineChart@GemTimeSeriesChart(data = timeline(machine), hideLiveDataToggle = true, height = "20rem")
+      ])
+    ),
+    hoursCard@GemCard(title = "Suggested maintenance hours", component =
+      hoursBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        bestRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+          bestHourText@GemText(value = bestLine(machine), width = "auto", height = "auto"),
+          applyBestButton@GemButton(label = "Apply as draft", leftClick = applyBest(machine))
+        ]),
+        secondRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+          secondHourText@GemText(value = secondLine(machine), width = "auto", height = "auto"),
+          applySecondButton@GemButton(label = "Apply as draft", leftClick = applySecond(machine))
+        ]),
+        @guard(hasDraft(draft)) {
+          draftBox@GemColumn(rowGap = "2px", height = "fit-content", components = [
+            draftText@GemText(value = draft, height = "auto"),
+            draftNote@GemText(value = "Shown on this view only: no schedule is created or changed.", height = "auto")
+          ]);
+        }
+      ])
+    ),
+    allCard@GemCard(title = "Schedules", component =
+      planningTable@GemColumn(height = "fit-content", components = [
+        planningHeader@GemRow(height = "fit-content", components = [
+          descriptionHeader@GemText(value = "Description"),
+          machineHeader@GemText(value = "Machine"),
+          startHeader@GemText(value = "Start"),
+          durationHeader@GemText(value = "Duration"),
+          intervalHeader@GemText(value = "Interval"),
+          confirmedHeader@GemText(value = "Confirmed")
+        ]),
+        @iterate(Schedule listed : schedules) {
+          planningRow@PlanningSchedule(schedule = listed);
+        },
+        @guard(hasNone(schedules)) {
+          noSchedules@GemText(value = "There is no schedule.", height = "auto");
+        }
+      ])
+    )
+  ]);
+}

@@ -1,0 +1,51 @@
+package gui;
+
+import Ftdt.SimulationRun;
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+// The stored runs, newest first, 50 at a time (SRS ANA-1, PER-5). The list parameter is not loaded
+// by the generated code, which would materialise all runs: the HWC class overrides its init hook
+// and loads only the window of the newest run IDs. The rows are GemRows in a column, not a GemTable
+// (a GemTable cannot take new rows after it has been drawn). Selecting a run opens gui/RunView/<id>; the button navigates in its click handler,
+// because the route parameter of GemButton is not used by its template.
+page RunList(SimulationService simulationService, List<SimulationRun> shownRuns) {
+  @NavContainer(simulationService = simulationService, content = [
+    listColumn@GemColumn(height = "fit-content", components = [
+      titleText@GemText(value = "Runs"),
+      countText@GemText(value = getCountText()),
+      compareButton@GemButton(label = "Compare runs", leftClick = openCompare()),
+      @guard(hasRows()) {
+        listArea@GemColumn(height = "fit-content", components = [
+          headerRow@GemRow(height = "fit-content", components = [
+            headerName@GemText(value = "Name"),
+            headerStart@GemText(value = "Started"),
+            headerDuration@GemText(value = "Real duration"),
+            headerSummary@GemText(value = "Parameters")
+          ]),
+          runRows@GemColumn(height = "fit-content", components = [
+            @iterate(SimulationRun r : getRows()) {
+              runButton@GemButton(leftClick = openRun(r), content = [
+                runRow@GemRow(height = "fit-content", components = [
+                  @GemText(value = getNameOf(r)),
+                  @GemText(value = getStartOf(r)),
+                  @GemText(value = getDurationOf(r)),
+                  @GemText(value = getSummaryOf(r))
+                ])
+              ]);
+            }
+          ])
+        ]);
+      } else {
+        noRunsText@GemText(value = getEmptyText());
+      },
+      @guard(hasMore()) {
+        showMoreButton@GemButton(label = "Show more", leftClick = showMore());
+      }
+    ])
+  ]);
+}

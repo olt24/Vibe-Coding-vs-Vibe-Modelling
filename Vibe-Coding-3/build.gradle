@@ -1,0 +1,187 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'com.github.node-gradle.node' version '7.0.2'
+	id 'com.google.cloud.tools.jib' version '3.4.2'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+// The stack fixes SLF4J Simple 1.7.10: replace Spring Boot's Logback starter and pin SLF4J.
+ext['slf4j.version'] = '1.7.10'
+// Playwright 1.44.0 needs a newer Gson than Spring Boot manages.
+ext['gson.version'] = '2.10.1'
+
+sourceSets {
+	// Browser tests in src/testApp/java.
+	testApp {
+		compileClasspath += sourceSets.main.output
+		runtimeClasspath += sourceSets.main.output
+		// The classes of the backend tests, for the fixture of many runs. Only the classes: their resources
+		// hold a placeholder page that the application would serve in place of the UI.
+		compileClasspath += sourceSets.test.output.classesDirs
+		runtimeClasspath += sourceSets.test.output.classesDirs
+	}
+}
+
+configurations {
+	testAppImplementation.extendsFrom testImplementation
+	testAppRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+configurations.configureEach {
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.slf4j:slf4j-simple'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	implementation 'com.h2database:h2:2.1.214'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAppImplementation 'com.microsoft.playwright:playwright:1.44.0'
+}
+
+// ---- Container images and deployment ----
+
+// Shared with replay/build.gradle. The tag is this project's own: building must not re-point
+// images of the same name, such as "ftdt-backend:latest", that another project on the host owns.
+ext.ftdtImageTag = 'vibe-coding-3'
+ext.ftdtBaseImage = 'eclipse-temurin:21-jre'
+ext.ftdtImageArchitecture = { ->
+	def host = System.getProperty('os.arch')
+	if (host in ['amd64', 'x86_64']) {
+		return 'amd64'
+	}
+	if (host in ['aarch64', 'arm64']) {
+		return 'arm64'
+	}
+	throw new GradleException("No container image can be built for the CPU architecture '${host}'")
+}()
+// Jib dates files to 1970 by default. The web server answers conditional requests from the file
+// date, so a browser could keep an old page after an upgrade.
+ext.ftdtImageFileTime = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString()
+
+jib {
+	from {
+		image = ftdtBaseImage
+		platforms {
+			platform {
+				architecture = ftdtImageArchitecture
+				os = 'linux'
+			}
+		}
+	}
+	to {
+		image = "ftdt-backend:${ftdtImageTag}"
+	}
+	container {
+		mainClass = 'com.SE.Vibe.Coding_Base.VibeCodingBaseApplication'
+		ports = ['8080']
+		creationTime = 'USE_CURRENT_TIMESTAMP'
+		filesModificationTime = ftdtImageFileTime
+	}
+}
+
+tasks.register('composeUp', Exec) {
+	description = 'Builds both images and starts the whole system with Docker Compose.'
+	group = 'application'
+	dependsOn 'jibDockerBuild', ':replay:jibDockerBuild'
+	workingDir = rootDir
+	commandLine 'docker', 'compose', 'up', '-d'
+}
+
+// ---- Frontend (Angular workspace in frontend/) ----
+
+node {
+	download = true
+	version = '20.18.0'
+	nodeProjectDir = file('frontend')
+	// The committed lockfile is authoritative.
+	npmInstallCommand = 'ci'
+}
+
+def frontendSources = files(
+		'frontend/src',
+		'frontend/angular.json',
+		'frontend/package.json',
+		'frontend/package-lock.json',
+		'frontend/tsconfig.json')
+
+def buildFrontend = tasks.register('buildFrontend', com.github.gradle.node.npm.task.NpmTask) {
+	description = 'Builds the Angular UI for production.'
+	group = 'build'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'build']
+	inputs.files(frontendSources, 'frontend/tsconfig.app.json')
+	outputs.dir('frontend/dist/ft-dt')
+}
+
+def testFrontend = tasks.register('testFrontend', com.github.gradle.node.npm.task.NpmTask) {
+	description = 'Runs the Karma tests in headless Chrome.'
+	group = 'verification'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'test:ci']
+	inputs.files(frontendSources, 'frontend/tsconfig.spec.json', 'frontend/karma.conf.js')
+	def passed = layout.buildDirectory.file('frontend-test/passed')
+	outputs.file(passed)
+	doLast {
+		passed.get().asFile.text = ''
+	}
+}
+
+tasks.named('processResources') {
+	dependsOn buildFrontend
+	// The Angular application builder puts the served files in browser/.
+	from('frontend/dist/ft-dt/browser') {
+		into 'static'
+	}
+}
+
+tasks.named('check') {
+	dependsOn testFrontend
+}
+
+tasks.named('clean') {
+	delete 'frontend/dist'
+}
+
+// ---- Java ----
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	// Files outside src/ that tests read; without this, a change to them would not rerun the tests.
+	inputs.files('compose.yaml', '.env', 'mosquitto/mosquitto.conf', 'build.gradle', 'material/simple_process.csv')
+}
+
+def testApp = tasks.register('testApp', Test) {
+	description = 'Runs the Playwright browser tests; they start the application themselves.'
+	group = 'verification'
+	testClassesDirs = sourceSets.testApp.output.classesDirs
+	classpath = sourceSets.testApp.runtimeClasspath
+	useJUnitPlatform()
+	shouldRunAfter tasks.named('test'), testFrontend
+	outputs.upToDateWhen { false }
+}
+
+tasks.named('check') {
+	dependsOn testApp
+}

@@ -1,0 +1,10 @@
+:host ::ng-deep {
+  .titleText, .titleText * {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .summaryText, .summaryText * {
+    overflow-wrap: anywhere;
+  }
+}

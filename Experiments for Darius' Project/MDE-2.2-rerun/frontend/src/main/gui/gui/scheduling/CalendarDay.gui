@@ -1,0 +1,24 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.scheduling.CalendarChip;
+import Dtps.Schedule;
+
+// One day of the calendar. A day of a neighbouring month only shows its number.
+component CalendarDay(List<Schedule> schedules, String cell, Event<Schedule> picked) {
+  dayBox@GemColumn(rowGap = "3px", height = "fit-content", components = [
+    @guard(isOutside(cell)) {
+      outsideNumber@GemText(value = dayLabel(cell), height = "auto");
+    } else {
+      dayNumber@GemText(value = dayLabel(cell), height = "auto");
+    },
+    dayEntries@GemColumn(rowGap = "3px", height = "fit-content", components = [
+      @iterate(Schedule schedule : onDay(schedules, cell)) {
+        chip@CalendarChip(schedule = schedule, cell = cell, picked = picked);
+      }
+    ])
+  ]);
+}

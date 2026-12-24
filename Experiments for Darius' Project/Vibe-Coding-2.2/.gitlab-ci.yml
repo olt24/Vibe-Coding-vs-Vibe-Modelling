@@ -1,0 +1,8 @@
+build:
+  image: gradle:8-jdk21
+  before_script:
+    # System libraries headless Chrome (Karma, via Puppeteer) needs.
+    - apt-get update
+    - apt-get install -y --no-install-recommends ca-certificates fonts-liberation libasound2 libatk-bridge2.0-0 libatk1.0-0 libcairo2 libcups2 libdrm2 libgbm1 libnss3 libpango-1.0-0 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2
+  script:
+    - gradle build -x testApp

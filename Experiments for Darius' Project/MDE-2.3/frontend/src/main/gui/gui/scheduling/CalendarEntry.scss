@@ -1,0 +1,28 @@
+.entryBox {
+  flex: 0 0 auto;
+}
+
+@mixin entry($colour) {
+  .gem-button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 0 0 0.25rem;
+    border: none;
+    border-left: 3px solid var($colour);
+    border-radius: 0;
+    background: transparent;
+    color: var($colour);
+    font-size: 0.75rem;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+}
+
+:host ::ng-deep .sortingLineEntry { @include entry(--dtps-schedule-sorting-line); }
+:host ::ng-deep .vacuumGripper1Entry { @include entry(--dtps-schedule-vacuum-gripper-1); }
+:host ::ng-deep .conveyorBeltEntry { @include entry(--dtps-schedule-conveyor-belt); }
+:host ::ng-deep .vacuumGripper2Entry { @include entry(--dtps-schedule-vacuum-gripper-2); }
+:host ::ng-deep .multiProcessingEntry { @include entry(--dtps-schedule-multi-processing); }
+:host ::ng-deep .highBayEntry { @include entry(--dtps-schedule-high-bay); }

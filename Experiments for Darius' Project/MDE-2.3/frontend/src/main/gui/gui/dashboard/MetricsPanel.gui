@@ -1,0 +1,30 @@
+package gui.dashboard;
+
+import Dtps.GlobalStats;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+
+// The global metrics of the line (MON-1). The health score has one instance name per band, so that
+// each band can look different.
+component MetricsPanel(GlobalStats stats) {
+  metricsRow@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "1rem", components = [
+    healthTile@GemColumn(width = "14rem", height = "fit-content", components = [
+      healthTitle@GemText(value = "Health score"),
+      healthArea@GemColumn(height = "fit-content", components = [
+        @guard(isUnknownHealth(stats)) { healthUnknown@GemText(value = getHealthText(stats)); },
+        @guard(isHighHealth(stats)) { healthHigh@GemText(value = getHealthText(stats)); },
+        @guard(isMiddleHealth(stats)) { healthMiddle@GemText(value = getHealthText(stats)); },
+        @guard(isLowHealth(stats)) { healthLow@GemText(value = getHealthText(stats)); }
+      ])
+    ]),
+    co2Tile@GemColumn(width = "14rem", height = "fit-content", components = [
+      co2Title@GemText(value = "CO2 emissions"),
+      co2Value@GemText(value = getCo2Text(stats))
+    ]),
+    energyTile@GemColumn(width = "14rem", height = "fit-content", components = [
+      energyTitle@GemText(value = "Energy consumption"),
+      energyValue@GemText(value = getEnergyText(stats))
+    ])
+  ]);
+}

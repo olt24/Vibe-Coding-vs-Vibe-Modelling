@@ -1,0 +1,91 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import gui.common.FileDownloadButton;
+import gui.common.NavContainer;
+import gui.scheduling.CalendarEntry;
+import gui.scheduling.ScheduleDetails;
+import gui.scheduling.ScheduleEditor;
+import gui.scheduling.ScheduleForm;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// A form for new schedules, the month calendar, the lists beside it, the export and a dialog with the details
+// or the editor of a chosen schedule (SCH-1 to SCH-5, SCH-7). Calendar and lists are part of the page,
+// because only a page is told about schedules that are created or deleted while it is open.
+page SchedulingOverview(List<Schedule> schedules, ?String shownMonth = "", ?boolean detailsOpen = false,
+                        ?boolean editing = false, Long selectedId) {
+  @NavContainer(heading = "Scheduling overview", content = [
+    @ScheduleForm(),
+    overviewRow@GemRow(height = "fit-content", colGap = "1rem", components = [
+      calendarColumn@GemColumn(height = "fit-content", components = [
+        calendarBar@GemRow(height = "fit-content", wrap = "wrap", vAlign = "center", colGap = "0.5rem", components = [
+          previousButton@GemButton(label = "Previous", leftClick = showPrevious()),
+          todayButton@GemButton(label = "Today", leftClick = showToday()),
+          nextButton@GemButton(label = "Next", leftClick = showNext()),
+          monthTitle@GemText(value = getMonthTitle(shownMonth)),
+          exportTitle@GemText(value = "All schedules as CSV"),
+          @FileDownloadButton(fileName = "schedules.csv", content = getCsv(schedules))
+        ]),
+        weekHeader@GemRow(height = "fit-content", components = [
+          monHead@GemText(value = "Mon"),
+          tueHead@GemText(value = "Tue"),
+          wedHead@GemText(value = "Wed"),
+          thuHead@GemText(value = "Thu"),
+          friHead@GemText(value = "Fri"),
+          satHead@GemText(value = "Sat"),
+          sunHead@GemText(value = "Sun")
+        ]),
+        dayGrid@GemRow(height = "fit-content", wrap = "wrap", components = [
+          @iterate(String day : getDays(shownMonth)) {
+            dayCell@GemColumn(height = "fit-content", rowGap = "0.25rem", components = [
+              dayNumber@GemText(value = getDayNumber(day)),
+              dayEntries@GemColumn(height = "fit-content", rowGap = "0.25rem", components = [
+                @iterate(Schedule schedule : getSchedulesOn(schedules, day)) {
+                  @CalendarEntry(schedule = schedule, day = day, selected = openDetails(schedule));
+                }
+              ])
+            ]);
+          }
+        ])
+      ]),
+      sideColumn@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+        upcomingTitle@GemText(value = "Next confirmed"),
+        upcomingList@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+          @iterate(Schedule schedule : getUpcoming(schedules)) {
+            upcomingEntry@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+              upcomingName@GemText(value = getSideTitle(schedule)),
+              upcomingDuration@GemText(value = getDurationText(schedule)),
+              upcomingTime@GemText(value = getNextText(schedule))
+            ]);
+          }
+        ]),
+        unconfirmedTitle@GemText(value = "Unconfirmed"),
+        unconfirmedList@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+          @iterate(Schedule schedule : getUnconfirmed(schedules)) {
+            unconfirmedEntry@GemColumn(height = "fit-content", rowGap = "0.15rem", components = [
+              unconfirmedName@GemText(value = getSideTitle(schedule)),
+              unconfirmedDuration@GemText(value = getDurationText(schedule)),
+              unconfirmedMark@GemText(value = "⚠ unconfirmed"),
+              fixButton@GemButton(label = "Edit", leftClick = openEditor(schedule))
+            ]);
+          }
+        ])
+      ])
+    ]),
+    scheduleDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(height = "fit-content", components = [
+        @iterate(Schedule schedule : getChosen(schedules, selectedId)) {
+          @guard(isEditorShown(editing)) {
+            @ScheduleEditor(schedule = schedule, closed = closeDialog());
+          } else {
+            @ScheduleDetails(schedule = schedule, closed = closeDialog(), editRequested = switchToEditor(schedule));
+          }
+        }
+      ])
+    )
+  ]);
+}

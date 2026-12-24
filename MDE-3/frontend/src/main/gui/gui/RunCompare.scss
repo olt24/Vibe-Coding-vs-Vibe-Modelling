@@ -1,0 +1,44 @@
+// Styling of the run comparison. Colours come from the theme custom properties only. gem-text writes
+// its width inline, so the column widths need !important.
+
+:host ::ng-deep {
+  .compareColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  .titleText {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .compareRow {
+    column-gap: 1rem;
+    row-gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .runColumn {
+    width: 20rem !important;
+    flex: 0 0 auto !important;
+    row-gap: 0.25rem;
+    padding: var(--card-padding, 1rem);
+    border: 1px solid var(--color-border, #d0d4d9);
+    border-radius: var(--btn-border-radius, 0.5rem);
+    align-items: flex-start;
+  }
+
+  .runName {
+    font-weight: 700;
+  }
+
+  .lineColumn {
+    row-gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .runColumn gem-text {
+    width: 100% !important;
+  }
+}

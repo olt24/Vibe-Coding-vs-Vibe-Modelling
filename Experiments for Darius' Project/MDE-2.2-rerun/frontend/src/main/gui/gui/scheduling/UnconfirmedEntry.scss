@@ -1,0 +1,14 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  .openBox {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--app-border-color);
+  }
+
+  .openWarning {
+    flex: 0 0 auto;
+    width: auto !important;
+    color: var(--health-fair);
+  }
+}

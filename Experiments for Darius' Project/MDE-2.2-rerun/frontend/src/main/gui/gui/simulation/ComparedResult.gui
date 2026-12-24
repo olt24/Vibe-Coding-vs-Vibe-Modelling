@@ -1,0 +1,24 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.SimMachineResult;
+
+// All results of one machine (Table 4.3).
+component ComparedResult(SimMachineResult result) {
+  resultColumn@GemColumn(height = "fit-content", components = [
+    resultValues@GemGrid(colGap = "16px", rowGap = "2px", rows = [
+          [ @GemText(value = "Processed workpieces"), processedCount@GemText(value = number(result.processedPackagesCount)) ],
+          [ @GemText(value = "Errors"), errorCount@GemText(value = number(result.errorCount)) ],
+          [ @GemText(value = "Downtime"), downtimeTime@GemText(value = milliseconds(result.downtimeMs)) ],
+          [ @GemText(value = "Plant duration"), plantTime@GemText(value = milliseconds(result.simulatedDurationMs)) ],
+          [ @GemText(value = "Real duration (ms)"), realMilliseconds@GemText(value = milliseconds(result.realDurationMs)) ],
+          [ @GemText(value = "Real duration (s)"), realSeconds@GemText(value = seconds(result.duration)) ],
+          [ @GemText(value = "Consumption"), consumptionEnergy@GemText(value = wattHours(result.consumption)) ],
+          [ @GemText(value = "Throughput"), throughputRate@GemText(value = throughput(result.throughput)) ]
+    ])
+  ]);
+}

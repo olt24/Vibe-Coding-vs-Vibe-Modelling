@@ -1,0 +1,24 @@
+// Shown in a GemDialog, whose content sits outside the page; these rules travel with the component.
+.editorBox {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: min(40rem, 90vw) !important; // GemColumn writes an inline width
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+:host ::ng-deep .editorTitle {
+  height: auto !important;
+  font-size: 1.25rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .editorError {
+  height: auto !important;
+  color: var(--dtps-health-low);
+}

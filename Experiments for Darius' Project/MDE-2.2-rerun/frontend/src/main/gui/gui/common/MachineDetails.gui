@@ -1,0 +1,49 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import gui.common.StateBadge;
+import gui.common.SortingLineDetails;
+import gui.common.VacuumGripperDetails;
+import gui.common.ConveyorBeltDetails;
+import gui.common.MultiProcessingDetails;
+import gui.common.HighBayDetails;
+import Dtps.MonitoringMachine;
+
+// The details of one monitored machine (MON-3): common values, then those of its type.
+component MachineDetails(MonitoringMachine machine) {
+  detailsCard@GemCard(title = machine.displayName, component =
+    detailsBody@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      stateRow@GemRow(colGap = "16px", height = "fit-content", components = [
+        @GemText(value = "State", width = "auto", height = "auto"),
+        detailsState@StateBadge(state = machine.state)
+      ]),
+      commonGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+        [ @GemText(value = "Temperature"), temperatureValue@GemText(value = celsius(machine.temperature)) ],
+        [ @GemText(value = "RPM"), rpmValue@GemText(value = number(machine.rpm)) ],
+        [ @GemText(value = "Last maintenance"), lastMaintenanceValue@GemText(value = machine.lastMaintenance) ],
+        [ @GemText(value = "Maintenance due"), maintenanceDueValue@GemText(value = machine.maintenanceDue) ]
+      ]),
+      @guard(isSortingLine(machine)) {
+        sortingLineDetails@SortingLineDetails(sortingLine = asSortingLine(machine));
+      },
+      @guard(isVacuumGripper(machine)) {
+        gripperDetails@VacuumGripperDetails(gripper = asVacuumGripper(machine));
+      },
+      @guard(isConveyorBelt(machine)) {
+        beltDetails@ConveyorBeltDetails(belt = asConveyorBelt(machine));
+      },
+      @guard(isMultiProcessing(machine)) {
+        stationDetails@MultiProcessingDetails(station = asMultiProcessing(machine));
+      },
+      @guard(isHighBay(machine)) {
+        highBayDetails@HighBayDetails(highBay = asHighBay(machine));
+      }
+    ])
+  );
+}

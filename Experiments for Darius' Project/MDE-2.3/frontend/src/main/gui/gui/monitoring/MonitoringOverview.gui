@@ -1,0 +1,47 @@
+package gui.monitoring;
+
+import Dtps.MonitoringMachine;
+import gui.common.MachineDetails;
+import gui.common.NavContainer;
+import gui.common.StateBadge;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+
+// The six machines in line order as cards or rows (MON-2); selecting one opens its details.
+page MonitoringOverview(List<MonitoringMachine> machines, Boolean listView, ?boolean detailsOpen = false,
+                        Long selectedId) {
+  @NavContainer(heading = "Monitoring overview", content = [
+    viewToggle@GemButton(label = getToggleLabel(listView), leftClick = toggleView()),
+    overview@GemColumn(height = "fit-content", components = [
+      @guard(isListShown(listView)) {
+        machineRows@GemColumn(height = "fit-content", rowGap = "0.5rem", components = [
+          @iterate(MonitoringMachine m : getMachinesInLineOrder(machines)) {
+            rowEntry@GemButton(width = "100%", leftClick = openDetails(m), content = [
+              rowName@GemText(value = getName(m)),
+              @StateBadge(state = getStateName(m))
+            ]);
+          }
+        ]);
+      } else {
+        machineCards@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", rowGap = "1rem", components = [
+          @iterate(MonitoringMachine m : getMachinesInLineOrder(machines)) {
+            cardEntry@GemButton(leftClick = openDetails(m), content = [
+              cardName@GemText(value = getName(m)),
+              @StateBadge(state = getStateName(m))
+            ]);
+          }
+        ]);
+      }
+    ]),
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selected : getSelectedMachines(machines, selectedId)) {
+          @MachineDetails(machine = selected);
+        }
+      ])
+    )
+  ]);
+}

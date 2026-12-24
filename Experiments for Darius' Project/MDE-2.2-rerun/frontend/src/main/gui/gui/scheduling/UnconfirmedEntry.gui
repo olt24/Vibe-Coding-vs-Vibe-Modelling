@@ -1,0 +1,22 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemIcon;
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// One schedule that still needs a time, with the way to give it one.
+component UnconfirmedEntry(Schedule schedule, Event<Schedule> edit) {
+  openBox@GemColumn(rowGap = "2px", height = "fit-content", components = [
+    openHead@GemRow(colGap = "6px", height = "fit-content", components = [
+      openWarning@GemIcon(name = "warning"),
+      openMachine@GemText(value = machineName(schedule.machine), height = "auto")
+    ]),
+    openDuration@GemText(value = duration(schedule.duration, schedule.durationUnit), height = "auto"),
+    openButton@GemButton(label = "Edit", leftClick = requestEdit(schedule, edit))
+  ]);
+}

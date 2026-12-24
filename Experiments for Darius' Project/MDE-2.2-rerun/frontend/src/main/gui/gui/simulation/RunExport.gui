@@ -1,0 +1,15 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import gui.common.FileDownloadButton;
+import Dtps.Simulation;
+import Dtps.SimConfig;
+
+// The download of a run's configuration (SIM-8).
+component RunExport(Simulation run, SimConfig config) {
+  exportColumn@GemColumn(height = "fit-content", components = [
+    download@FileDownloadButton(fileName = fileNameOf(run), content = exportText(run, config), label = "Export configuration")
+  ]);
+}

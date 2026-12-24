@@ -1,0 +1,42 @@
+.app-name {
+  margin-right: 24px;
+}
+
+/* Keep the navigation readable on the coloured toolbar. */
+nav a {
+  color: inherit;
+}
+
+nav a.active {
+  text-decoration: underline;
+}
+
+.run-indicator {
+  margin-left: auto;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #fff;
+  color: #1b5e20;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.run-indicator.stale {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+/* On a narrow screen the note of a run takes a line of its own. */
+mat-toolbar {
+  height: auto;
+  min-height: 64px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+main {
+  padding: 16px;
+}

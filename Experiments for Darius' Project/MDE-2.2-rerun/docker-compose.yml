@@ -1,0 +1,19 @@
+# MQTT broker and replay source of the recording M-1. Start both with: docker compose up --build
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  replay:
+    build: ./replay
+    depends_on:
+      - broker
+    environment:
+      MQTT_URL: tcp://broker:1883
+      REPLAY_FILE: /data/simple_process.csv
+      REPLAY_LOOP: ${REPLAY_LOOP:-true}
+    volumes:
+      - ./material/simple_process.csv:/data/simple_process.csv:ro

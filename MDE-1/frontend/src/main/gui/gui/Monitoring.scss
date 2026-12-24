@@ -1,0 +1,20 @@
+:host ::ng-deep {
+  .sourceLabel {
+    font-weight: bold;
+  }
+
+  .cardList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .machineCard {
+    display: block;
+  }
+
+  .cardName {
+    font-weight: bold;
+  }
+}

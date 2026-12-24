@@ -1,0 +1,43 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+import Ftdt.SimPackage;
+
+// Following the packages of the active run (SIM-8).
+page PackageTracking(List<SimPackage> simPackages) {
+  @NavContainer(content = [
+    title@GemText(value = "Packages", size = "2rem"),
+    @guard(isRunActive()) {
+      tracking@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+        statistics@GemRow(height = "auto", wrap = "wrap", colGap = "2rem", components = [
+          colourCounts@GemText(value = getColourText(), width = "auto"),
+          leadTime@GemText(value = getLeadTimeText(), width = "auto"),
+          throughput@GemText(value = getThroughputText(), width = "auto")
+        ]),
+        headerRow@GemRow(height = "auto", components = [
+          headId@GemText(value = "ID", width = "6rem"),
+          headColour@GemText(value = "Colour", width = "8rem"),
+          headMachine@GemText(value = "Machine", width = "14rem"),
+          headProgress@GemText(value = "Progress", width = "6rem")
+        ]),
+        packageList@GemColumn(height = "auto", components = [
+          @iterate(SimPackage shown : getListed(simPackages)) {
+            packageRow@GemRow(height = "auto", components = [
+              rowId@GemText(value = getIdText(shown), width = "6rem"),
+              rowColour@GemText(value = getColourName(shown), width = "8rem"),
+              rowMachine@GemText(value = getMachineText(shown), width = "14rem"),
+              rowProgress@GemText(value = getProgressText(shown), width = "6rem")
+            ]);
+          }
+        ])
+      ]);
+    },
+    @guard(isNoRun()) {
+      noRunHint@GemText(value = "no run active");
+    }
+  ]);
+}

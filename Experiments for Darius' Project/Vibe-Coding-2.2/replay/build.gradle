@@ -1,0 +1,32 @@
+// Self-contained: also builds on its own (Dockerfile runs `gradle installDist` in this folder).
+plugins {
+	id 'java'
+	id 'application'
+}
+
+group = 'com.SE'
+version = '0.0.1'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+application {
+	mainClass = 'replay.Main'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

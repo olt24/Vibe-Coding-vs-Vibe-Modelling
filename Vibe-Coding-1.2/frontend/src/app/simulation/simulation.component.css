@@ -1,0 +1,111 @@
+h1 {
+  margin: 0 0 12px;
+}
+
+.connection.lost {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #fff3cd;
+  color: #6d4c00;
+}
+
+/* The form and the run side by side where there is room for both. */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+form {
+  flex: 3 1 480px;
+  min-width: 0;
+}
+
+.run-panel {
+  flex: 2 1 300px;
+  min-width: 0;
+}
+
+.run-panel h2 {
+  margin: 0 0 8px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #b71c1c;
+}
+
+.restore {
+  margin-bottom: 12px;
+}
+
+.derived {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+.derived dt {
+  font-size: 13px;
+}
+
+.derived dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress .state {
+  margin: 12px 0 8px;
+}
+
+.progress.outdated {
+  opacity: 0.55;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.figures dd {
+  margin: 0;
+  font-weight: 600;
+  /* Digits of one width, so that rising figures do not jitter. */
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,39 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.monitoring;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.common.StateBadge;
+import gui.common.MachineDetails;
+import Dtps.MonitoringMachine;
+
+// One machine of the overview, as a card or as a row; selecting it opens its details.
+component MachineEntry(MonitoringMachine machine, Boolean asRow, boolean detailsOpen = false) {
+  entry@GemColumn(height = "fit-content", components = [
+    @guard(asRow) {
+      rowEntry@GemButton(width = "100%", leftClick = openDetails(), content = [
+        rowContent@GemRow(hAlign = "space-between", vAlign = "center", colGap = "16px", height = "fit-content", components = [
+          rowName@GemText(value = machine.displayName, width = "auto", height = "auto"),
+          rowState@StateBadge(state = machine.state)
+        ])
+      ]);
+    } else {
+      cardEntry@GemButton(width = "100%", leftClick = openDetails(), content = [
+        cardContent@GemColumn(hAlign = "center", rowGap = "12px", height = "fit-content", components = [
+          cardName@GemText(value = machine.displayName, width = "auto", height = "auto"),
+          cardState@StateBadge(state = machine.state)
+        ])
+      ]);
+    },
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        dialogDetails@MachineDetails(machine = machine),
+        closeButton@GemButton(label = "Close", leftClick = closeDetails())
+      ])
+    )
+  ]);
+}

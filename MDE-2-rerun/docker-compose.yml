@@ -1,0 +1,128 @@
+# The whole of FT-DT on one host (DEP-1):   docker compose up --build
+# Settings are optional and come from a .env file, see .env.example. The names of containers, images
+# and volumes start with the name of the folder, so that copies do not share them.
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ftdt}
+      POSTGRES_USER: ${POSTGRES_USER:-ftdt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    # No password is part of the source (SEC-3): when first started, the given one or a random one is
+    # kept in a volume from which the backend reads it.
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        file=/secrets/db_password
+        if [ ! -s "$$file" ]; then
+          password="$$POSTGRES_PASSWORD"
+          if [ -z "$$password" ]; then
+            password="$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          fi
+          printf '%s' "$$password" > "$$file"
+        fi
+        chmod 644 "$$file"
+        unset POSTGRES_PASSWORD
+        export POSTGRES_PASSWORD_FILE="$$file"
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - secrets:/secrets
+    healthcheck:
+      # over TCP: while the database is first set up it does not listen there yet
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      retries: 60
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    image: ${COMPOSE_PROJECT_NAME}-backend
+    environment:
+      jdbc_driver: org.postgresql.Driver
+      database_url: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-ftdt}
+      # the runtime ignores a variable "user"
+      db_user: ${POSTGRES_USER:-ftdt}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-tcp://mosquitto:1883}
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-}
+      PORT: "8081"
+      SPRING_SHELL_INTERACTIVE_ENABLED: "false"
+      # timestamps are stored without a zone and shown as written: use the zone of the users
+      TZ: ${FTDT_TIME_ZONE:-UTC}
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        # an empty address would make the backend refuse every page; without one it accepts pages
+        # loaded from the host they call
+        if [ -z "$$UMLP_DEPLOYED_DOMAIN" ]; then unset UMLP_DEPLOYED_DOMAIN; fi
+        password="$$(cat /secrets/db_password)"
+        export password
+        exec java -jar /app/app.jar
+    volumes:
+      - secrets:/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081"]
+      interval: 3s
+      retries: 100
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    image: ${COMPOSE_PROJECT_NAME}-frontend
+    environment:
+      # without an address, every host name and plain HTTP
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-:80}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+  replay:
+    # the image of the backend, with the replay program as its start
+    image: ${COMPOSE_PROJECT_NAME}-backend
+    pull_policy: never
+    entrypoint:
+      - java
+      - -Dloader.main=ftdt.replay.ReplayMain
+      - -cp
+      - /app/app.jar
+      - org.springframework.boot.loader.PropertiesLauncher
+    environment:
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-tcp://mosquitto:1883}
+      REPLAY_ENABLED: ${REPLAY_ENABLED:-true}
+      REPLAY_FILE: /data/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-1000000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    # disabled, it ends with success and stays ended
+    restart: on-failure
+
+volumes:
+  pgdata:
+  secrets:
+  caddy_data:

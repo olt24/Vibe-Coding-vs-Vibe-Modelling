@@ -1,0 +1,48 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.dashboard;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import Dtps.GlobalStats;
+
+// Health score with its band, CO2 total and energy total (MON-1).
+component StatisticsPanel(GlobalStats stats) {
+  statistics@GemRow(wrap = "wrap", colGap = "16px", rowGap = "16px", height = "fit-content", components = [
+    healthTile@GemColumn(rowGap = "8px", width = "auto", height = "fit-content", components = [
+      healthLabel@GemText(value = "Health score", height = "auto"),
+      @guard(isUnknown(stats.healthScore)) {
+        healthUnknown@GemColumn(height = "fit-content", components = [
+          unknownValue@GemText(value = "N/A", height = "auto")
+        ]);
+      },
+      @guard(isGood(stats.healthScore)) {
+        healthGood@GemColumn(height = "fit-content", components = [
+          goodValue@GemText(value = percent(stats.healthScore), height = "auto"),
+          goodBand@GemText(value = "Good (80 % and above)", height = "auto")
+        ]);
+      },
+      @guard(isFair(stats.healthScore)) {
+        healthFair@GemColumn(height = "fit-content", components = [
+          fairValue@GemText(value = percent(stats.healthScore), height = "auto"),
+          fairBand@GemText(value = "Fair (50 to 79 %)", height = "auto")
+        ]);
+      },
+      @guard(isPoor(stats.healthScore)) {
+        healthPoor@GemColumn(height = "fit-content", components = [
+          poorValue@GemText(value = percent(stats.healthScore), height = "auto"),
+          poorBand@GemText(value = "Poor (below 50 %)", height = "auto")
+        ]);
+      }
+    ]),
+    co2Tile@GemColumn(rowGap = "8px", width = "auto", height = "fit-content", components = [
+      co2Label@GemText(value = "CO2 total", height = "auto"),
+      co2Value@GemText(value = grams(stats.totalCo2Emissions), height = "auto")
+    ]),
+    energyTile@GemColumn(rowGap = "8px", width = "auto", height = "fit-content", components = [
+      energyLabel@GemText(value = "Energy total", height = "auto"),
+      energyValue@GemText(value = kilowattHours(stats.totalEnergyConsumption), height = "auto")
+    ])
+  ]);
+}

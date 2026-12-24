@@ -1,0 +1,37 @@
+package gui;
+
+import Ftdt.MachineState;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// One machine of the schematic: name and state in the colour of the state, and the marker of the
+// package it holds (SRS MON-2), if any. packageLabel is empty when the machine holds none.
+component MachineBox(String name, MachineState state, String packageLabel = "", String packageColour = "") {
+  @guard(isRunning()) {
+    runningBox@GemColumn(components = [
+      @GemText(value = name),
+      @GemText(value = getStateText()),
+      @guard(hasPackage()) {
+        runningMarker@PackageMarker(label = packageLabel, colourName = packageColour);
+      }
+    ]);
+  }
+  @guard(isOverheated()) {
+    overheatedBox@GemColumn(components = [
+      @GemText(value = name),
+      @GemText(value = getStateText()),
+      @guard(hasPackage()) {
+        overheatedMarker@PackageMarker(label = packageLabel, colourName = packageColour);
+      }
+    ]);
+  }
+  @guard(isIdle()) {
+    idleBox@GemColumn(components = [
+      @GemText(value = name),
+      @GemText(value = getStateText()),
+      @guard(hasPackage()) {
+        idleMarker@PackageMarker(label = packageLabel, colourName = packageColour);
+      }
+    ]);
+  }
+}

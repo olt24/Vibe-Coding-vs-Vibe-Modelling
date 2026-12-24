@@ -1,0 +1,54 @@
+@if (data$ | async; as data) {
+  <h1>{{ data.data?.name ?? (data.failure?.notFound ? 'Run not found' : 'Run') }}</h1>
+
+  @if (data.failure?.notFound) {
+    <p class="empty">There is no stored run at this address.</p>
+  } @else {
+    <app-load-status [failure]="data.failure" [loading]="!data.data" (retry)="retry.next()" />
+  }
+
+  @if (data.data; as run) {
+    @if (marks[run.state]; as mark) {
+      <p class="state">
+        <span class="run-state" [attr.data-run-state]="run.state">{{ mark }}</span>
+        {{ run.state === 'ACTIVE' ? 'This run is going on. Its results appear here when it ends.'
+          : 'This run was interrupted and has no results.' }}
+      </p>
+    }
+    <dl class="times">
+      <dt>Started</dt>
+      <dd class="started">{{ run.timeCreated | date: 'medium' }}</dd>
+      <dt>Real duration</dt>
+      <dd class="duration">{{ realDuration(run.durationMillis) }}</dd>
+    </dl>
+
+    <h2>Parameters</h2>
+    <dl class="parameters">
+      <dt>Simulated duration T</dt>
+      <dd class="simulated-duration">
+        {{ run.parameters.simulationDays }} d {{ run.parameters.simulationHours }} h
+        {{ run.parameters.simulationMinutes }} min ({{ totalMinutes(run.parameters) }} min)
+      </dd>
+      <dt>Speed multiplier s</dt>
+      <dd class="speed">{{ run.parameters.speedMultiplier }}</dd>
+      <dt>Package generation interval g</dt>
+      <dd class="interval">{{ run.parameters.packageGenerationInterval.toFixed(1) }} min</dd>
+    </dl>
+
+    <h2>Machine speed multipliers m</h2>
+    <dl class="multipliers">
+      @for (machine of machines; track machine) {
+        <dt>{{ machine }}</dt>
+        <dd [attr.data-machine]="machine">{{ run.parameters.machinePowerMultipliers[machine].toFixed(1) }}</dd>
+      }
+    </dl>
+
+    <app-optimization-panel [run]="run" />
+
+    @if (run.results; as results) {
+      <app-run-results [results]="results" [durationMinutes]="totalMinutes(run.parameters)" />
+    }
+  }
+}
+
+<p><a routerLink="/runs">All stored runs</a></p>

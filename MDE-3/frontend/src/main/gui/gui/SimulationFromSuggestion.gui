@@ -1,0 +1,35 @@
+package gui;
+
+import Ftdt.Suggestion;
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+// The Simulation page with the parameter form prefilled from a suggestion (SRS OPT-5). The
+// suggestion comes from the route gui/SimulationFromSuggestion/<id>; the HWC class replaces the
+// generated initialisation of the suggestion so that an unknown id leaves the default values and
+// shows "Suggestion not found", sets the eleven entries from the suggestion and then deletes the
+// request the suggestion belongs to. Start and Stop work as on the Simulation page.
+page SimulationFromSuggestion(SimulationService simulationService, Suggestion suggestion, ?String daysEntry = "0", ?String hoursEntry = "2", ?String minutesEntry = "30", ?String speedEntry = "2", ?String intervalEntry = "1.0", ?String sortingLine01Entry = "1.0", ?String vacuumGripper02Entry = "1.0", ?String conveyorBelt01Entry = "1.0", ?String vacuumGripper01Entry = "1.0", ?String multiProcessing01Entry = "1.0", ?String highBay01Entry = "1.0") {
+  @NavContainer(simulationService = simulationService, content = [
+    pageColumn@GemColumn(height = "fit-content", components = [
+      titleText@GemText(value = "Simulation with suggested values"),
+      suggestionText@GemText(value = getSuggestionText()),
+      parameterForm@SimulationParameterForm(daysEntry = daysEntry, hoursEntry = hoursEntry, minutesEntry = minutesEntry, speedEntry = speedEntry, intervalEntry = intervalEntry, sortingLine01Entry = sortingLine01Entry, vacuumGripper02Entry = vacuumGripper02Entry, conveyorBelt01Entry = conveyorBelt01Entry, vacuumGripper01Entry = vacuumGripper01Entry, multiProcessing01Entry = multiProcessing01Entry, highBay01Entry = highBay01Entry),
+      buttonRow@GemRow(height = "fit-content", components = [
+        startButton@GemButton(label = "Start run", disabled = isStartDisabled(), leftClick = startRun()),
+        stopButton@GemButton(label = "Stop run", disabled = isStopDisabled(), leftClick = stopRun())
+      ]),
+      runText@GemText(value = getRunText()),
+      progressArea@GemColumn(height = "fit-content", components = [
+        @guard(isRunActive()) {
+          pageProgress@RunProgress(simulationService = simulationService);
+        }
+      ]),
+      statusText@GemText(value = getStatusText())
+    ])
+  ]);
+}

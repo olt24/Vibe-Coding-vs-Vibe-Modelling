@@ -1,0 +1,62 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import Ftdt.MachineState;
+import Ftdt.SimPackage;
+
+component LineSchematic(MachineState sortingLine01,
+    MachineState vacuumGripper02,
+    MachineState conveyorBelt01,
+    MachineState vacuumGripper01,
+    MachineState multiProcessing01,
+    MachineState highBay01,
+    List<SimPackage> simPackages,
+    boolean runActive) {
+  lineLayout@GemRow(height = "fit-content", components = [
+    schematic@GemColumn(height = "fit-content", components = [
+      boxRow@GemRow(height = "fit-content", components = [
+        @iterate(String machine : getMachineNames()) {
+          @guard(isRunning(machine, sortingLine01, vacuumGripper02, conveyorBelt01, vacuumGripper01, multiProcessing01, highBay01)) {
+            boxRunning@GemColumn(width = "11rem", height = "fit-content", components = [
+              nameRunning@GemText(value = machine),
+              markerRedRunning@GemText(value = markersRed(machine, simPackages, runActive)),
+              markerBlueRunning@GemText(value = markersBlue(machine, simPackages, runActive)),
+              markerWhiteRunning@GemText(value = markersWhite(machine, simPackages, runActive))
+            ]);
+          } else {
+            @guard(isOverheated(machine, sortingLine01, vacuumGripper02, conveyorBelt01, vacuumGripper01, multiProcessing01, highBay01)) {
+              boxOverheated@GemColumn(width = "11rem", height = "fit-content", components = [
+                nameOverheated@GemText(value = machine),
+                markerRedOverheated@GemText(value = markersRed(machine, simPackages, runActive)),
+                markerBlueOverheated@GemText(value = markersBlue(machine, simPackages, runActive)),
+                markerWhiteOverheated@GemText(value = markersWhite(machine, simPackages, runActive))
+              ]);
+            } else {
+              boxIdle@GemColumn(width = "11rem", height = "fit-content", components = [
+                nameIdle@GemText(value = machine),
+                markerRedIdle@GemText(value = markersRed(machine, simPackages, runActive)),
+                markerBlueIdle@GemText(value = markersBlue(machine, simPackages, runActive)),
+                markerWhiteIdle@GemText(value = markersWhite(machine, simPackages, runActive))
+              ]);
+            }
+          }
+          @guard(showArrow(machine)) {
+            arrow@GemText(width = "3ch", value = "->");
+          }
+        }
+      ]),
+      linkRow@GemRow(height = "fit-content", components = [
+        linkText@GemText(value = getLinkText())
+      ])
+    ]),
+    legendColumn@GemColumn(height = "fit-content", components = [
+      legendList@GemColumn(height = "fit-content", components = [
+        @iterate(String entry : legendEntries(simPackages, runActive)) {
+          legendEntry@GemText(value = entry);
+        }
+      ])
+    ])
+  ]);
+}

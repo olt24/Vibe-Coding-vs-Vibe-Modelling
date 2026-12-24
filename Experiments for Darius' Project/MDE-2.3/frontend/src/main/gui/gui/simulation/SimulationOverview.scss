@@ -1,0 +1,47 @@
+.listControls {
+  margin-top: 1rem;
+}
+
+.runList {
+  flex: 0 0 auto;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+// Every row has the same eight columns, so that header and runs line up.
+.runHeader,
+.runRow {
+  flex: 0 0 auto;
+  display: grid !important;
+  grid-template-columns: 8rem 6rem minmax(8rem, 1fr) 7rem 6rem 10rem 5rem 6rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--dtps-color-border);
+}
+
+:host ::ng-deep .runHeader gem-text,
+:host ::ng-deep .runRow gem-text {
+  width: auto !important;
+  height: auto !important;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep .runHeader gem-text {
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+.importRow {
+  flex: 0 0 auto;
+  margin-top: 1rem;
+}
+
+:host ::ng-deep .importTitle,
+:host ::ng-deep .importError {
+  width: auto !important;
+  height: auto !important;
+}
+
+:host ::ng-deep .importError {
+  color: var(--dtps-health-low);
+}

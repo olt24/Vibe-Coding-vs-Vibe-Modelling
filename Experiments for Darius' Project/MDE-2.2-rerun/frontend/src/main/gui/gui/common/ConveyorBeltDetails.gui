@@ -1,0 +1,14 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.basic.GemText;
+import Dtps.MonitoringConveyorBelt;
+
+component ConveyorBeltDetails(MonitoringConveyorBelt belt) {
+  typeGrid@GemGrid(colGap = "16px", rowGap = "4px", rows = [
+    [ @GemText(value = "Direction"), directionValue@GemText(value = direction(belt.forward)) ],
+    [ @GemText(value = "Conveyor running"), conveyorRunningValue@GemText(value = yesNo(belt.conveyorRunning)) ]
+  ]);
+}

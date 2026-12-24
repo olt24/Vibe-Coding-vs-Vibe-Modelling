@@ -1,0 +1,42 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+import Ftdt.SimulationRun;
+
+// The stored runs, newest first, a page of them at a time (ANA-1, PER-5). The page loads the runs
+// itself and counts its loads: a list parameter of runs would load every stored run.
+page RunList(
+  ?int loads = 0,
+  ?int wantedRuns = 50,
+  ?boolean olderRuns = false
+) {
+  @NavContainer(content = [
+    title@GemText(value = "Runs", size = "2rem"),
+    countText@GemText(value = getCountText(loads)),
+    compareButton@GemButton(label = "Compare latest runs", width = "18rem", leftClick = compareRuns()),
+    headerRow@GemRow(height = "auto", components = [
+      headName@GemText(value = "Run", width = "18rem"),
+      headStart@GemText(value = "Start", width = "12rem"),
+      headDuration@GemText(value = "Real duration", width = "10rem"),
+      headSummary@GemText(value = "Parameters", width = "22rem")
+    ]),
+    runList@GemColumn(height = "auto", rowGap = "0.25rem", components = [
+      @iterate(SimulationRun shown : getShownRuns(loads)) {
+        runRow@GemRow(height = "auto", vAlign = "center", components = [
+          openButton@GemButton(label = getRunName(shown), width = "18rem", leftClick = openRun(shown)),
+          rowStart@GemText(value = getStartText(shown), width = "12rem"),
+          rowDuration@GemText(value = getDurationText(shown), width = "10rem"),
+          rowSummary@GemText(value = getSummaryText(shown), width = "22rem")
+        ]);
+      }
+    ]),
+    @guard(olderRuns) {
+      moreButton@GemButton(label = "Show more", leftClick = showMore());
+    }
+  ]);
+}

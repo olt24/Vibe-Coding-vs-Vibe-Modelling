@@ -1,0 +1,53 @@
+<div class="scroll">
+  <svg viewBox="0 0 1008 262" role="group"
+       aria-label="Schematic of the production line along the package path">
+    <defs>
+      <marker id="schematic-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+              orient="auto">
+        <path d="M0 0L10 5L0 10z" class="arrow" />
+      </marker>
+    </defs>
+
+    @for (edge of edges; track edge.id) {
+      <g class="edge" [attr.data-edge]="edge.id" [attr.data-from]="edge.from" [attr.data-to]="edge.to">
+        <title>{{ edge.id }}: {{ edge.from }} to {{ edge.to }}</title>
+        <line [attr.x1]="edge.x1" [attr.y1]="edge.y1" [attr.x2]="edge.x2" [attr.y2]="edge.y2"
+              marker-end="url(#schematic-arrow)" />
+        <text class="edge-label" [attr.x]="edge.labelX" [attr.y]="edge.labelY"
+              [attr.text-anchor]="edge.labelAnchor">{{ edge.id }}</text>
+      </g>
+    }
+
+    @for (node of nodes; track node.machine) {
+      <g class="node" [attr.data-machine]="node.machine" [attr.data-state]="node.state">
+        <rect [attr.x]="node.x" [attr.y]="node.y" [attr.width]="nodeWidth" [attr.height]="nodeHeight" rx="8" />
+        <text class="name" [attr.x]="node.x + nodeWidth / 2" [attr.y]="node.y + 25"
+              text-anchor="middle">{{ node.machine }}</text>
+        <text class="node-state" [attr.x]="node.x + nodeWidth / 2" [attr.y]="node.y + 46"
+              text-anchor="middle">{{ node.state }}</text>
+        @if (node.held; as held) {
+          <g class="package" [attr.data-package]="held.id" [attr.data-colour]="held.colour">
+            <title>Package {{ held.id }}, {{ held.colour }}, at {{ node.machine }}</title>
+            <circle [attr.cx]="node.x + 26" [attr.cy]="node.y + 65" r="8" />
+            <text [attr.x]="node.x + 42" [attr.y]="node.y + 70">Package {{ held.id }}</text>
+          </g>
+        }
+      </g>
+    }
+  </svg>
+</div>
+@if (packages) {
+  <aside class="legend" aria-label="Packages in the line">
+    <h2>Packages in the line</h2>
+    <ul>
+      @for (placed of packages; track placed.id) {
+        <li [attr.data-package]="placed.id">
+          <span class="swatch" [attr.data-colour]="placed.colour" aria-hidden="true"></span>
+          <span class="text">Package {{ placed.id }} · {{ placed.colour }} · {{ placed.machine }}</span>
+        </li>
+      } @empty {
+        <li class="none">No package is in the line.</li>
+      }
+    </ul>
+  </aside>
+}

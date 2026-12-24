@@ -1,0 +1,58 @@
+<h1>Run comparison</h1>
+
+@if (data$ | async; as data) {
+  <app-load-status [failure]="data.failure" [loading]="!data.data" (retry)="retry.next()" />
+
+  @if (data.data; as runs) {
+    @if (runs.length === 0) {
+      <p class="empty">
+        No runs are stored yet, so there is nothing to compare.
+        <a routerLink="/simulation">Start one in the simulation view.</a>
+      </p>
+    } @else {
+      @if (runs.length < 3) {
+        <p class="few">
+          {{ runs.length === 1 ? 'Only 1 run is stored' : 'Only 2 runs are stored' }}; the comparison takes up to 3.
+        </p>
+      }
+      <div class="scroll">
+        <table class="comparison">
+          <caption>The most recent runs, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Run</th>
+              @for (run of runs; track run.id) {
+                <th scope="col" [attr.data-run]="run.id">
+                  <a [routerLink]="['/runs', run.id]">{{ run.name }}</a>
+                  @if (marks[run.state]; as mark) {
+                    &ngsp;<span class="run-state" [attr.data-run-state]="run.state">{{ mark }}</span>
+                  }
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="started">
+              <th scope="row">Started</th>
+              @for (run of runs; track run.id) {
+                <td>{{ run.timeCreated | date: 'medium' }}</td>
+              }
+            </tr>
+            @for (figure of figures; track figure.key) {
+              <tr [class]="figure.key">
+                <th scope="row">{{ figure.label }}</th>
+                @for (run of runs; track run.id) {
+                  <td>{{ figure.value(run) }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Packages per hour are the generated packages divided by the whole duration T. The last row is
+        (generated − expected) ÷ expected.
+      </p>
+    }
+  }
+}

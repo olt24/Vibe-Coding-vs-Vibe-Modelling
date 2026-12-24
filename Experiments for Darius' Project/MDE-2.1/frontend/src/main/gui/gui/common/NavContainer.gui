@@ -1,0 +1,29 @@
+package gui.common;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.navigation.GemNavItem;
+import mc.fenix.navigation.GemNavList;
+
+component NavContainer(List<GUIViewElement> content) {
+  // from left to right: navigation to all views, then the content of the current view
+  pageLayout@GemRow(colGap = "25px", components = [
+    mainNav@GemNavList(width = "32ch", height = "100vh", components = [
+      @GemNavItem(title = "Home", target = "/gui/dashboard/Dashboard"),
+      monitoringNav@GemNavList(header = monitoringHeading@GemText(value = "Monitoring", weight = "bold", height = "auto"), height = "auto", components = [
+        @GemNavItem(title = "Overview", target = "/gui/monitoring/MonitoringOverview"),
+        @GemNavItem(title = "Machine flow", target = "/gui/monitoring/MachineFlow")
+      ]),
+      simulationNav@GemNavList(header = simulationHeading@GemText(value = "Simulation", weight = "bold", height = "auto"), height = "auto", components = [
+        @GemNavItem(title = "Overview", target = "/gui/simulation/SimulationOverview"),
+        @GemNavItem(title = "Comparison", target = "/gui/simulation/SimulationComparison")
+      ]),
+      schedulingNav@GemNavList(header = schedulingHeading@GemText(value = "Scheduling", weight = "bold", height = "auto"), height = "auto", components = [
+        @GemNavItem(title = "Overview", target = "/gui/scheduling/SchedulingOverview"),
+        @GemNavItem(title = "Time planning", target = "/gui/scheduling/TimePlanning")
+      ])
+    ]),
+    pageContent@GemColumn(rowGap = "10px", components = content)
+  ]);
+}

@@ -1,0 +1,46 @@
+<h1>The latest runs compared</h1>
+<p><a routerLink="/runs">All stored runs</a></p>
+@if (view$ | async; as view) {
+  @if (view.failed) {
+    <app-load-failed (again)="again$.next()" />
+  }
+  @if (view.data; as runs) {
+    @if (runs.length === 0) {
+      <p class="empty">No run is stored yet. You can start one in the <a routerLink="/simulation">simulation view</a>.</p>
+    } @else {
+      @if (runs.length < 3) {
+        <p class="few">Only {{ runs.length }} {{ runs.length === 1 ? 'run is' : 'runs are' }} stored.</p>
+      }
+      <div class="scroll">
+        <table>
+          <caption class="visually-hidden">The most recent runs, newest first, one in each column</caption>
+          <thead>
+            <tr>
+              <td></td>
+              @for (run of runs; track run.id) {
+                <th scope="col" [attr.data-run]="run.id">
+                  <a [routerLink]="['/runs', run.id]">{{ run.name }}</a>
+                  <app-run-state-mark [state]="run.state" />
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows; track row.key) {
+              <tr [attr.data-row]="row.key">
+                <th scope="row">{{ row.label }}</th>
+                @for (run of runs; track run.id) {
+                  <td>{{ row.text(run) }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  } @else if (!view.failed) {
+    <p>Loading the runs…</p>
+  }
+} @else {
+  <p>Loading the runs…</p>
+}

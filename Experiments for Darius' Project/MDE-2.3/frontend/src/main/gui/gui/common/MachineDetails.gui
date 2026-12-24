@@ -1,0 +1,28 @@
+package gui.common;
+
+import Dtps.MonitoringMachine;
+import gui.common.StateBadge;
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+
+// Everything known about one monitored machine (MON-3), shown in a dialog by several views.
+component MachineDetails(MonitoringMachine machine) {
+  detailsCard@GemCard(title = getTitle(machine), width = "24rem", component =
+    detailsBody@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+      stateRow@GemRow(height = "fit-content", hAlign = "space-between", vAlign = "center", components = [
+        stateLabel@GemText(value = "State"),
+        @StateBadge(state = getStateName(machine))
+      ]),
+      detailRows@GemColumn(height = "fit-content", rowGap = "0.35rem", components = [
+        @iterate(String label : getDetailLabels(machine)) {
+          detailRow@GemRow(height = "fit-content", hAlign = "space-between", colGap = "1rem", components = [
+            detailLabel@GemText(value = label),
+            detailValue@GemText(value = getDetailValue(machine, label))
+          ]);
+        }
+      ])
+    ])
+  );
+}

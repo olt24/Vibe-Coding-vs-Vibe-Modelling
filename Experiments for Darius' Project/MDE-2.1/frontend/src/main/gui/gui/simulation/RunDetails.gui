@@ -1,0 +1,52 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import Dtps.SimMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import gui.common.FileDownloadButton;
+
+// the details of one run (SRS SIM-5 to SIM-7, MOD-7, PER-5); it brings no dialog, so every view
+// decides how to show it
+// - the open logs are the slot keys joined by commas, a parameter so that a toggle redraws;
+//   a log that is not open is not drawn at all
+// - each of the two actions has its own column, as two guards in one array do not parse
+component RunDetails(Simulation run, String openLogs) {
+  detailsBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+    detailsId@GemText(value = getIdLine(), size = "1.5rem", weight = "bold", height = "auto"),
+    detailsMode@GemText(value = getModeLine(), height = "auto"),
+    detailsSummary@GemText(value = getSummaryLine(), weight = "bold", height = "auto"),
+    stopArea@GemColumn(height = "fit-content", components = [
+      @guard(isWorking()) {
+        stopButton@GemButton(label = "Stop", leftClick = stopRun());
+      }
+    ]),
+    restartArea@GemColumn(height = "fit-content", components = [
+      @guard(isEnded()) {
+        restartButton@GemButton(label = "Restart", leftClick = restartRun());
+      }
+    ]),
+    exportArea@GemColumn(height = "fit-content", components = [
+      exportButton@FileDownloadButton(fileName = getExportFileName(), content = getExportText(), contentType = "application/json", label = "Export configuration")
+    ]),
+    slotList@GemColumn(rowGap = "8px", height = "fit-content", components = [
+      @iterate(SimMachine slot : getOrderedSlots()) {
+        slotBlock@GemColumn(rowGap = "2px", height = "fit-content", components = [
+          slotHeader@GemRow(colGap = "8px", height = "fit-content", components = [
+            slotKeyText@GemText(value = keyOf(slot), weight = "bold", width = "12rem", height = "auto"),
+            slotProcessedText@GemText(value = processedOf(slot), width = "6rem", height = "auto"),
+            slotStateText@GemText(value = stateOf(slot), width = "14rem", height = "auto"),
+            logToggle@GemButton(label = toggleLabel(slot), leftClick = toggleLog(slot))
+          ]),
+          logArea@GemColumn(height = "fit-content", components = [
+            @guard(isLogOpen(slot)) {
+              logText@GemText(value = logOf(slot), height = "auto");
+            }
+          ])
+        ]);
+      }
+    ])
+  ]);
+}

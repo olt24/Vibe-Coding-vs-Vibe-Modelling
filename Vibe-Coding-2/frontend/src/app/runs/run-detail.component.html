@@ -1,0 +1,57 @@
+@if (view$ | async; as view) {
+  @if (view.notFound) {
+    <h1>Run not found</h1>
+    <p>There is no run at this address.</p>
+  } @else {
+    <h1>
+      @if (view.data; as run) {
+        {{ run.name }} <app-run-state-mark [state]="run.state" />
+      } @else {
+        Run
+      }
+    </h1>
+  }
+  <p><a routerLink="/runs">All stored runs</a></p>
+  @if (view.failed) {
+    <app-load-failed (again)="again$.next()" />
+  }
+  @if (view.data; as run) {
+    <dl class="times">
+      <dt>Started</dt>
+      <dd class="started">{{ run.timeStarted | date: timeFormat }}</dd>
+      <dt>Ended</dt>
+      <dd class="ended">{{ run.timeEnded ? (run.timeEnded | date: timeFormat) : missing }}</dd>
+      <dt>Real duration</dt>
+      <dd class="duration">{{ durationText(run.durationMillis) }}</dd>
+    </dl>
+
+    <h2>Parameters</h2>
+    <dl class="parameters">
+      <dt>Simulation duration</dt>
+      <dd class="length">{{ run.parameters.simulationDays }} d {{ run.parameters.simulationHours }} h
+        {{ run.parameters.simulationMinutes }} min (T = {{ minutes(run.parameters) }} min)</dd>
+      <dt>Speed multiplier s</dt>
+      <dd class="speed">{{ run.parameters.speedMultiplier }}</dd>
+      <dt>Package generation interval g</dt>
+      <dd class="interval">{{ run.parameters.packageGenerationInterval.toFixed(1) }}</dd>
+      @for (machine of machines; track machine) {
+        <dt>m of {{ machine }}</dt>
+        <dd [attr.data-machine]="machine">{{ run.parameters.machinePowerMultipliers[machine].toFixed(1) }}</dd>
+      }
+    </dl>
+
+    <app-run-optimization [run]="run" />
+
+    @if (run.results) {
+      <app-run-results [results]="run.results" [minutes]="minutes(run.parameters)" />
+    } @else if (run.state === 'ACTIVE') {
+      <p class="pending">This run is still going on. Its results appear here when it ends.</p>
+    } @else {
+      <p class="no-results">
+        This run has no results: its end was never stored, for example because the backend stopped during it.
+      </p>
+    }
+  } @else if (!view.failed && !view.notFound) {
+    <p>Loading the run…</p>
+  }
+}

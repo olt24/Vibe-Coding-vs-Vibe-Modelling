@@ -1,0 +1,62 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import gui.navigation.NavContainer;
+import Ftdt.SimulationService;
+import Ftdt.Suggestion;
+
+page SimulationFromSuggestion(SimulationService simulationService,
+    Suggestion suggestion,
+    ?String days = "0",
+    ?String hours = "2",
+    ?String minutes = "30",
+    ?String speedMultiplier = "2",
+    ?String packageGenerationInterval = "1.0",
+    ?String mSortingLine01 = "1.0",
+    ?String mVacuumGripper02 = "1.0",
+    ?String mConveyorBelt01 = "1.0",
+    ?String mVacuumGripper01 = "1.0",
+    ?String mMultiProcessing01 = "1.0",
+    ?String mHighBay01 = "1.0") {
+  @NavContainer(simulationService = simulationService, content = [
+    @GemColumn(components = [
+      pageTitle@GemText(value = "Simulation with suggested values"),
+      form@SimulationParameterForm(
+        days = days,
+        hours = hours,
+        minutes = minutes,
+        speedMultiplier = speedMultiplier,
+        packageGenerationInterval = packageGenerationInterval,
+        mSortingLine01 = mSortingLine01,
+        mVacuumGripper02 = mVacuumGripper02,
+        mConveyorBelt01 = mConveyorBelt01,
+        mVacuumGripper01 = mVacuumGripper01,
+        mMultiProcessing01 = mMultiProcessing01,
+        mHighBay01 = mHighBay01,
+        restoreDefaults = restoreDefaults()),
+      buttonRow@GemRow(height = "fit-content", components = [
+        startButton@GemButton(label = "Start run",
+            disabled = startDisabled(simulationService, days, hours, minutes, speedMultiplier,
+                packageGenerationInterval, mSortingLine01, mVacuumGripper02, mConveyorBelt01,
+                mVacuumGripper01, mMultiProcessing01, mHighBay01),
+            leftClick = startRun(days, hours, minutes, speedMultiplier, packageGenerationInterval,
+                mSortingLine01, mVacuumGripper02, mConveyorBelt01, mVacuumGripper01,
+                mMultiProcessing01, mHighBay01)),
+        stopButton@GemButton(label = "Stop run",
+            disabled = stopDisabled(simulationService),
+            leftClick = stopRun())
+      ]),
+      fullProgress@GemColumn(height = "fit-content", components = [
+        @guard(progressActive(simulationService)) {
+          fullProgressBlock@RunProgressBlock(simulationService = simulationService,
+              barHeight = "20px", barWidth = "600px");
+        }
+      ]),
+      runState@GemText(value = runStateText(simulationService)),
+      statusMessage@GemText(value = statusText(simulationService))
+    ])
+  ]);
+}

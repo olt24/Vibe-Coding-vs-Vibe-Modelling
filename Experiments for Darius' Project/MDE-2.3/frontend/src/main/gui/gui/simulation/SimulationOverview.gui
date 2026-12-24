@@ -1,0 +1,67 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import gui.common.FileUploadButton;
+import gui.common.NavContainer;
+import gui.simulation.NewRunForm;
+import gui.simulation.RunDetails;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemDropdownInput;
+
+// A new-run form, the import of a configuration file (SIM-9) and all runs, filtered by status and sorted
+// (SIM-3, SIM-4), each with its details (SIM-5). The list is built from rows,
+// not from GemTable: GemTableRow removes its host element, which breaks a body that changes.
+page SimulationOverview(List<Simulation> simulations, ?String statusFilter = "all", ?String sortBy = "startTime",
+                        ?String sortDirection = "descending", ?boolean detailsOpen = false, Long selectedId,
+                        String importMessage = "") {
+  @NavContainer(heading = "Simulation overview", content = [
+    newRun@NewRunForm(),
+    importRow@GemRow(height = "fit-content", vAlign = "center", colGap = "1rem", components = [
+      importTitle@GemText(value = "Start a run from a configuration file"),
+      @FileUploadButton(fileRead = importFile()),
+      @guard(hasImportMessage(importMessage)) {
+        importError@GemText(value = importMessage);
+      }
+    ]),
+    listControls@GemRow(height = "fit-content", wrap = "wrap", colGap = "1rem", components = [
+      filterField@GemDropdownInput(labelText = "Show status", options = getFilterOptions(), entry = statusFilter, width = "20ch"),
+      sortField@GemDropdownInput(labelText = "Sort by", options = getSortOptions(), entry = sortBy, width = "20ch"),
+      directionField@GemDropdownInput(labelText = "Direction", options = getDirectionOptions(), entry = sortDirection, width = "20ch")
+    ]),
+    runList@GemColumn(height = "fit-content", components = [
+      runHeader@GemRow(height = "fit-content", components = [
+        idTitle@GemText(value = "Simulation ID"),
+        statusTitle@GemText(value = "Status"),
+        nameTitle@GemText(value = "Name"),
+        durationTitle@GemText(value = "Duration (s)"),
+        machinesTitle@GemText(value = "Machines"),
+        consumptionTitle@GemText(value = "Consumption (Wh)"),
+        modeTitle@GemText(value = "Mode"),
+        detailsTitle@GemText(value = "")
+      ]),
+      @iterate(Simulation run : getShownRuns(simulations, statusFilter, sortBy, sortDirection)) {
+        runRow@GemRow(height = "fit-content", components = [
+          idCell@GemText(value = getSimulationId(run)),
+          statusCell@GemText(value = getStatusText(run)),
+          nameCell@GemText(value = getName(run)),
+          durationCell@GemText(value = getDurationText(run)),
+          machinesCell@GemText(value = getMachineCountText(run)),
+          consumptionCell@GemText(value = getConsumptionText(run)),
+          modeCell@GemText(value = getModeText(run)),
+          detailsButton@GemButton(label = "Details", leftClick = openDetails(run))
+        ]);
+      }
+    ]),
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(height = "fit-content", components = [
+        @iterate(Simulation selected : getSelectedRuns(simulations, selectedId)) {
+          @RunDetails(run = selected, closed = closeDetails());
+        }
+      ])
+    )
+  ]);
+}

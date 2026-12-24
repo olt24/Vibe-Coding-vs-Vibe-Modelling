@@ -1,0 +1,38 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+import Ftdt.SimulationRun;
+import Ftdt.SimulationService;
+
+page RunCompare(List<SimulationRun> runs,
+    SimulationService simulationService) {
+  @NavContainer(simulationService = simulationService, content = [
+    @GemColumn(components = [
+      compareTitle@GemText(value = "Compare the three most recent runs"),
+      emptyHint@GemColumn(height = "fit-content", components = [
+        @guard(isCompareEmpty(runs)) {
+          noRuns@GemText(value = "No runs stored yet");
+        }
+      ]),
+      compareRow@GemRow(height = "fit-content", components = [
+        labelColumn@GemColumn(width = "22ch", height = "fit-content", components = [
+          @iterate(String label : rowLabels()) {
+            labelLine@GemText(value = label);
+          }
+        ]),
+        runsRow@GemRow(height = "fit-content", components = [
+          @iterate(SimulationRun run : newestFirst(runs)) {
+            runColumn@GemColumn(width = "28ch", height = "fit-content", components = [
+              @iterate(String line : compareLines(run)) {
+                compareLine@GemText(value = line);
+              }
+            ]);
+          }
+        ])
+      ])
+    ])
+  ]);
+}

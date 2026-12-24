@@ -1,0 +1,83 @@
+import java.net.InetSocketAddress
+import java.net.Socket
+import java.net.URI
+
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations.configureEach {
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.slf4j:slf4j-simple:1.7.10'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	runtimeOnly 'com.h2database:h2:2.1.214'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	// Tests tagged "broker" need a real Mosquitto and run with `gradle brokerTest` only.
+	useJUnitPlatform {
+		excludeTags 'broker'
+	}
+	// JUnit tests never connect to a broker unless they test MQTT themselves.
+	systemProperty 'dtps.mqtt.enabled', 'false'
+}
+
+// MAI-2: ingestion against a real broker. Start it first: docker compose up -d broker (replay source stopped).
+// Another broker: gradle brokerTest -Ddtps.test.broker=tcp://host:1883
+tasks.register('brokerTest', Test) {
+	group = 'verification'
+	description = 'Runs the tests tagged "broker" against a real MQTT broker (docker compose up -d broker).'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'broker'
+	}
+	def brokerUrl = System.getProperty('dtps.test.broker') ?: 'tcp://127.0.0.1:1883'
+	systemProperty 'dtps.test.broker', brokerUrl
+	outputs.upToDateWhen { false }
+	testLogging {
+		events 'passed', 'failed'
+		exceptionFormat 'full'
+	}
+	doFirst {
+		def uri = new URI(brokerUrl)
+		def socket = new Socket()
+		try {
+			socket.connect(new InetSocketAddress(uri.host, uri.port > 0 ? uri.port : 1883), 2000)
+		} catch (IOException e) {
+			throw new GradleException("No MQTT broker is reachable at ${brokerUrl}. " +
+					"Start it with: docker compose up -d broker (and keep the replay source stopped), then run gradle brokerTest again.")
+		} finally {
+			socket.close()
+		}
+	}
+}
+
+// The UI is part of the build: unit tests (Karma) and browser tests (Playwright) run with check.
+tasks.named('build') {
+	dependsOn ':frontend:build', ':replay:build'
+}

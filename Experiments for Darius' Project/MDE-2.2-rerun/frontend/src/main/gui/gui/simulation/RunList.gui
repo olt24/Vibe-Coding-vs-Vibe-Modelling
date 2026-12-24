@@ -1,0 +1,65 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemDropdownInput;
+import gui.simulation.RunRow;
+import gui.simulation.RunDetails;
+import Dtps.Simulation;
+
+// All runs with their key values, filtered by status and sorted, newest first by default (SIM-4).
+// Which rows show depends on the states of the runs, so every row decides that itself; sorted by
+// status the list is made of one group per status.
+component RunList(List<Simulation> simulations,
+    String statusFilter = "all",
+    String sortKey = "startTime",
+    String direction = "descending",
+    String selectedId = "",
+    boolean detailsOpen = false) {
+  listColumn@GemColumn(rowGap = "10px", height = "fit-content", components = [
+    controlRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+      filterInput@GemDropdownInput(width = "11rem", labelText = "Status", options = filterOptions(), entry = statusFilter),
+      sortInput@GemDropdownInput(width = "11rem", labelText = "Sort by", options = sortOptions(), entry = sortKey),
+      directionInput@GemDropdownInput(width = "11rem", labelText = "Direction", options = directionOptions(), entry = direction)
+    ]),
+    runTable@GemColumn(height = "fit-content", components = [
+      headerRow@GemRow(height = "fit-content", components = [
+        idHeader@GemText(value = "ID"),
+        statusHeader@GemText(value = "Status"),
+        nameHeader@GemText(value = "Name"),
+        durationHeader@GemText(value = "Duration (s)"),
+        machinesHeader@GemText(value = "Machines"),
+        consumptionHeader@GemText(value = "Consumption (Wh)"),
+        modeHeader@GemText(value = "Mode"),
+        actionHeader@GemText(value = "")
+      ]),
+      @iterate(String group : groups(sortKey, direction)) {
+        groupRows@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation run : ordered(simulations, sortKey, direction)) {
+            runPlace@GemColumn(height = "fit-content", components = [
+              @guard(isShown(run.state, statusFilter, group)) {
+                row@RunRow(run = run, picked = showDetails());
+              }
+            ]);
+          }
+        ]);
+      }
+    ]),
+    // the details belong to the list: a row can disappear while its run changes
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      runDialogBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+        chosenColumn@GemColumn(height = "fit-content", components = [
+          @iterate(Simulation chosen : chosenRuns(simulations, selectedId)) {
+            chosenDetails@RunDetails(run = chosen);
+          }
+        ]),
+        closeButton@GemButton(label = "Close", leftClick = closeDetails())
+      ])
+    )
+  ]);
+}

@@ -1,0 +1,34 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.simulation.SlotResultView;
+import Dtps.SimMachine;
+import Dtps.SimConfig;
+
+// One slot of a run: state, workpieces, results and its action log, collapsed until asked for (SIM-5).
+component SlotDetails(SimMachine slot, SimConfig config, boolean logOpen = false) {
+  slotCard@GemCard(title = keyOf(config.processName), component =
+    slotBody@GemColumn(rowGap = "8px", height = "fit-content", components = [
+      stateRow@GemRow(colGap = "16px", height = "fit-content", components = [
+        @GemText(value = "State", width = "auto", height = "auto"),
+        stateValue@GemText(value = stateName(slot.currentState), width = "auto", height = "auto")
+      ]),
+      // a result appears when the slot starts; its values are read by a component of its own
+      @guard(hasResult(slot)) {
+        results@SlotResultView(result = slot.result, config = config);
+      } else {
+        waitingValue@GemText(value = nothingProcessed(config.redPackagesCount, config.bluePackagesCount), height = "auto");
+      },
+      logButton@GemButton(label = logLabel(logOpen), leftClick = toggleLog()),
+      @guard(logOpen) {
+        logText@GemText(value = shownLog(slot.actionLog), height = "auto");
+      }
+    ])
+  );
+}

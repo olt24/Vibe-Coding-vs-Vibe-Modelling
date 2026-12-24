@@ -1,0 +1,72 @@
+/*
+ * Material limits the content to 65% of the window height, whatever the title and the buttons need. In a
+ * short window that pushes the buttons off the screen, so their height is left free as well.
+ */
+mat-dialog-content.fit {
+  max-height: min(65vh, calc(100vh - 130px));
+}
+
+.lost {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #fff3cd;
+  color: #6d4c00;
+}
+
+.values.outdated {
+  opacity: 0.55;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+h3 {
+  margin: 16px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+dl {
+  margin: 0;
+}
+
+.attribute {
+  padding: 2px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.simulated {
+  padding: 8px 12px;
+  border-left: 6px solid #6a1b9a;
+  background: #f3e5f5;
+}
+
+/* The first thing in the dialog: the heading needs no space of its own above it. */
+.simulated h3 {
+  margin: 0 0 4px;
+}
+
+.simulated .line {
+  padding: 2px 0;
+}
+
+.live-state {
+  padding: 2px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+dt,
+.attribute-name {
+  font-family: monospace;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

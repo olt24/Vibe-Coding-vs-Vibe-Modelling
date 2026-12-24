@@ -1,0 +1,98 @@
+<section aria-labelledby="optimization-heading">
+  <h2 id="optimization-heading">Parameter suggestions</h2>
+  <p>
+    Better values of g and the machine power multipliers m, learned from the stored runs. The simulation
+    duration and s stay this run's.
+  </p>
+
+  <fieldset class="keep">
+    <legend>Keep at this run's value</legend>
+    <mat-checkbox [checked]="keepG" (change)="keepG = $event.checked" data-keep="g">
+      Package generation interval g
+    </mat-checkbox>
+    @for (machine of machines; track machine) {
+      <mat-checkbox [checked]="keptMachines.has(machine)" (change)="keepMachine(machine, $event.checked)"
+          [attr.data-keep]="machine">
+        m of {{ machine }}
+      </mat-checkbox>
+    }
+  </fieldset>
+
+  <button mat-flat-button color="primary" type="button" class="request" [disabled]="pending" (click)="request()">
+    <i class="fa fa-magic" aria-hidden="true"></i>
+    Suggest parameters
+  </button>
+  <div role="status">
+    @if (pending) {
+      <p class="pending-request">Computing suggestions…</p>
+    }
+  </div>
+  @if (failure) {
+    <p class="failure" role="alert">
+      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+      No suggestions: {{ failure }}
+    </p>
+  }
+
+  @if (answer) {
+    <fieldset class="goals">
+      <legend id="goal-legend">Goal</legend>
+      <mat-radio-group aria-labelledby="goal-legend" [value]="goal" (change)="goal = $event.value">
+        @for (each of goals; track each.goal) {
+          <mat-radio-button [value]="each.goal">{{ each.label }}</mat-radio-button>
+        }
+      </mat-radio-group>
+    </fieldset>
+
+    <p class="kept">Kept at this run's value: {{ keptText(answer.kept) }}.</p>
+
+    @if (rows(answer); as rows) {
+      @if (rows.length) {
+        <div class="scroll">
+          <table class="suggested">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">This run</th>
+                <th scope="col">Suggested</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows; track row.key) {
+                <tr [attr.data-parameter]="row.key">
+                  <th scope="row">{{ row.label }}</th>
+                  <td class="current">{{ row.current }}</td>
+                  <td class="value">{{ row.suggested }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="all-kept">g and all multipliers were kept, so there is no value to compare.</p>
+      }
+    }
+
+    @if (selected(answer).predictions; as predictions) {
+      <h3>Predicted for these parameters</h3>
+      <dl class="predictions">
+        <dt>Packages per hour</dt>
+        <dd data-prediction="packages">{{ twoDecimals(predictions.packagesPerHour) }}</dd>
+        <dt>Energy per hour</dt>
+        <dd data-prediction="energy">{{ twoDecimals(predictions.energyPerHourWh) }} Wh</dd>
+        <dt>Energy per generated package</dt>
+        <dd data-prediction="energy-per-package">{{ twoDecimals(predictions.energyPerPackageWh) }} Wh</dd>
+      </dl>
+    }
+    <p class="basis">
+      Predictions are means over the 5 stored runs most similar to the suggestion, or all if there are fewer.
+      A run without results, because it is still active or was interrupted, counts as no packages and no energy.
+    </p>
+
+    <button mat-stroked-button type="button" class="use" (click)="use(answer)">
+      <i class="fa fa-arrow-right" aria-hidden="true"></i>
+      Use these parameters
+    </button>
+    <p class="use-hint">They are copied into the simulation form. No run starts until you start it there.</p>
+  }
+</section>

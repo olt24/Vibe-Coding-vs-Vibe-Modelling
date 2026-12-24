@@ -1,0 +1,41 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+import Ftdt.MachineState;
+import Ftdt.SimPackage;
+
+// One machine of the line schematic: a variant per state, coloured in LineSchematic.scss, and a
+// marker in the colour of the package the machine holds, if one is to be drawn (MON-2).
+component LineMachineBox(String machineName, MachineState state, List<SimPackage> packages) {
+  boxFrame@GemColumn(height = "auto", components = [
+    @guard(isIdle(state)) {
+      idleBox@GemColumn(height = "auto", hAlign = "center", components = [
+        idleName@GemText(value = machineName, width = "auto"),
+        idleState@GemText(value = "IDLE", width = "auto")
+      ]);
+    },
+    @guard(isRunning(state)) {
+      runningBox@GemColumn(height = "auto", hAlign = "center", components = [
+        runningName@GemText(value = machineName, width = "auto"),
+        runningState@GemText(value = "RUNNING", width = "auto")
+      ]);
+    },
+    @guard(isOverheated(state)) {
+      overheatedBox@GemColumn(height = "auto", hAlign = "center", components = [
+        overheatedName@GemText(value = machineName, width = "auto"),
+        overheatedState@GemText(value = "OVERHEATED", width = "auto")
+      ]);
+    },
+    @guard(holdsRed(packages, machineName)) {
+      markerRed@GemText(value = getMarkerText(packages, machineName), width = "auto");
+    },
+    @guard(holdsBlue(packages, machineName)) {
+      markerBlue@GemText(value = getMarkerText(packages, machineName), width = "auto");
+    },
+    @guard(holdsWhite(packages, machineName)) {
+      markerWhite@GemText(value = getMarkerText(packages, machineName), width = "auto");
+    }
+  ]);
+}

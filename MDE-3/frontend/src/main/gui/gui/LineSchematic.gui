@@ -1,0 +1,46 @@
+package gui;
+
+import Ftdt.MachineState;
+import Ftdt.SimPackage;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemGridCell;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+
+// Package path of SRS Figure 2. Cell coordinates are [column, row], 1-based.
+//   column 1        column 2   column 3
+//   SortingLine01                HighBay01          row 1
+//   E1 (down)                    E6 (up, rows 2-4)
+//   VacuumGripper02                                 row 3
+//   E2 (down)
+//   ConveyorBelt01  E3 (right)  VacuumGripper01     row 5
+//                               E4 (down), E5 (up)  row 6
+//                               MultiProcessing01   row 7
+component LineSchematic(MachineState sortingLine01State, MachineState vacuumGripper02State, MachineState conveyorBelt01State, MachineState vacuumGripper01State, MachineState multiProcessing01State, MachineState highBay01State, List<SimPackage> simPackages) {
+  schematicRow@GemRow(height = "fit-content", colGap = "2rem", components = [
+    schematicGrid@GemGrid(x = ["13rem", "6rem", "13rem"], y = ["auto", "auto", "auto", "auto", "auto", "auto", "auto"], rowGap = "0.25rem", colGap = "0.5rem", cells = [
+      @GemGridCell(a = [1, 1], content = @MachineBox(name = "SortingLine01", state = sortingLine01State, packageLabel = getSortingLine01Label(), packageColour = getSortingLine01Colour())),
+      @GemGridCell(a = [3, 1], content = @MachineBox(name = "HighBay01", state = highBay01State, packageLabel = getHighBay01Label(), packageColour = getHighBay01Colour())),
+      @GemGridCell(a = [1, 2], content = edgeE1@GemText(value = "↓ E1")),
+      @GemGridCell(a = [3, 2], b = [3, 4], content = edgeE6@GemText(value = "↑ E6")),
+      @GemGridCell(a = [1, 3], content = @MachineBox(name = "VacuumGripper02", state = vacuumGripper02State, packageLabel = getVacuumGripper02Label(), packageColour = getVacuumGripper02Colour())),
+      @GemGridCell(a = [1, 4], content = edgeE2@GemText(value = "↓ E2")),
+      @GemGridCell(a = [1, 5], content = @MachineBox(name = "ConveyorBelt01", state = conveyorBelt01State, packageLabel = getConveyorBelt01Label(), packageColour = getConveyorBelt01Colour())),
+      @GemGridCell(a = [2, 5], content = edgeE3@GemText(value = "E3 →")),
+      @GemGridCell(a = [3, 5], content = @MachineBox(name = "VacuumGripper01", state = vacuumGripper01State, packageLabel = getVacuumGripper01Label(), packageColour = getVacuumGripper01Colour())),
+      @GemGridCell(a = [3, 6], content = edgeE4E5@GemText(value = "↓ E4    ↑ E5")),
+      @GemGridCell(a = [3, 7], content = @MachineBox(name = "MultiProcessing01", state = multiProcessing01State, packageLabel = getMultiProcessing01Label(), packageColour = getMultiProcessing01Colour()))
+    ]),
+    legendColumn@GemColumn(height = "fit-content", components = [
+      @guard(hasLegend()) {
+        legendTitle@GemText(value = "Packages in the line");
+      },
+      legendEntries@GemColumn(height = "fit-content", components = [
+        @iterate(String line : getLegendLines()) {
+          legendEntry@GemText(value = line);
+        }
+      ])
+    ])
+  ]);
+}

@@ -1,0 +1,135 @@
+<h1>Simulation</h1>
+
+@if ((connection$ | async) === 'lost') {
+  <p class="connection lost" role="alert">
+    <i class="fa fa-chain-broken" aria-hidden="true"></i>
+    Connection to the backend lost. What is shown about the run may be outdated. Reconnecting…
+  </p>
+}
+
+<div class="layout">
+  <form [formGroup]="form" aria-label="Run parameters">
+    <fieldset formGroupName="duration">
+      <legend>Simulated duration T</legend>
+      <div class="fields">
+        @for (part of [
+          { name: 'simulationDays', label: 'Days', max: 365 },
+          { name: 'simulationHours', label: 'Hours', max: 23 },
+          { name: 'simulationMinutes', label: 'Minutes', max: 59 }
+        ]; track part.name) {
+          <mat-form-field subscriptSizing="dynamic">
+            <mat-label>{{ part.label }}</mat-label>
+            <input matInput type="number" [formControlName]="part.name" [attr.min]="0" [attr.max]="part.max" step="1">
+            <mat-error>{{ form.get(['duration', part.name])?.errors?.[invalid] }}</mat-error>
+          </mat-form-field>
+        }
+      </div>
+      @if (form.controls.duration.errors?.[invalid]; as message) {
+        <p class="error duration-error" role="alert">{{ message }}</p>
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>Speed and packages</legend>
+      <div class="fields">
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>Speed multiplier s</mat-label>
+          <input matInput type="number" formControlName="speedMultiplier" [attr.min]="1" [attr.max]="500" step="1">
+          <mat-error>{{ form.controls.speedMultiplier.errors?.[invalid] }}</mat-error>
+        </mat-form-field>
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>Package interval g (min)</mat-label>
+          <input matInput type="number" formControlName="packageGenerationInterval" [attr.min]="1" [attr.max]="5"
+                 step="0.1">
+          <mat-error>{{ form.controls.packageGenerationInterval.errors?.[invalid] }}</mat-error>
+        </mat-form-field>
+      </div>
+    </fieldset>
+
+    <fieldset formGroupName="machinePowerMultipliers">
+      <legend>Machine speed multipliers m</legend>
+      <div class="fields machines">
+        @for (machine of machines; track machine) {
+          <mat-form-field subscriptSizing="dynamic">
+            <mat-label>{{ machine }}</mat-label>
+            <input matInput type="number" [formControlName]="machine" [attr.min]="0.5" [attr.max]="2" step="0.1">
+            <mat-error>{{ form.controls.machinePowerMultipliers.controls[machine].errors?.[invalid] }}</mat-error>
+          </mat-form-field>
+        }
+      </div>
+    </fieldset>
+
+    <button mat-stroked-button type="button" class="restore" (click)="restoreDefaults()">
+      <i class="fa fa-undo" aria-hidden="true"></i> Restore defaults
+    </button>
+
+    <dl class="derived">
+      <div>
+        <dt>T</dt>
+        <dd class="total-minutes">{{ minutes === null ? '–' : minutes + ' min' }}</dd>
+      </div>
+      <div>
+        <dt>Real duration (T ÷ s)</dt>
+        <dd class="real-duration">{{ realDuration ?? '–' }}</dd>
+      </div>
+    </dl>
+  </form>
+
+  <section class="run-panel" aria-labelledby="run-heading">
+    <h2 id="run-heading">Run</h2>
+
+    <div class="actions">
+      <!-- Usable while a run is active too: the backend then says why it refuses. -->
+      <button mat-flat-button color="primary" type="button" class="start" (click)="start()"
+              [disabled]="form.invalid || starting()">
+        <i class="fa fa-play" aria-hidden="true"></i> Start run
+      </button>
+      <button mat-stroked-button type="button" class="stop" (click)="stop()"
+              [disabled]="!(run$ | async)?.running || stopping()">
+        <i class="fa fa-stop" aria-hidden="true"></i> {{ stopping() ? 'Stopping…' : 'Stop run' }}
+      </button>
+    </div>
+    <!-- For a first run (USE-1). It speaks of the defaults, so it stays true when they are changed. -->
+    <p class="hint">
+      With the default parameters, a run takes 75 minutes. You can stop a run at any time; its results up to then
+      are kept.
+    </p>
+    @if (form.invalid) {
+      <p class="error blocked">Correct the marked values to start a run.</p>
+    }
+    @if (failure(); as failed) {
+      <p class="error failure" role="alert">{{ failed.message }}</p>
+    }
+
+    <div class="progress" [class.outdated]="(connection$ | async) === 'lost'">
+      @if (run$ | async; as run) {
+        @if (run.running) {
+          <p class="state">Run {{ run.runId }} is active.</p>
+          <mat-progress-bar mode="determinate" [value]="run.percentage" aria-label="Percentage done" />
+          <dl class="figures">
+            <dt>Simulated time</dt>
+            <dd class="time">
+              {{ simulatedTime(run.elapsedSimulatedSeconds) }} of {{ simulatedTime(run.totalSimulatedSeconds) }}
+            </dd>
+            <dt>Done</dt>
+            <dd class="percentage">{{ formatPercentage(run.percentage) }} %</dd>
+            <dt>Expected packages</dt>
+            <dd class="expected">{{ run.expectedPackages }}</dd>
+            <dt>Generated packages</dt>
+            <dd class="generated">{{ run.generatedPackages }}</dd>
+            <dt>Completed packages</dt>
+            <dd class="completed">{{ run.completedPackages }}</dd>
+            <dt>Overheating events</dt>
+            <dd class="overheating">{{ run.overheatingEvents }}</dd>
+          </dl>
+        } @else {
+          <p class="state">No run is active.</p>
+        }
+      } @else {
+        <p class="state" role="status">
+          <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Connecting to the backend…
+        </p>
+      }
+    </div>
+  </section>
+</div>

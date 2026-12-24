@@ -1,0 +1,12 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.basic.GemText;
+import Dtps.Schedule;
+
+// Shows nothing. Reading every value of its schedule by path makes MontiGem compute the empty text
+// again after any change, which is how the change is noticed.
+component ScheduleWatch(Schedule schedule, Event<Void> changed) {
+  watchStamp@GemText(value = stamp(schedule.description, schedule.machine, schedule.startTime, schedule.duration, schedule.durationUnit, schedule.repeatEvery, schedule.repeatUnit, schedule.exactTimeSpecified, schedule.applyToMonitoring));
+}

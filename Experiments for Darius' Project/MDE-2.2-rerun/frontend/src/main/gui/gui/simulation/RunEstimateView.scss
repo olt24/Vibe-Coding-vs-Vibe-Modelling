@@ -1,0 +1,9 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+:host ::ng-deep {
+  /* the text component sets its weight inline */
+  .longRunText {
+    color: var(--health-fair) !important;
+    font-weight: bold !important;
+  }
+}

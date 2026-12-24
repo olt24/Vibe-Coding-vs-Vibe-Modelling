@@ -1,0 +1,14 @@
+table {
+  min-width: min(100%, 720px);
+}
+
+tbody th app-run-state-mark {
+  margin-left: 8px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}

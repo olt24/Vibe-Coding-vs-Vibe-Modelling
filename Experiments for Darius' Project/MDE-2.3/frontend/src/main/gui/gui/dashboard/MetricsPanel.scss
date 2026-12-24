@@ -1,0 +1,29 @@
+.healthTile,
+.co2Tile,
+.energyTile {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--dtps-color-border);
+  border-radius: 0.5rem;
+}
+
+:host ::ng-deep .healthTitle,
+:host ::ng-deep .co2Title,
+:host ::ng-deep .energyTitle {
+  height: auto !important;
+  color: var(--dtps-color-muted);
+}
+
+@mixin value {
+  height: auto !important;
+  font-size: 1.75rem;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .co2Value,
+:host ::ng-deep .energyValue,
+:host ::ng-deep .healthUnknown { @include value; }
+
+:host ::ng-deep .healthHigh { @include value; color: var(--dtps-health-high); }
+:host ::ng-deep .healthMiddle { @include value; color: var(--dtps-health-middle); }
+:host ::ng-deep .healthLow { @include value; color: var(--dtps-health-low); }

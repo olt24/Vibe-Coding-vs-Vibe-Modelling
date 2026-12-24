@@ -1,0 +1,57 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.input.GemTextInput;
+
+component SimulationParameterForm(?String days,
+    ?String hours,
+    ?String minutes,
+    ?String speedMultiplier,
+    ?String packageGenerationInterval,
+    ?String mSortingLine01,
+    ?String mVacuumGripper02,
+    ?String mConveyorBelt01,
+    ?String mVacuumGripper01,
+    ?String mMultiProcessing01,
+    ?String mHighBay01,
+    Event<Void> restoreDefaults) {
+  form@GemColumn(height = "fit-content", components = [
+    formTitle@GemText(value = "Simulated duration, speed and package interval"),
+    mainRow@GemRow(height = "fit-content", components = [
+      daysInput@GemTextInput(inputType = "number", labelText = "Days (0 to 365)",
+          entry = days, validity = daysValidity(days)),
+      hoursInput@GemTextInput(inputType = "number", labelText = "Hours (0 to 23)",
+          entry = hours, validity = hoursValidity(hours)),
+      minutesInput@GemTextInput(inputType = "number", labelText = "Minutes (0 to 59)",
+          entry = minutes, validity = minutesValidity(minutes)),
+      speedInput@GemTextInput(inputType = "number", labelText = "Speed multiplier (1 to 500)",
+          entry = speedMultiplier, validity = speedValidity(speedMultiplier)),
+      intervalInput@GemTextInput(inputType = "number",
+          labelText = "Package interval in minutes (1.0 to 5.0)",
+          entry = packageGenerationInterval, validity = intervalValidity(packageGenerationInterval))
+    ]),
+    durationText@GemText(value = durationInfo(days, hours, minutes, speedMultiplier)),
+    machineTitle@GemText(value = "Power multiplier per machine (0.5 to 2.0), in process order"),
+    machineRow@GemRow(height = "fit-content", components = [
+      sortingLineInput@GemTextInput(inputType = "number", labelText = "SortingLine01",
+          entry = mSortingLine01, validity = sortingLine01Validity(mSortingLine01)),
+      gripper2Input@GemTextInput(inputType = "number", labelText = "VacuumGripper02",
+          entry = mVacuumGripper02, validity = vacuumGripper02Validity(mVacuumGripper02)),
+      beltInput@GemTextInput(inputType = "number", labelText = "ConveyorBelt01",
+          entry = mConveyorBelt01, validity = conveyorBelt01Validity(mConveyorBelt01)),
+      gripper1Input@GemTextInput(inputType = "number", labelText = "VacuumGripper01",
+          entry = mVacuumGripper01, validity = vacuumGripper01Validity(mVacuumGripper01)),
+      multiInput@GemTextInput(inputType = "number", labelText = "MultiProcessing01",
+          entry = mMultiProcessing01, validity = multiProcessing01Validity(mMultiProcessing01)),
+      highBayInput@GemTextInput(inputType = "number", labelText = "HighBay01",
+          entry = mHighBay01, validity = highBay01Validity(mHighBay01))
+    ]),
+    problemText@GemText(value = problemInfo(days, hours, minutes, speedMultiplier,
+        packageGenerationInterval, mSortingLine01, mVacuumGripper02, mConveyorBelt01,
+        mVacuumGripper01, mMultiProcessing01, mHighBay01)),
+    restoreButton@GemButton(label = "Restore defaults", leftClick = restoreDefaults)
+  ]);
+}

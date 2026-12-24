@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>{{ machineName }}</h2>
+<mat-dialog-content>
+  @if (view$ | async; as view) {
+    <p class="source" [class.simulated]="view.simulation" aria-live="polite">
+      @if (view.simulation; as simulation) {
+        <i class="fa fa-flask" aria-hidden="true"></i>
+        <strong>Simulated twin</strong> of run {{ simulation.runId }}
+      } @else {
+        <i class="fa fa-rss" aria-hidden="true"></i>
+        <strong>Live twin</strong>
+      }
+    </p>
+    <!-- The dialog covers the notice of the view, so it has its own. -->
+    <div role="status">
+      @if (view.lost) {
+        <p class="notice">
+          <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+          Connection to the backend lost. Reconnecting… The values shown may be out of date.
+        </p>
+      }
+    </div>
+    @if (view.twin; as twin) {
+      <div class="values" [class.stale]="view.lost">
+        <app-twin-state [state]="view.simulation ? view.simulation.state : twin.state" />
+        @if (view.simulation; as simulation) {
+          <dl class="simulation">
+            @for (row of simulation.rows; track row.name) {
+              <div>
+                <dt>{{ row.name }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+          <h3>Live values</h3>
+          <p class="live-note">The attributes of the physical machine, not of the simulation.</p>
+        }
+        <dl class="attributes">
+          @for (row of view.rows; track row.name) {
+            <div>
+              <dt>{{ row.name }}</dt>
+              <dd>{{ row.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Close</button>
+</mat-dialog-actions>

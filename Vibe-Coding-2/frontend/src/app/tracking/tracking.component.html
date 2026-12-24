@@ -1,0 +1,79 @@
+<h1>Package tracking</h1>
+@if (view$ | async; as view) {
+  <div role="status">
+    @if (view.lost) {
+      <p class="notice lost">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        Connection to the backend lost. Reconnecting…
+        @if (view.active) {
+          The packages shown may be out of date.
+        }
+      </p>
+    }
+  </div>
+
+  @if (view.active; as run) {
+    <div class="tracked" [class.stale]="view.lost">
+      <p class="source">
+        <i class="fa fa-flask" aria-hidden="true"></i>
+        The packages of <strong>simulation run {{ run.runId }}</strong>.
+      </p>
+      @if (view.data; as data) {
+        <section aria-label="Statistics of all packages">
+          <h2>All {{ data.generatedPackages }} packages</h2>
+          <dl>
+            @for (colour of colours; track colour) {
+              <div [attr.data-statistic]="colour">
+                <dt><span class="swatch" [attr.data-colour]="colour" aria-hidden="true"></span> {{ colour }}</dt>
+                <dd>{{ data.packagesPerColour[colour] }}</dd>
+              </div>
+            }
+            <div data-statistic="lead-time">
+              <dt>Average lead time, simulated</dt>
+              <dd>{{ twoDecimals(data.averageLeadTimeSeconds, 's') }}</dd>
+            </div>
+            <div data-statistic="throughput">
+              <dt>Real throughput</dt>
+              <dd>{{ twoDecimals(data.realThroughputPerHour, 'packages/h') }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <h2>Latest packages</h2>
+        <p class="listed">Showing the latest {{ data.packages.length }} of {{ data.generatedPackages }}, newest first.</p>
+        <table>
+          <caption class="visually-hidden">The latest packages of the run, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Colour</th>
+              <th scope="col">Machine</th>
+              <th scope="col">Progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (package of data.packages; track package.id) {
+              <tr [attr.data-package]="package.id">
+                <th scope="row">{{ package.id }}</th>
+                <td><span class="swatch" [attr.data-colour]="package.colour" aria-hidden="true"></span>
+                  {{ package.colour }}</td>
+                <td>{{ package.machine }}</td>
+                <td class="progress">
+                  <span class="bar" aria-hidden="true"><span [style.width.%]="package.progressPercent"></span></span>
+                  {{ package.progressPercent.toFixed(0) }} %
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="waiting">Waiting for the packages of the run…</p>
+      }
+    </div>
+  } @else if (view.known) {
+    <p class="unavailable">
+      Package tracking is available during a simulation run. You can start one in the
+      <a routerLink="/simulation">simulation view</a>.
+    </p>
+  }
+}

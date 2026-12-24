@@ -1,0 +1,22 @@
+:host ::ng-deep {
+  .healthTile, .co2Tile, .energyTile {
+    min-width: 14rem;
+    padding: 16px;
+    border: 1px solid var(--app-border-color);
+    border-radius: 8px;
+    background-color: var(--app-surface-color);
+  }
+
+  .unknownValue *, .goodValue *, .fairValue *, .poorValue *, .co2Value *, .energyValue * {
+    font-size: 2rem;
+  }
+
+  .healthGood, .healthGood * { color: var(--health-good); }
+  .healthFair, .healthFair * { color: var(--health-fair); }
+  .healthPoor, .healthPoor * { color: var(--health-poor); }
+
+  .healthGood, .healthFair, .healthPoor {
+    padding-left: 10px;
+    border-left: 6px solid currentColor;
+  }
+}

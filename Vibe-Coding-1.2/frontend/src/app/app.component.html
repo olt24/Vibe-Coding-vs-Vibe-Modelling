@@ -1,0 +1,27 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="brand">FT-DT</span>
+  <nav aria-label="Main">
+    @for (entry of navigation; track entry.path) {
+      <a mat-button [routerLink]="'/' + entry.path" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+        <i class="fa {{ entry.icon }}" aria-hidden="true"></i>
+        {{ entry.label }}
+      </a>
+    }
+  </nav>
+  @if (run$ | async; as run) {
+    @if (run.running) {
+      <a mat-flat-button class="run-indicator" routerLink="/simulation">
+        <i class="fa fa-cog fa-spin" aria-hidden="true"></i>
+        Run {{ run.runId }} active · {{ formatPercentage(run.percentage) }} %
+        @if ((connection$ | async) === 'lost') {
+          · may be outdated, connection lost
+        }
+      </a>
+    }
+  }
+</mat-toolbar>
+<main class="content">
+  <router-outlet />
+</main>
+<app-run-end-notices />

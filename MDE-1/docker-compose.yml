@@ -1,0 +1,90 @@
+# The digital twin of the Fischertechnik production line (SRS DEP-1):
+#   docker compose up --build
+# then open http://localhost (see README.md and .env.example for the variables).
+
+name: ftdt
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ftdt}
+      POSTGRES_USER: ${POSTGRES_USER:-ftdt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    image: ftdt-backend:local
+    restart: unless-stopped
+    environment:
+      jdbc_driver: org.postgresql.Driver
+      database_url: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-ftdt}
+      user: ${POSTGRES_USER:-ftdt}
+      password: ${POSTGRES_PASSWORD:-change-me}
+      MQTT_BROKER_URL: tcp://mosquitto:1883
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-http://localhost}
+      PORT: "8081"
+    expose:
+      - "8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    image: ftdt-frontend:local
+    restart: unless-stopped
+    environment:
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-http://localhost}
+    ports:
+      - "${FRONTEND_PORT:-80}:${FRONTEND_PORT:-80}"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      backend:
+        condition: service_started
+
+  replay:
+    image: ftdt-backend:local
+    pull_policy: never
+    # the replay publishes once per pass; a finished or disabled replay must not be restarted
+    restart: "no"
+    entrypoint:
+      - java
+      - -Dloader.main=ftdt.replay.ReplayMain
+      - -cp
+      - /app/app.jar
+      - org.springframework.boot.loader.PropertiesLauncher
+    environment:
+      MQTT_BROKER_URL: tcp://mosquitto:1883
+      REPLAY_ENABLED: ${REPLAY_ENABLED:-true}
+      REPLAY_FILE: /data/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-}
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  postgres-data:
+  caddy-data:

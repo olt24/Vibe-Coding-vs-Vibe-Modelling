@@ -1,0 +1,260 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+umlp Dtps {
+
+  // Global metrics of the line; the backend creates exactly one instance at start (SRS Table 5.1).
+  class GlobalStats {
+    int healthScore;               // -1 when unknown
+    double totalCo2Emissions;      // g
+    double totalEnergyConsumption; // kWh
+  }
+
+  enum MachineState {
+    STOPPED,
+    RUNNING,
+    UNINITIALIZED_IDLE,
+    INITIALIZED_IDLE,
+    UNINITIALIZED_ACTIVE,
+    INITIALIZED_ACTIVE,
+    ERROR;
+  }
+
+  // A machine of the production line as mirrored from MQTT (SRS Tables 3.1 and 5.1).
+  // The backend registers one instance per machine of the configuration file at start.
+  abstract class MonitoringMachine {
+    String name;                      // type of the configuration file
+    String displayName;
+    String mqttTopic;
+    MachineState state;
+    double temperature;               // °C, invented
+    int rpm;                          // invented
+    double co2PerEvent;               // g
+    double electricityKwhPerEvent;    // kWh
+    String lastMaintenance;           // yyyy-MM-dd or Never
+    String maintenanceDue;            // yyyy-MM-dd or Unknown
+    int registrationIndex;            // position in the configuration file
+    int lineIndex;                    // position in line order
+  }
+
+  class MonitoringSortingLine extends MonitoringMachine {
+    boolean conveyorRunning;
+    boolean compressorRunning;
+    boolean actRedEjector;
+  }
+
+  class MonitoringVacuumGripper extends MonitoringMachine {
+    boolean actVerticalUp;
+    boolean actVerticalDown;
+    boolean actRotRight;
+    boolean actRotLeft;
+    boolean actArmOut;
+    boolean actArmIn;
+    boolean compressorOn;
+    boolean valve;
+    double rotation;                  // degrees in [0, 360)
+    int height;                       // mm
+    int forward;                      // mm
+  }
+
+  class MonitoringConveyorBelt extends MonitoringMachine {
+    boolean forward;
+    boolean conveyorRunning;
+  }
+
+  class MonitoringMultiProcessing extends MonitoringMachine {
+    boolean conveyorRunning;
+    boolean actOvenInward;
+    boolean sensOven;
+    boolean ovenLight;
+    boolean actGripperToOven;
+    boolean sensTurntablePosVacuum;
+    boolean actRotClockwise;
+    boolean sensTurntablePosSaw;
+    boolean actSaw;
+    boolean conveyorForward;
+    boolean compressor;
+  }
+
+  class MonitoringHighBay extends MonitoringMachine {
+    boolean actDown;
+    boolean actUp;
+    boolean actCantileverForward;
+    boolean actCantileverBackward;
+  }
+
+  enum SimulationState {
+    RUNNING,
+    FINISHED,
+    FAILED;
+  }
+
+  enum PackageOrder {
+    COLOR_SORTED,
+    RANDOM;
+  }
+
+  // The state of a machine slot of a run (SRS Table 4.1).
+  enum SlotState {
+    INIT,
+    DETECT_COLOR,
+    SORT_ITEM,
+    ROTATE_ARM_LEFT,
+    GRAB_ITEM,
+    ROTATE_ARM_RIGHT,
+    RELEASE_ITEM,
+    TRANSPORT_ITEM,
+    LOAD_OVEN,
+    BAKE,
+    UNLOAD_OVEN,
+    TRANSFER_TO_TURNTABLE,
+    SAW,
+    TRANSFER_TO_CONVEYOR,
+    TRANSPORT_OUT,
+    RECEIVE_ITEM,
+    MOVE_TO_CONVEYOR,
+    PICK_ITEM,
+    MOVE_TO_SLOT,
+    STORE_ITEM,
+    RETURN_HOME,
+    FINALIZING,
+    ERROR;
+  }
+
+  enum TurntablePosition {
+    VACUUM,
+    SAW,
+    BELT;
+  }
+
+  enum CranePosition {
+    HOME,
+    CONVEYOR,
+    RACK;
+  }
+
+  // A simulation run (SRS Tables 4.3 and 5.1). It is created by SimulationService and never deleted.
+  class Simulation {
+    String simulationId;              // the gemId as text
+    String name;
+    SimulationState state;
+    String failureReason;             // empty unless the run failed
+    boolean fullSimulation;
+    String machineKeys;               // slot keys of a partial run, empty for a full run
+    String startTime;                 // local yyyy-MM-ddTHH:mm:ss.SSS
+    long duration;                    // whole s
+    long totalConsumption;            // Wh
+    long avgConsumption;              // Wh
+    int countMachines;
+  }
+
+  // The parameters of a run; every slot holds its own copy.
+  class SimConfig {
+    int speedModifier;
+    double errorChance;               // 0 to 1
+    double nonRecoverableErrorChance; // 0 to 1
+    int maxRetriesPerPackage;
+    long errorRecoveryTimeMs;
+    int randomSeed;
+    int redPackagesCount;
+    int bluePackagesCount;
+    PackageOrder packageOrder;
+    boolean verboseLog;
+    String processName;               // of a slot's copy (SRS Table 4.1), empty for the run's own
+  }
+
+  // A machine slot of a run. The internal attributes of the subclasses are never shown.
+  abstract class SimMachine {
+    String name;                      // slot machine name
+    SlotState currentState;
+    boolean running;
+    String actionLog;                 // lines joined by line feeds
+  }
+
+  class SimSortingLine extends SimMachine;
+
+  class SimVacuumGripper extends SimMachine {
+    boolean itemGrabbed;
+  }
+
+  class SimConveyorBelt extends SimMachine;
+
+  class SimMultiProcessing extends SimMachine {
+    boolean ovenLight;
+    boolean itemInOven;
+    boolean sawRunning;
+    TurntablePosition turntablePosition;
+  }
+
+  class SimHighBay extends SimMachine {
+    boolean itemOnCantilever;
+    CranePosition cranePosition;
+    int storedItems;
+  }
+
+  // The results of a slot that has started (SRS Table 4.3).
+  class SimMachineResult {
+    String simMachineResultId;        // the gemId as text
+    String machineName;
+    int processedPackagesCount;
+    int errorCount;
+    long downtimeMs;
+    long simulatedDurationMs;
+    long realDurationMs;
+    long duration;                    // whole s
+    long consumption;                 // Wh
+    double throughput;                // workpieces per hour
+  }
+
+  composition [0..1] Simulation -> (config) SimConfig [1];
+  composition [0..1] SimMachine -> (config) SimConfig [1];
+  composition [0..1] Simulation -> (slots) SimMachine [*] <<ordered>>;
+  composition [0..1] SimMachine -> (result) SimMachineResult [0..1];
+
+  enum DurationUnit {
+    MINUTES,
+    HOURS;
+  }
+
+  enum RepeatUnit {
+    HOURS,
+    DAYS,
+    WEEKS,
+    MONTHS,
+    YEARS;
+  }
+
+  // A recurring maintenance interval for one machine (SRS Table 5.1).
+  class Schedule {
+    String description;
+    String machine;                   // schedule key of SRS Table 1.2
+    int duration;
+    DurationUnit durationUnit;
+    int repeatEvery;
+    RepeatUnit repeatUnit;
+    String startTime;                 // local yyyy-MM-ddTHH:mm
+    boolean exactTimeSpecified;       // confirmed
+    boolean applyToMonitoring;
+  }
+
+  // Actions of the UI on schedules.
+  <<singleton>>
+  class SchedulingService {
+    void createSchedule(String description, String machine, String startDate, int duration, String durationUnit,
+                        int repeatEvery, String repeatUnit);
+    void saveSchedule(Schedule schedule, String description, String machine, String startDate, String startTime,
+                      int duration, String durationUnit, int repeatEvery, String repeatUnit,
+                      boolean applyToMonitoring, boolean timeWasPicked);
+    void deleteSchedule(Schedule schedule);
+  }
+
+  // Actions of the UI on runs; MontiGem generates one command per method.
+  <<singleton>>
+  class SimulationService {
+    void startSimulation(String simulationName, int simulationSpeed, boolean allMachines, String machineKeys,
+                         int errorChancePercent, int nonRecoverableErrorChancePercent, int maxRetriesPerPackage,
+                         int errorRecoveryTimeSec, int redPackagesCount, int bluePackagesCount,
+                         String packageOrder, int randomSeed, boolean verboseLog);
+    void stopSimulation(Simulation simulation);
+    void restartSimulation(Simulation simulation);
+  }
+}

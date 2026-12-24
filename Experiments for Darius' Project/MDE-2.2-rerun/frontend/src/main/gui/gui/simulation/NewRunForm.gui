@@ -1,0 +1,78 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import mc.fenix.input.GemTextInput;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.input.GemCheckBoxInput;
+import gui.simulation.RunEstimateView;
+import Dtps.Simulation;
+
+// The form for a new run with the parameters of Table 3.3 and their defaults (SIM-1).
+component NewRunForm(List<Simulation> simulations,
+    String simulationName = "",
+    String speed = "1",
+    String mode = "partial",
+    boolean sortingLineChosen = false,
+    boolean vacuumGripper1Chosen = false,
+    boolean conveyorBeltChosen = false,
+    boolean vacuumGripper2Chosen = false,
+    boolean multiProcessingChosen = false,
+    boolean highBayChosen = false,
+    String errorChance = "0",
+    String nonRecoverableShare = "0",
+    String retries = "2",
+    String recoveryTime = "10",
+    String redCount = "1",
+    String blueCount = "1",
+    String packageOrder = "COLOR_SORTED",
+    String seed = "0",
+    boolean verboseLog = false,
+    String problem = "") {
+  formCard@GemCard(title = "New run", component =
+    formBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+      generalRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+        nameInput@GemTextInput(width = "17rem", labelText = "Name", entry = simulationName),
+        speedInput@GemDropdownInput(width = "11rem", labelText = "Speed modifier", options = speedOptions(), entry = speed),
+        modeInput@GemDropdownInput(width = "11rem", labelText = "Mode", options = modeOptions(), entry = mode)
+      ]),
+      @guard(isPartial(mode)) {
+        machineRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+            sortingLineBox@GemCheckBoxInput(labelText = "sortingLine", checked = sortingLineChosen),
+            vacuumGripper1Box@GemCheckBoxInput(labelText = "vacuumGripper-1", checked = vacuumGripper1Chosen),
+            conveyorBeltBox@GemCheckBoxInput(labelText = "conveyorBelt", checked = conveyorBeltChosen),
+            vacuumGripper2Box@GemCheckBoxInput(labelText = "vacuumGripper-2", checked = vacuumGripper2Chosen),
+            multiProcessingBox@GemCheckBoxInput(labelText = "multiProcessing", checked = multiProcessingChosen),
+            highBayBox@GemCheckBoxInput(labelText = "highBay", checked = highBayChosen)
+        ]);
+      },
+      errorRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+        errorChanceInput@GemTextInput(width = "17rem", labelText = "Error chance per transition (%)", inputType = "number", entry = errorChance),
+        shareInput@GemTextInput(width = "17rem", labelText = "Non-recoverable share of errors (%)", inputType = "number", entry = nonRecoverableShare),
+        retriesInput@GemTextInput(width = "17rem", labelText = "Retries per workpiece", inputType = "number", entry = retries),
+        recoveryInput@GemTextInput(width = "17rem", labelText = "Recovery time (s)", inputType = "number", entry = recoveryTime)
+      ]),
+      batchRow@GemRow(colGap = "16px", rowGap = "8px", wrap = "wrap", height = "fit-content", components = [
+        redInput@GemTextInput(width = "17rem", labelText = "Red workpieces", inputType = "number", entry = redCount),
+        blueInput@GemTextInput(width = "17rem", labelText = "Blue workpieces", inputType = "number", entry = blueCount),
+        orderInput@GemDropdownInput(width = "11rem", labelText = "Order", options = orderOptions(), entry = packageOrder),
+        seedInput@GemTextInput(width = "17rem", labelText = "Seed (0 draws one)", inputType = "number", entry = seed)
+      ]),
+      verboseBox@GemCheckBoxInput(labelText = "Verbose log", checked = verboseLog),
+      runEstimate@RunEstimateView(mode = mode, sortingLineChosen = sortingLineChosen,
+          vacuumGripper1Chosen = vacuumGripper1Chosen, conveyorBeltChosen = conveyorBeltChosen,
+          vacuumGripper2Chosen = vacuumGripper2Chosen, multiProcessingChosen = multiProcessingChosen,
+          highBayChosen = highBayChosen, speed = speed, packageOrder = packageOrder, errorChance = errorChance,
+          recoveryTime = recoveryTime, redCount = redCount, blueCount = blueCount),
+      @guard(hasProblem(problem)) {
+        problemText@GemText(value = problem, height = "auto");
+      },
+      startButton@GemButton(label = "Start run", leftClick = startRun())
+    ])
+  );
+}

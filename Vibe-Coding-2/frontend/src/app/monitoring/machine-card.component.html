@@ -1,0 +1,24 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      <!-- Its area covers the whole card, so a click anywhere on the card opens the details. -->
+      <h2><button type="button" class="open" aria-haspopup="dialog" title="Show details"
+                  (click)="details.emit()">{{ machine.machineName }}</button></h2>
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <app-twin-state [state]="machine.state" />
+    <dl>
+      @for (item of machine.summary; track item.label) {
+        <div>
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      }
+    </dl>
+    <figure role="img" [attr.aria-label]="activityDescription">
+      <figcaption>{{ activityDescription }}</figcaption>
+      <app-plotly-chart [data]="chart" [layout]="chartLayout" [config]="chartConfig" />
+    </figure>
+  </mat-card-content>
+</mat-card>

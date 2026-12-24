@@ -1,0 +1,111 @@
+package gui.monitoring;
+
+import Dtps.MonitoringMachine;
+import gui.common.MachineDetails;
+import gui.common.NavContainer;
+import gui.monitoring.FlowNode;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemGridCell;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemIcon;
+
+// The line as a connected flow (MON-4, SRS 1.3): gripper #2 stands once, with the multi-processing
+// station below it. Grid positions are [column, row].
+page MachineFlow(List<MonitoringMachine> machines, ?boolean detailsOpen = false, Long selectedId) {
+  @NavContainer(heading = "Machine flow", content = [
+    lineGrid@GemGrid(x = ["auto", "auto", "auto", "auto", "auto", "auto", "auto", "auto", "auto"],
+                     y = ["auto", "auto", "auto"], width = "fit-content", height = "fit-content",
+                     colGap = "0.35rem", rowGap = "0.5rem", cells = [
+      sortingCell@GemGridCell(a = [1, 1], content =
+        sortingSlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getSortingLine(machines)) {
+            sortingButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      ),
+      sortingToGripperCell@GemGridCell(a = [2, 1], content =
+        sortingToGripperSlot@GemColumn(height = "100%", vAlign = "center", hAlign = "center", components = [
+          sortingToGripperArrow@GemIcon(name = "arrow_forward")
+        ])
+      ),
+      firstGripperCell@GemGridCell(a = [3, 1], content =
+        firstGripperSlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getFirstGripper(machines)) {
+            firstGripperButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      ),
+      gripperToBeltCell@GemGridCell(a = [4, 1], content =
+        gripperToBeltSlot@GemColumn(height = "100%", vAlign = "center", hAlign = "center", components = [
+          gripperToBeltArrow@GemIcon(name = "arrow_forward")
+        ])
+      ),
+      beltCell@GemGridCell(a = [5, 1], content =
+        beltSlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getConveyorBelt(machines)) {
+            beltButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      ),
+      beltToGripperCell@GemGridCell(a = [6, 1], content =
+        beltToGripperSlot@GemColumn(height = "100%", vAlign = "center", hAlign = "center", components = [
+          beltToGripperArrow@GemIcon(name = "arrow_forward")
+        ])
+      ),
+      secondGripperCell@GemGridCell(a = [7, 1], content =
+        secondGripperSlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getSecondGripper(machines)) {
+            secondGripperButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      ),
+      gripperToStorageCell@GemGridCell(a = [8, 1], content =
+        gripperToStorageSlot@GemColumn(height = "100%", vAlign = "center", hAlign = "center", components = [
+          gripperToStorageArrow@GemIcon(name = "arrow_forward")
+        ])
+      ),
+      highBayCell@GemGridCell(a = [9, 1], content =
+        highBaySlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getHighBay(machines)) {
+            highBayButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      ),
+      verticalCell@GemGridCell(a = [7, 2], content =
+        verticalSlot@GemRow(height = "fit-content", hAlign = "center", colGap = "2rem", components = [
+          gripperToOvenArrow@GemIcon(name = "arrow_downward"),
+          ovenToGripperArrow@GemIcon(name = "arrow_upward")
+        ])
+      ),
+      multiProcessingCell@GemGridCell(a = [7, 3], content =
+        multiProcessingSlot@GemColumn(height = "fit-content", components = [
+          @iterate(MonitoringMachine m : getMultiProcessing(machines)) {
+            multiProcessingButton@GemButton(leftClick = openDetails(m), content = [
+              @FlowNode(machineName = getName(m), state = getStateName(m))
+            ]);
+          }
+        ])
+      )
+    ]),
+    detailsDialog@GemDialog(isOpen = detailsOpen, component =
+      dialogBody@GemColumn(height = "fit-content", components = [
+        @iterate(MonitoringMachine selected : getSelectedMachines(machines, selectedId)) {
+          @MachineDetails(machine = selected);
+        }
+      ])
+    )
+  ]);
+}

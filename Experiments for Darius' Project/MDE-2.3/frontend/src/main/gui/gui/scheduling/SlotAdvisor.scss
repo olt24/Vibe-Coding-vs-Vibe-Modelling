@@ -1,0 +1,19 @@
+.advisorBox {
+  height: auto !important;
+}
+
+:host ::ng-deep .advisorTitle {
+  height: auto !important;
+  font-weight: bold !important; // GemText writes an inline font-weight
+}
+
+:host ::ng-deep .bestText,
+:host ::ng-deep .alternativeText,
+:host ::ng-deep .windowHint {
+  height: auto !important;
+}
+
+:host ::ng-deep .bestButton button,
+:host ::ng-deep .alternativeButton button {
+  white-space: nowrap;
+}

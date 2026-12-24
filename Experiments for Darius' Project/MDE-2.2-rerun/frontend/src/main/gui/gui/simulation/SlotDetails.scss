@@ -1,0 +1,19 @@
+:host ::ng-deep {
+  .stateRow > * {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* laid out from the bottom, so the box stays at the newest line while lines arrive */
+  .logText {
+    display: flex;
+    flex-direction: column-reverse;
+    max-height: 16rem;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid var(--app-border-color);
+    font-family: monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+  }
+}

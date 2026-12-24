@@ -1,0 +1,38 @@
+package gui.common;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.navigation.GemNavItem;
+import mc.fenix.navigation.GemNavList;
+
+// Shared frame of every page: navigation on the left, page heading and content on the right.
+component NavContainer(String heading, List<GUIViewElement> content) {
+  layout@GemRow(colGap = "25px", height = "fit-content", components = [
+    navigation@GemNavList(width = "30ch", height = "fit-content", components = [
+      homeItem@GemNavItem(title = "Home dashboard", target = "/gui/dashboard/Dashboard"),
+      monitoringSection@GemNavList(height = "fit-content",
+        header = monitoringHeader@GemText(value = "Monitoring"),
+        components = [
+          monitoringOverviewItem@GemNavItem(title = "Monitoring overview", target = "/gui/monitoring/MonitoringOverview"),
+          machineFlowItem@GemNavItem(title = "Machine flow", target = "/gui/monitoring/MachineFlow")
+        ]),
+      simulationSection@GemNavList(height = "fit-content",
+        header = simulationHeader@GemText(value = "Simulation"),
+        components = [
+          simulationOverviewItem@GemNavItem(title = "Simulation overview", target = "/gui/simulation/SimulationOverview"),
+          comparisonItem@GemNavItem(title = "Simulation comparison", target = "/gui/simulation/SimulationComparison")
+        ]),
+      schedulingSection@GemNavList(height = "fit-content",
+        header = schedulingHeader@GemText(value = "Scheduling"),
+        components = [
+          schedulingOverviewItem@GemNavItem(title = "Scheduling overview", target = "/gui/scheduling/SchedulingOverview"),
+          timePlanningItem@GemNavItem(title = "Time planning", target = "/gui/scheduling/TimePlanning")
+        ])
+    ]),
+    pageColumn@GemColumn(height = "fit-content", components = [
+      pageHeading@GemText(value = heading),
+      pageContent@GemColumn(height = "fit-content", components = content)
+    ])
+  ]);
+}

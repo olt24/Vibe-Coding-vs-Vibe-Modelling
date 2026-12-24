@@ -1,0 +1,83 @@
+# FT-DT: Fischertechnik production line digital twin.
+# Start:  docker compose up --build        Open:  http://localhost
+# Reset the data:  docker compose down -v
+# Every ${NAME:-default} can be set in a .env file, see .env.example.
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ftdt}
+      POSTGRES_USER: ${POSTGRES_USER:-ftdt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ftdt}
+    volumes:
+      - ftdt-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    image: ftdt-backend:local
+    environment:
+      jdbc_driver: org.postgresql.Driver
+      database_url: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-ftdt}
+      db_user: ${POSTGRES_USER:-ftdt}
+      password: ${POSTGRES_PASSWORD:-ftdt}
+      MQTT_BROKER_URL: tcp://mosquitto:1883
+      FTDT_RANDOM_SEED: ${FTDT_RANDOM_SEED:-}
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-http://localhost}
+    expose:
+      - "8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    image: ftdt-frontend:local
+    environment:
+      UMLP_DEPLOYED_DOMAIN: ${UMLP_DEPLOYED_DOMAIN:-http://localhost}
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  replay:
+    image: ftdt-backend:local
+    pull_policy: never
+    entrypoint:
+      - java
+      - -Dloader.main=ftdt.replay.ReplayMain
+      - -cp
+      - /app/app.jar
+      - org.springframework.boot.loader.PropertiesLauncher
+    environment:
+      MQTT_BROKER_URL: tcp://mosquitto:1883
+      REPLAY_ENABLED: ${REPLAY_ENABLED:-true}
+      REPLAY_FILE: /data/simple_process.csv
+      REPLAY_REPETITIONS: ${REPLAY_REPETITIONS:-}
+    depends_on:
+      - backend
+      - mosquitto
+    restart: on-failure
+
+volumes:
+  ftdt-data:

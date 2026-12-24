@@ -1,0 +1,15 @@
+package gui.common;
+
+import mc.fenix.basic.GemText;
+
+// Name of a machine state in the colour of that state. One guard per state, because the instance
+// name is the only CSS class a component can carry.
+component StateBadge(String state) {
+  @guard(isStopped(state)) { stoppedBadge@GemText(value = state); }
+  @guard(isRunning(state)) { runningBadge@GemText(value = state); }
+  @guard(isUninitializedIdle(state)) { uninitializedIdleBadge@GemText(value = state); }
+  @guard(isInitializedIdle(state)) { initializedIdleBadge@GemText(value = state); }
+  @guard(isUninitializedActive(state)) { uninitializedActiveBadge@GemText(value = state); }
+  @guard(isInitializedActive(state)) { initializedActiveBadge@GemText(value = state); }
+  @guard(isError(state)) { errorBadge@GemText(value = state); }
+}

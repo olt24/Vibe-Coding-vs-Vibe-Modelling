@@ -1,0 +1,130 @@
+// Styling of the run results page. Colours come from the theme custom properties only.
+
+:host ::ng-deep {
+  .viewColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  .titleText {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .foundArea {
+    row-gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .parametersTitle,
+  .resultsTitle,
+  .machinesTitle {
+    margin-top: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .parameterColumn,
+  .resultColumn,
+  .machineColumn {
+    row-gap: 0.15rem;
+    align-items: flex-start;
+  }
+
+  .runningText,
+  .notFoundText {
+    color: var(--color-error, #b3261e);
+  }
+
+  .runningText *,
+  .notFoundText * {
+    color: var(--color-error, #b3261e);
+  }
+
+  .noteText {
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  .chartsTitle,
+  .tableTitle {
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .chartRow {
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .overheatingCard,
+  .packagesCard,
+  .throughputCard,
+  .timeCard,
+  .machineEnergyCard,
+  .energyCard {
+    width: 26rem !important;
+    max-width: 100%;
+    height: fit-content !important;
+  }
+
+  .tableHeaderRow,
+  .tableRow {
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .tableHeaderRow gem-text,
+  .tableRow gem-text {
+    width: 11rem !important;
+    flex: 0 0 11rem;
+  }
+
+  .tableHeaderRow gem-text {
+    font-weight: 700;
+  }
+
+  .mostText {
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  .suggestTitle {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .keepColumn,
+  .suggestArea,
+  .suggestColumn {
+    row-gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .goalRow {
+    column-gap: 0.5rem;
+  }
+
+  .goalText {
+    font-weight: 600;
+  }
+
+  .suggestHeaderRow,
+  .suggestRow {
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .suggestHeaderRow gem-text,
+  .suggestRow gem-text {
+    width: 16rem !important;
+    flex: 0 0 16rem;
+  }
+
+  .suggestHeaderRow gem-text {
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,46 @@
+package gui;
+
+import Ftdt.SimPackage;
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+// The packages of the active run (SRS SIM-8): the last packages with ID, colour, machine and
+// progress, and the statistics of the run. Without an active run only a hint is shown. The page
+// loads the SimulationService singleton once and passes it to NavContainer (see RunBanner).
+// The rows are GemRows, not a GemTable: a GemTable cannot take new rows after it has been drawn
+// (Angular fails with insertBefore), and the list grows while the run advances.
+page PackageTracking(SimulationService simulationService, List<SimPackage> simPackages) {
+  @NavContainer(simulationService = simulationService, content = [
+    trackingColumn@GemColumn(height = "fit-content", components = [
+      titleText@GemText(value = "Package tracking"),
+      @guard(isRunActive()) {
+        activeArea@GemColumn(height = "fit-content", components = [
+          colourText@GemText(value = getColourCountsText()),
+          leadTimeText@GemText(value = getLeadTimeText()),
+          throughputText@GemText(value = getThroughputText()),
+          tableHeader@GemRow(height = "fit-content", components = [
+            headerId@GemText(value = "ID"),
+            headerColour@GemText(value = "Colour"),
+            headerMachine@GemText(value = "Machine"),
+            headerProgress@GemText(value = "Progress")
+          ]),
+          packageRows@GemColumn(height = "fit-content", components = [
+            @iterate(SimPackage p : getRows()) {
+              packageRow@GemRow(height = "fit-content", components = [
+                @GemText(value = getIdText(p)),
+                @GemText(value = getColourOf(p)),
+                @GemText(value = getMachineOf(p)),
+                @GemText(value = getProgressOf(p))
+              ]);
+            }
+          ])
+        ]);
+      } else {
+        noRunText@GemText(value = "No run active.");
+      }
+    ])
+  ]);
+}

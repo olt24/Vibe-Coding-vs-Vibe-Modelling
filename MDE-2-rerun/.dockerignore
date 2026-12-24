@@ -1,0 +1,16 @@
+# what the images are not built from
+.git
+**/.gradle
+**/build
+**/data
+**/node_modules
+**/*.hprof
+**/*.log
+.env
+.agents
+.claude
+openspec
+telemetry
+mg-plugins
+material/*
+!material/simple_process.csv

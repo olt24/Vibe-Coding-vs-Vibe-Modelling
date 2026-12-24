@@ -1,0 +1,68 @@
+package gui;
+
+import mc.fenix.arrange.GemCard;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.charts.GemTimeSeriesChart;
+import gui.navigation.NavContainer;
+import Ftdt.SortingLineTwin;
+import Ftdt.VacuumGripperTwin;
+import Ftdt.ConveyorBeltTwin;
+import Ftdt.MultiProcessingTwin;
+import Ftdt.HighBayTwin;
+import Ftdt.ActivitySample;
+import Ftdt.SimulationService;
+import Ftdt.SimPackage;
+import Ftdt.SimulatedTwin;
+import Ftdt.SimulatedActivitySample;
+
+page Monitoring(List<SortingLineTwin> sortingLineTwins,
+    List<VacuumGripperTwin> vacuumGripperTwins,
+    List<ConveyorBeltTwin> conveyorBeltTwins,
+    List<MultiProcessingTwin> multiProcessingTwins,
+    List<HighBayTwin> highBayTwins,
+    List<ActivitySample> activitySamples,
+    SimulationService simulationService,
+    List<SimPackage> simPackages,
+    List<SimulatedTwin> simulatedTwins,
+    List<SimulatedActivitySample> simulatedSamples,
+    ?boolean dialogOpen = false,
+    String selectedMachine = "") {
+  @NavContainer(simulationService = simulationService, content = [
+    @GemColumn(components = [
+      @GemText(value = "Production line monitoring"),
+      sourceLabel@GemText(value = sourceInfo(simulationService)),
+      lineSchematic@LineSchematic(
+        sortingLine01 = sortingLine01Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        vacuumGripper02 = vacuumGripper02Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        conveyorBelt01 = conveyorBelt01Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        vacuumGripper01 = vacuumGripper01Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        multiProcessing01 = multiProcessing01Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        highBay01 = highBay01Shown(sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService),
+        simPackages = simPackages,
+        runActive = isRunActiveFlag(simulationService)),
+      cardList@GemColumn(components = [
+        @iterate(String machine : getMachineNames()) {
+          machineCard@GemCard(width = "40ch", titleComponent = @GemRow(components = [
+            cardName@GemText(value = machine),
+            detailsButton@GemButton(label = "Details", leftClick = openDetails(machine))
+          ]), component = @GemColumn(components = [
+            cardState@GemText(value = cardStateInfo(machine, sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService)),
+            cardSummary@GemText(value = cardSummaryInfo(machine, sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService)),
+            cardChart@GemTimeSeriesChart(viewPort = "60p", hideLiveDataToggle = true, height = "120px", data = chartInfo(machine, activitySamples, simulatedSamples, simulationService))
+          ]));
+        }
+      ]),
+      detailDialog@GemDialog(isOpen = dialogOpen, component = @GemCard(width = "50ch",
+        title = getDialogTitle(selectedMachine, sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins),
+        component = @GemColumn(components = [
+          @iterate(String row : detailRowsInfo(selectedMachine, sortingLineTwins, vacuumGripperTwins, conveyorBeltTwins, multiProcessingTwins, highBayTwins, simulatedTwins, simulationService)) {
+            @GemText(value = row);
+          }
+        ])))
+    ])
+  ]);
+}

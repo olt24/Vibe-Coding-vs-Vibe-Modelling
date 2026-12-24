@@ -1,0 +1,82 @@
+// The replay source: a separate program that publishes the recording M-1. Plain Java, no Spring.
+// The backend must not depend on it; FT-DT itself never publishes (CON-3).
+plugins {
+	id 'java'
+	// The version is set in the root build file.
+	id 'com.google.cloud.tools.jib'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	testImplementation platform('org.junit:junit-bom:5.8.2')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+sourceSets {
+	test {
+		java {
+			// The tests use the backend's stand-in broker, and only that from the backend.
+			srcDir rootProject.file('src/test/java')
+			include 'com/SE/Vibe/Coding_Base/replay/**', 'com/SE/Vibe/Coding_Base/ingestion/FakeBroker.java'
+		}
+	}
+}
+
+jib {
+	from {
+		image = rootProject.ftdtBaseImage
+		platforms {
+			platform {
+				architecture = rootProject.ftdtImageArchitecture
+				os = 'linux'
+			}
+		}
+	}
+	to {
+		image = "ftdt-replay:${rootProject.ftdtImageTag}"
+	}
+	container {
+		mainClass = 'com.SE.Vibe.Coding_Base.replay.ReplayMain'
+		creationTime = 'USE_CURRENT_TIMESTAMP'
+		filesModificationTime = rootProject.ftdtImageFileTime
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	// The tests read material/simple_process.csv.
+	workingDir = rootProject.projectDir
+	inputs.file rootProject.file('material/simple_process.csv')
+}
+
+// Publishes the recording's lines at a fixed rate to a test broker, to measure the load the backend
+// takes (README, "Performance"). Never point it at the line's broker.
+tasks.register('loadTest', JavaExec) {
+	description = 'Publishes M-1 lines at a fixed rate. -PbrokerUrl, -Prate (per second), -Pseconds.'
+	group = 'verification'
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.SE.Vibe.Coding_Base.replay.LoadTestMain'
+	workingDir = rootProject.projectDir
+	// Only what was given: the defaults are in LoadSettings.
+	args = ['brokerUrl', 'rate', 'seconds']
+			.findAll { project.hasProperty(it) }
+			.collect { "${it}=${project.property(it)}" }
+}

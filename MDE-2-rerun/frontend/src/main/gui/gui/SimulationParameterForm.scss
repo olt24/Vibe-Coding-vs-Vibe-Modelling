@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* the range of an entry that lies outside it */
+:host ::ng-deep .fieldError {
+  color: var(--color-error, #c62828);
+  font-size: 0.85rem;
+}

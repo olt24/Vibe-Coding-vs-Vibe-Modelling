@@ -1,0 +1,61 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemDialog;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.scheduling.ScheduleWatch;
+import gui.scheduling.ScheduleExport;
+import gui.scheduling.MonthCalendar;
+import gui.scheduling.ScheduleSideLists;
+import gui.scheduling.ScheduleDetails;
+import gui.scheduling.ScheduleEditor;
+import Dtps.Schedule;
+
+// The schedules with their calendar, lists, export and dialog. A loop or a method that reads listed
+// schedules only looks again when its list is a new one, so every schedule is watched and a change
+// raises the revision, which gives the parts a new list.
+component ScheduleBoard(List<Schedule> schedules,
+    int revision = 0,
+    String selectedId = "",
+    boolean dialogOpen = false,
+    boolean editing = false) {
+  boardColumn@GemColumn(rowGap = "10px", height = "fit-content", components = [
+    watchColumn@GemColumn(height = "0", components = [
+      @iterate(Schedule watched : schedules) {
+        watch@ScheduleWatch(schedule = watched, changed = noteChange());
+      }
+    ]),
+    exportSchedules@ScheduleExport(schedules = renewed(schedules, revision)),
+    planRow@GemRow(colGap = "16px", rowGap = "16px", wrap = "wrap", height = "fit-content", components = [
+      calendarPlace@GemColumn(height = "fit-content", components = [
+        calendar@MonthCalendar(schedules = renewed(schedules, revision), picked = showDetails())
+      ]),
+      listPlace@GemColumn(height = "fit-content", components = [
+        sideLists@ScheduleSideLists(schedules = renewed(schedules, revision), edit = openEditor())
+      ])
+    ]),
+    scheduleDialog@GemDialog(isOpen = dialogOpen, component =
+      scheduleDialogBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+        @iterate(Schedule chosen : chosenSchedules(schedules, selectedId)) {
+          chosenPlace@GemColumn(height = "fit-content", components = [
+            @guard(editing) {
+              editor@ScheduleEditor(schedule = chosen, done = closeDialog());
+            } else {
+              details@ScheduleDetails(schedule = chosen, edit = startEditing(), done = closeDialog());
+            }
+          ]);
+        },
+        @guard(isGone(schedules, selectedId)) {
+          goneBody@GemColumn(rowGap = "10px", height = "fit-content", components = [
+            goneText@GemText(value = "This schedule has been deleted.", height = "auto"),
+            goneButton@GemButton(label = "Close", leftClick = closeDialog())
+          ]);
+        }
+      ])
+    )
+  ]);
+}

@@ -1,0 +1,39 @@
+package gui;
+
+import Ftdt.SimulationRun;
+import Ftdt.SimulationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.navigation.NavContainer;
+
+// The three newest runs side by side (SRS ANA-2, PER-5). The list parameter is not loaded by the
+// generated code, which would materialise all runs: the HWC class overrides its init hook and
+// loads only the three highest run IDs with one batch call. One GemColumn per run; each figure is
+// a text line that carries its own label. The button navigates in its click handler, because the
+// route parameter of GemButton is not used by its template.
+page RunCompare(SimulationService simulationService, List<SimulationRun> shownRuns) {
+  @NavContainer(simulationService = simulationService, content = [
+    compareColumn@GemColumn(height = "fit-content", components = [
+      titleText@GemText(value = "Compare the newest runs"),
+      @guard(hasColumns()) {
+        compareRow@GemRow(height = "fit-content", wrap = "wrap", components = [
+          @iterate(SimulationRun r : getColumns()) {
+            runColumn@GemColumn(height = "fit-content", components = [
+              runName@GemText(value = getNameOf(r)),
+              lineColumn@GemColumn(height = "fit-content", components = [
+                @iterate(String line : getLinesOf(r)) {
+                  @GemText(value = line);
+                }
+              ])
+            ]);
+          }
+        ]);
+      } else {
+        noRunsText@GemText(value = getEmptyText());
+      },
+      backButton@GemButton(label = "Back to runs", leftClick = openRunList())
+    ])
+  ]);
+}

@@ -1,0 +1,11 @@
+:host ::ng-deep {
+  .activeMark, .activeMark * {
+    color: var(--state-running);
+    text-align: center;
+  }
+
+  .stripEntry:has(.activeMark) .cardEntry .gem-button {
+    border-color: var(--state-running);
+    box-shadow: 0 0 0 2px var(--state-running);
+  }
+}

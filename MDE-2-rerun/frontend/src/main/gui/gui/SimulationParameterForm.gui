@@ -1,0 +1,52 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.RunParameterField;
+
+// The run parameters of SRS Table 3.2. The values belong to whoever uses the form, which can so
+// fill it with any initial values. That owner also has to restore the defaults: a value the form
+// sets itself does not reach the owner's binding, only what is typed into it does.
+component SimulationParameterForm(
+  ?String simulationDays,
+  ?String simulationHours,
+  ?String simulationMinutes,
+  ?String speedMultiplier,
+  ?String packageGenerationInterval,
+  ?String mSortingLine01,
+  ?String mVacuumGripper02,
+  ?String mConveyorBelt01,
+  ?String mVacuumGripper01,
+  ?String mMultiProcessing01,
+  ?String mHighBay01,
+  Event<Void> restore
+) {
+  parameters@GemColumn(rowGap = "1rem", height = "auto", components = [
+    durationTitle@GemText(value = "Simulated duration T"),
+    durationRow@GemRow(wrap = "wrap", colGap = "1rem", rowGap = "0.5rem", components = [
+      daysField@RunParameterField(label = "simulationDays", kind = "days", entry = simulationDays),
+      hoursField@RunParameterField(label = "simulationHours", kind = "hours", entry = simulationHours),
+      minutesField@RunParameterField(label = "simulationMinutes", kind = "minutes", entry = simulationMinutes)
+    ]),
+    runRow@GemRow(wrap = "wrap", colGap = "1rem", rowGap = "0.5rem", components = [
+      speedField@RunParameterField(label = "speedMultiplier", kind = "speed", entry = speedMultiplier),
+      intervalField@RunParameterField(label = "packageGenerationInterval (min)", kind = "interval", entry = packageGenerationInterval)
+    ]),
+    multiplierTitle@GemText(value = "machinePowerMultipliers"),
+    multiplierRow@GemRow(wrap = "wrap", colGap = "1rem", rowGap = "0.5rem", components = [
+      sortingLine01Field@RunParameterField(label = "SortingLine01", kind = "multiplier", entry = mSortingLine01),
+      vacuumGripper02Field@RunParameterField(label = "VacuumGripper02", kind = "multiplier", entry = mVacuumGripper02),
+      conveyorBelt01Field@RunParameterField(label = "ConveyorBelt01", kind = "multiplier", entry = mConveyorBelt01),
+      vacuumGripper01Field@RunParameterField(label = "VacuumGripper01", kind = "multiplier", entry = mVacuumGripper01),
+      multiProcessing01Field@RunParameterField(label = "MultiProcessing01", kind = "multiplier", entry = mMultiProcessing01),
+      highBay01Field@RunParameterField(label = "HighBay01", kind = "multiplier", entry = mHighBay01)
+    ]),
+    resultRow@GemRow(wrap = "wrap", colGap = "2rem", vAlign = "center", components = [
+      totalDuration@GemText(value = getDurationText(simulationDays, simulationHours, simulationMinutes), width = "auto"),
+      realDuration@GemText(value = getRealDurationText(simulationDays, simulationHours, simulationMinutes, speedMultiplier), width = "auto"),
+      restoreButton@GemButton(label = "Restore defaults", leftClick = restore)
+    ])
+  ]);
+}

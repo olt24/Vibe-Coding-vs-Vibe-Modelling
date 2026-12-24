@@ -1,0 +1,46 @@
+// Styling of the run parameter form. Colours come from the theme custom properties; the error
+// colour has a fallback because the theme variable is not defined in every app shell.
+
+:host ::ng-deep {
+  .formColumn {
+    row-gap: 0.75rem;
+    padding: var(--card-padding, 1rem);
+    align-items: flex-start;
+  }
+
+  // gem-text-input defaults to the full width of its row: give each input a fixed width so the
+  // inputs sit side by side and the multiplier row wraps
+  .timeRow,
+  .runRow,
+  .multiplierRow {
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    width: 100%;
+  }
+
+  .timeRow > * {
+    width: 15rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  // the labels name the machine and the range, so these boxes are wider than the label
+  .multiplierRow > * {
+    width: 23rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .runRow > * {
+    width: 26rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .durationText,
+  .realDurationText {
+    font-weight: 600;
+  }
+
+  .errorText,
+  .errorText * {
+    color: var(--color-error, #b3261e);
+  }
+}

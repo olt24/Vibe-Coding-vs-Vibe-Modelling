@@ -1,0 +1,45 @@
+/* At least as high as the window, so that the notices of ended runs are at its bottom also under a short view. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  gap: 16px;
+  height: auto;
+  min-height: 64px;
+}
+
+/* Without the extra spacing of Material's buttons the five entries and the run indicator fit in one row
+   from a window 1024 px wide, also beside a scroll bar, so that nothing moves when a run starts. */
+.toolbar a {
+  letter-spacing: normal;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.run-indicator {
+  margin-left: auto;
+  background: #ffffff;
+  color: #1a237e;
+  font-variant-numeric: tabular-nums;
+}
+
+.content {
+  flex: 1 0 auto;
+  padding: 16px 24px;
+}

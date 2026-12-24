@@ -1,0 +1,19 @@
+:host ::ng-deep {
+  .compareTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .labelColumn {
+    font-weight: 600;
+  }
+
+  .runColumn {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .compareRow {
+    padding-top: 0.75rem;
+    gap: 1rem;
+  }
+}

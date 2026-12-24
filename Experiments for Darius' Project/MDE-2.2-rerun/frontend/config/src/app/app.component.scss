@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  padding: 10px;
+  border-bottom: 1px solid var(--app-border-color);
+  font-weight: bold;
+}
+
+.app-main {
+  padding: 5px;
+  flex: 1;
+}

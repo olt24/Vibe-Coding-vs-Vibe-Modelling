@@ -1,0 +1,35 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.monitoring;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemButton;
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.monitoring.MachineEntry;
+import Dtps.MonitoringMachine;
+
+// All monitored machines in line order, as cards or as a list (MON-2).
+page MonitoringOverview(List<MonitoringMachine> machines, boolean listView = false) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Monitoring overview", height = "fit-content"),
+    layoutSwitch@GemRow(colGap = "8px", width = "fit-content", height = "fit-content", components = [
+      cardsButton@GemButton(label = "Cards", leftClick = showCards(), disabled = !listView),
+      listButton@GemButton(label = "List", leftClick = showList(), disabled = listView)
+    ]),
+    @guard(listView) {
+      machineList@GemColumn(rowGap = "8px", height = "fit-content", components = [
+        @iterate(MonitoringMachine m : inLineOrder(machines)) {
+          rowItem@MachineEntry(machine = m, asRow = true);
+        }
+      ]);
+    } else {
+      machineCards@GemRow(wrap = "wrap", colGap = "16px", rowGap = "16px", height = "fit-content", components = [
+        @iterate(MonitoringMachine c : inLineOrder(machines)) {
+          cardItem@MachineEntry(machine = c, asRow = false);
+        }
+      ]);
+    }
+  ]);
+}

@@ -1,0 +1,43 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.monitoring;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemGrid;
+import mc.fenix.arrange.GemGridCell;
+import mc.fenix.basic.GemIcon;
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.monitoring.FlowNode;
+import Dtps.MonitoringMachine;
+
+// The production line as a flow (SRS 1.3, MON-4). Gripper #2 handles a workpiece twice: it takes it
+// from the belt to MultiProcessing and from there to the high bay. Positions are line positions.
+page MachineFlow(List<MonitoringMachine> machines) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Machine flow", height = "fit-content"),
+    flowGrid@GemGrid(
+      x = ["minmax(10.75rem, 1fr)", "1.75rem", "minmax(10.75rem, 1fr)", "1.75rem", "minmax(10.75rem, 1fr)",
+           "1.75rem", "minmax(10.75rem, 1fr)", "1.75rem", "minmax(10.75rem, 1fr)"],
+      y = ["auto", "auto", "auto"],
+      colGap = "4px",
+      rowGap = "8px",
+      cells = [
+        @GemGridCell(a = [1, 1], content = sortingPlace@FlowNode(machines = machines, linePosition = 0)),
+        @GemGridCell(a = [2, 1], content = arrowSortingToGripperOne@GemIcon(name = "arrow_forward")),
+        @GemGridCell(a = [3, 1], content = gripperOnePlace@FlowNode(machines = machines, linePosition = 1)),
+        @GemGridCell(a = [4, 1], content = arrowGripperOneToBelt@GemIcon(name = "arrow_forward")),
+        @GemGridCell(a = [5, 1], content = beltPlace@FlowNode(machines = machines, linePosition = 2)),
+        @GemGridCell(a = [6, 1], content = arrowBeltToGripperTwo@GemIcon(name = "arrow_forward")),
+        @GemGridCell(a = [7, 1], content = gripperTwoPlace@FlowNode(machines = machines, linePosition = 3)),
+        @GemGridCell(a = [8, 1], content = arrowGripperTwoToHighBay@GemIcon(name = "arrow_forward")),
+        @GemGridCell(a = [9, 1], content = highBayPlace@FlowNode(machines = machines, linePosition = 5)),
+        @GemGridCell(a = [7, 2], content = processingConnectors@GemRow(hAlign = "center", colGap = "32px", height = "fit-content", components = [
+          arrowGripperTwoToProcessing@GemIcon(name = "arrow_downward"),
+          arrowProcessingToGripperTwo@GemIcon(name = "arrow_upward")
+        ])),
+        @GemGridCell(a = [7, 3], content = processingPlace@FlowNode(machines = machines, linePosition = 4))
+      ]
+    )
+  ]);
+}

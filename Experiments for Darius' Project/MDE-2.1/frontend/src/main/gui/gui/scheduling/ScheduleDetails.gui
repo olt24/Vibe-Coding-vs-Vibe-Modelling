@@ -1,0 +1,24 @@
+package gui.scheduling;
+
+import Dtps.Schedule;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+
+// the details of one schedule (SRS SCH-4): description, machine, start, duration, interval, whether it
+// is applied to monitoring and, while its time is not confirmed, a hint; it brings no dialog and no
+// actions, so every view decides how to show it
+component ScheduleDetails(Schedule schedule) {
+  detailsBody@GemColumn(rowGap = "4px", height = "fit-content", components = [
+    descriptionHeading@GemText(value = getDescriptionLine(), size = "1.5rem", weight = "bold", height = "auto"),
+    machineLine@GemText(value = getMachineLine(), height = "auto"),
+    startLine@GemText(value = getStartLine(), height = "auto"),
+    durationLine@GemText(value = getDurationLine(), height = "auto"),
+    intervalLine@GemText(value = getIntervalLine(), height = "auto"),
+    monitoringLine@GemText(value = getMonitoringLine(), height = "auto"),
+    hintArea@GemColumn(height = "fit-content", components = [
+      @guard(hasHint()) {
+        hintLine@GemText(value = getHintLine(), weight = "bold", height = "auto");
+      }
+    ])
+  ]);
+}

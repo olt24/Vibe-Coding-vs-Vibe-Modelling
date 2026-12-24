@@ -1,0 +1,24 @@
+package gui.common;
+
+import Dtps.MonitoringMachine;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.common.StateBadge;
+
+// the details of one machine in readable form (SRS MON-3); it brings no dialog, so every
+// view decides how to show it
+component MachineDetails(MonitoringMachine machine) {
+  detailsBody@GemColumn(rowGap = "4px", height = "fit-content", components = [
+    detailsName@GemText(value = machine.displayName, size = "1.5rem", weight = "bold", height = "auto"),
+    detailsState@StateBadge(machine = machine),
+    detailsList@GemColumn(rowGap = "2px", height = "fit-content", components = [
+      @iterate(String label : getDetailLabels()) {
+        detailRow@GemRow(colGap = "16px", height = "fit-content", components = [
+          detailLabel@GemText(value = label, width = "34ch", height = "auto"),
+          detailValue@GemText(value = getDetailText(label), height = "auto")
+        ]);
+      }
+    ])
+  ]);
+}

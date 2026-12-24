@@ -1,0 +1,126 @@
+package gui;
+
+import Ftdt.SimulationRun;
+import Ftdt.SimulationService;
+import Ftdt.OptimizationService;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemCard;
+import mc.fenix.charts.GemBarChart;
+import mc.fenix.charts.GemLineChart;
+import mc.fenix.basic.GemButton;
+import mc.fenix.input.GemCheckBoxInput;
+import gui.navigation.NavContainer;
+
+// The parameters and the stored results of one run (SRS ANA-3). The run comes from the route
+// gui/RunView/<id>; the HWC class replaces the generated initialisation of the run so that an
+// unknown id shows "Run not found" instead of failing while the page starts. All figures are
+// text lines made by RunFormat from the run, its parameters and its six machine results.
+page RunView(SimulationService simulationService, OptimizationService optimizationService, SimulationRun run, ?boolean keepG = false, ?boolean keepSortingLine01 = false, ?boolean keepVacuumGripper02 = false, ?boolean keepConveyorBelt01 = false, ?boolean keepVacuumGripper01 = false, ?boolean keepMultiProcessing01 = false, ?boolean keepHighBay01 = false, ?String suggestionState = "") {
+  @NavContainer(simulationService = simulationService, content = [
+    viewColumn@GemColumn(height = "fit-content", components = [
+      titleText@GemText(value = getTitleText()),
+      @guard(isRunFound()) {
+        foundArea@GemColumn(height = "fit-content", components = [
+          @guard(isStillRunning()) {
+            runningText@GemText(value = "This run is still running; the results are not final yet.");
+          },
+          startText@GemText(value = getStartText()),
+          durationText@GemText(value = getDurationText()),
+          parametersTitle@GemText(value = "Parameters"),
+          parameterColumn@GemColumn(height = "fit-content", components = [
+            @iterate(String line : getParameterLines()) {
+              @GemText(value = line);
+            }
+          ]),
+          resultsTitle@GemText(value = "Results"),
+          resultColumn@GemColumn(height = "fit-content", components = [
+            @iterate(String line : getResultLines()) {
+              @GemText(value = line);
+            }
+          ]),
+          machinesTitle@GemText(value = "Machines"),
+          machineColumn@GemColumn(height = "fit-content", components = [
+            @iterate(String line : getMachineLines()) {
+              @GemText(value = line);
+            }
+          ]),
+          noteText@GemText(value = getNoteText()),
+          chartsTitle@GemText(value = "Charts"),
+          chartRow@GemRow(wrap = "wrap", height = "fit-content", components = [
+            overheatingCard@GemCard(title = "Overheating events per machine", component =
+              overheatingChart@GemBarChart(data = computeOverheatingData())),
+            packagesCard@GemCard(title = "Packages per simulated hour", component =
+              packagesChart@GemBarChart(data = computePackagesPerHourData())),
+            throughputCard@GemCard(title = "Estimated against real throughput (packages/h)", component =
+              throughputChart@GemBarChart(data = computeThroughputData())),
+            timeCard@GemCard(title = "Estimated against real time per package (min)", component =
+              timeChart@GemBarChart(data = computeTimePerPackageData())),
+            machineEnergyCard@GemCard(title = "Energy per machine (Wh)", component =
+              machineEnergyChart@GemBarChart(data = computeMachineEnergyData())),
+            energyCard@GemCard(title = getEnergyChartTitle(), component =
+              energyChart@GemLineChart(data = computeEnergyData()))
+          ]),
+          tableTitle@GemText(value = "Energy per machine"),
+          tableHeaderRow@GemRow(height = "fit-content", components = [
+            @iterate(String head : getTableHeaderCells()) {
+              @GemText(value = head);
+            }
+          ]),
+          tableColumn@GemColumn(height = "fit-content", components = [
+            @iterate(String machine : getTableMachines()) {
+              tableRow@GemRow(height = "fit-content", components = [
+                cellMachine@GemText(value = getTableCell(machine, 0)),
+                cellEnergy@GemText(value = getTableCell(machine, 1)),
+                cellShare@GemText(value = getTableCell(machine, 2)),
+                cellPerPackage@GemText(value = getTableCell(machine, 3)),
+                cellEvents@GemText(value = getTableCell(machine, 4))
+              ]);
+            }
+          ]),
+          mostText@GemText(value = getMostOverheatingText()),
+          suggestTitle@GemText(value = "Suggest parameters"),
+          keepColumn@GemColumn(height = "fit-content", components = [
+            keepGInput@GemCheckBoxInput(labelText = "keep g fixed", checked = keepG),
+            keepSortingLine01Input@GemCheckBoxInput(labelText = "keep m of SortingLine01 fixed", checked = keepSortingLine01),
+            keepVacuumGripper02Input@GemCheckBoxInput(labelText = "keep m of VacuumGripper02 fixed", checked = keepVacuumGripper02),
+            keepConveyorBelt01Input@GemCheckBoxInput(labelText = "keep m of ConveyorBelt01 fixed", checked = keepConveyorBelt01),
+            keepVacuumGripper01Input@GemCheckBoxInput(labelText = "keep m of VacuumGripper01 fixed", checked = keepVacuumGripper01),
+            keepMultiProcessing01Input@GemCheckBoxInput(labelText = "keep m of MultiProcessing01 fixed", checked = keepMultiProcessing01),
+            keepHighBay01Input@GemCheckBoxInput(labelText = "keep m of HighBay01 fixed", checked = keepHighBay01)
+          ]),
+          suggestButton@GemButton(label = "Suggest parameters", leftClick = requestSuggestions()),
+          suggestStatusText@GemText(value = getSuggestStatusText()),
+          suggestArea@GemColumn(height = "fit-content", components = [
+            @guard(hasSuggestions()) {
+              goalRow@GemRow(height = "fit-content", wrap = "wrap", components = [
+                goalButton0@GemButton(label = "Most packages per hour", leftClick = chooseGoal0()),
+                goalButton1@GemButton(label = "Least energy per hour", leftClick = chooseGoal1()),
+                goalButton2@GemButton(label = "Least energy per package", leftClick = chooseGoal2())
+              ]);
+              goalText@GemText(value = getGoalText());
+              suggestHeaderRow@GemRow(height = "fit-content", components = [
+                @iterate(String head : getSuggestionHeadCells()) {
+                  @GemText(value = head);
+                }
+              ]);
+              suggestColumn@GemColumn(height = "fit-content", components = [
+                @iterate(String parameter : getSuggestionParameters()) {
+                  suggestRow@GemRow(height = "fit-content", components = [
+                    cellParameter@GemText(value = getSuggestionCell(parameter, 0)),
+                    cellCurrent@GemText(value = getSuggestionCell(parameter, 1)),
+                    cellSuggested@GemText(value = getSuggestionCell(parameter, 2))
+                  ]);
+                }
+              ]);
+              useButton@GemButton(label = "Use these values", leftClick = useValues());
+            }
+          ])
+        ]);
+      } else {
+        notFoundText@GemText(value = "Run not found");
+      }
+    ])
+  ]);
+}

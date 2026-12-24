@@ -1,0 +1,20 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.monitoring;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.monitoring.MachineEntry;
+import Dtps.MonitoringMachine;
+
+// The place of one line machine in the machine flow, coloured by the machine's state (MON-4).
+component FlowNode(List<MonitoringMachine> machines, Integer linePosition) {
+  flowNode@GemColumn(height = "fit-content", components = [
+    // never under a guard on the state: re-creating the entry would close its open details
+    @guard(hasMachine(machines, linePosition)) {
+      nodeEntry@MachineEntry(machine = machineAt(machines, linePosition), asRow = false);
+    } else {
+      missingMachine@GemText(value = "not configured", height = "auto");
+    }
+  ]);
+}

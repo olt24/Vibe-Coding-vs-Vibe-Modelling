@@ -1,0 +1,34 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.common;
+
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import Dtps.MachineState;
+
+// The name of a machine state in the colour of that state.
+component StateBadge(MachineState state) {
+  badge@GemRow(width = "fit-content", height = "fit-content", components = [
+    @guard(state == MachineState.STOPPED) {
+      stateStopped@GemText(value = "STOPPED", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.RUNNING) {
+      stateRunning@GemText(value = "RUNNING", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.UNINITIALIZED_IDLE) {
+      stateUninitializedIdle@GemText(value = "UNINITIALIZED_IDLE", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.INITIALIZED_IDLE) {
+      stateInitializedIdle@GemText(value = "INITIALIZED_IDLE", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.UNINITIALIZED_ACTIVE) {
+      stateUninitializedActive@GemText(value = "UNINITIALIZED_ACTIVE", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.INITIALIZED_ACTIVE) {
+      stateInitializedActive@GemText(value = "INITIALIZED_ACTIVE", width = "auto", height = "auto");
+    },
+    @guard(state == MachineState.ERROR) {
+      stateError@GemText(value = "ERROR", width = "auto", height = "auto");
+    }
+  ]);
+}

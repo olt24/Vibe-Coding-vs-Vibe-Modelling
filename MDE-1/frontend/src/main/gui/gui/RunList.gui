@@ -1,0 +1,48 @@
+package gui;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import gui.navigation.NavContainer;
+import Ftdt.SimulationRun;
+import Ftdt.SimulationService;
+
+page RunList(List<SimulationRun> runs,
+    SimulationService simulationService,
+    ?int shown = 50) {
+  @NavContainer(simulationService = simulationService, content = [
+    @GemColumn(components = [
+      listTitle@GemText(value = "Simulation runs"),
+      compareButton@GemButton(label = "Compare runs", leftClick = openCompare()),
+      listHeader@GemRow(height = "fit-content", components = [
+        headerName@GemText(width = "22ch", value = "Name"),
+        headerStart@GemText(width = "22ch", value = "Started"),
+        headerDuration@GemText(width = "16ch", value = "Real duration"),
+        headerSummary@GemText(width = "46ch", value = "Parameters"),
+        headerOpen@GemText(width = "10ch", value = "")
+      ]),
+      runRows@GemColumn(height = "fit-content", components = [
+        @iterate(SimulationRun run : newestFirst(runs)) {
+          runRow@GemRow(height = "fit-content", components = [
+            rowName@GemText(width = "22ch", value = nameInfo(run)),
+            rowStart@GemText(width = "22ch", value = startInfo(run)),
+            rowDuration@GemText(width = "16ch", value = durationInfo(run)),
+            rowSummary@GemText(width = "46ch", value = summaryInfo(run)),
+            rowOpen@GemButton(label = "Open", width = "10ch", leftClick = openRun(run))
+          ]);
+        }
+      ]),
+      emptyHint@GemColumn(height = "fit-content", components = [
+        @guard(isListEmpty(runs)) {
+          noRuns@GemText(value = "No runs stored yet");
+        }
+      ]),
+      moreRow@GemColumn(height = "fit-content", components = [
+        @guard(canShowMore(runs, shown)) {
+          showMore@GemButton(label = "Show more", leftClick = showMoreRuns(shown));
+        }
+      ])
+    ])
+  ]);
+}

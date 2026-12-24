@@ -1,0 +1,14 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.scheduling;
+
+import mc.fenix.arrange.GemColumn;
+import gui.common.FileDownloadButton;
+import Dtps.Schedule;
+
+// All schedules as a CSV file (SCH-7).
+component ScheduleExport(List<Schedule> schedules) {
+  exportColumn@GemColumn(height = "fit-content", components = [
+    download@FileDownloadButton(fileName = "schedules.csv", content = csv(schedules), label = "Export schedules")
+  ]);
+}

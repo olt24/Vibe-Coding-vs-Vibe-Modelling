@@ -1,0 +1,111 @@
+package gui.simulation;
+
+import Dtps.Simulation;
+import mc.fenix.arrange.GemRow;
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import mc.fenix.basic.GemButton;
+import mc.fenix.arrange.GemDialog;
+import gui.simulation.RunDetails;
+import mc.fenix.input.GemTextInput;
+import mc.fenix.input.GemDropdownInput;
+import mc.fenix.input.GemCheckBoxInput;
+import gui.common.NavContainer;
+import gui.common.FileUploadButton;
+
+// - all form state is page parameters, set in init (the generated page leaves them null); the
+//   text fields hold what the user typed and gui.logic.SimulationForm checks it
+// - the six slot choices are six checkboxes, as a field cannot be bound to a list element
+// - a helper method is used once per file, hence one for each cell of a row; the rows are
+//   GemRows, as a GemTable fails to insert rows when its body changes
+page SimulationOverview(List<Simulation> simulations, String nameEntry, String speedEntry, boolean fullRun,
+    boolean useSortingLine, boolean useVacuumGripper1, boolean useConveyorBelt, boolean useVacuumGripper2,
+    boolean useMultiProcessing, boolean useHighBay, String errorChanceEntry, String nonRecoverableEntry,
+    String retriesEntry, String recoveryEntry, String redEntry, String blueEntry, String orderEntry,
+    String seedEntry, boolean verboseLog, String messageText, String filterEntry, String sortEntry,
+    String directionEntry, boolean detailsOpen, String selectedRunId) {
+  @NavContainer(content = [
+    pageHeading@GemText(value = "Simulation Overview", size = "2rem", weight = "bold", height = "auto"),
+
+    newRunHeading@GemText(value = "New run", size = "1.4rem", weight = "bold", height = "auto"),
+    newRunForm@GemColumn(rowGap = "8px", height = "fit-content", components = [
+      nameInput@GemTextInput(labelText = "Name", entry = nameEntry, keyRelease = nameEdited()),
+      speedInput@GemDropdownInput(labelText = "Speed modifier", options = getSpeedOptions(), entry = speedEntry),
+      fullRunInput@GemCheckBoxInput(labelText = "Full run (all six machines)", checked = fullRun),
+      slotChoice@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+        sortingLineInput@GemCheckBoxInput(labelText = "sortingLine", checked = useSortingLine, disabled = fullRun),
+        vacuumGripper1Input@GemCheckBoxInput(labelText = "vacuumGripper-1", checked = useVacuumGripper1, disabled = fullRun),
+        conveyorBeltInput@GemCheckBoxInput(labelText = "conveyorBelt", checked = useConveyorBelt, disabled = fullRun),
+        vacuumGripper2Input@GemCheckBoxInput(labelText = "vacuumGripper-2", checked = useVacuumGripper2, disabled = fullRun),
+        multiProcessingInput@GemCheckBoxInput(labelText = "multiProcessing", checked = useMultiProcessing, disabled = fullRun),
+        highBayInput@GemCheckBoxInput(labelText = "highBay", checked = useHighBay, disabled = fullRun)
+      ]),
+      chanceRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+        errorChanceInput@GemTextInput(labelText = "Error chance (%)", width = "14rem", entry = errorChanceEntry),
+        nonRecoverableInput@GemTextInput(labelText = "Non-recoverable share (%)", width = "14rem", entry = nonRecoverableEntry),
+        retriesInput@GemTextInput(labelText = "Retries per workpiece", width = "14rem", entry = retriesEntry),
+        recoveryInput@GemTextInput(labelText = "Recovery time (s)", width = "14rem", entry = recoveryEntry)
+      ]),
+      packageRow@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+        redInput@GemTextInput(labelText = "Red workpieces", width = "14rem", entry = redEntry),
+        blueInput@GemTextInput(labelText = "Blue workpieces", width = "14rem", entry = blueEntry),
+        orderInput@GemDropdownInput(labelText = "Order", width = "14rem", options = getOrderOptions(), entry = orderEntry),
+        seedInput@GemTextInput(labelText = "Seed (0 draws a new one)", width = "14rem", entry = seedEntry)
+      ]),
+      estimateColumn@GemColumn(rowGap = "2px", height = "fit-content", components = [
+        estimatePlant@GemText(value = getEstimatePlantText(), height = "auto"),
+        estimateReal@GemText(value = getEstimateRealText(), height = "auto"),
+        estimateFlag@GemText(value = getEstimateFlagText(), weight = "bold", height = "auto"),
+        estimateNote@GemText(value = getEstimateNoteText(), height = "auto")
+      ]),
+      verboseInput@GemCheckBoxInput(labelText = "Verbose log", checked = verboseLog),
+      startButton@GemButton(label = "Start", leftClick = startRun()),
+      importButton@FileUploadButton(label = "Import configuration", fileRead = importFile()),
+      problemList@GemColumn(rowGap = "2px", height = "fit-content", components = [
+        @iterate(String problemLine : getProblemLines()) {
+          problemText@GemText(value = problemLine, height = "auto", weight = "bold");
+        }
+      ])
+    ]),
+
+    runsHeading@GemText(value = "Runs", size = "1.4rem", weight = "bold", height = "auto"),
+    listControls@GemRow(colGap = "12px", rowGap = "4px", wrap = "wrap", height = "fit-content", components = [
+      filterInput@GemDropdownInput(labelText = "Status", width = "14rem", options = getFilterOptions(), entry = filterEntry),
+      sortInput@GemDropdownInput(labelText = "Sort by", width = "14rem", options = getSortOptions(), entry = sortEntry),
+      directionInput@GemDropdownInput(labelText = "Direction", width = "14rem", options = getDirectionOptions(), entry = directionEntry)
+    ]),
+    runTable@GemColumn(rowGap = "4px", height = "fit-content", components = [
+      headerRow@GemRow(colGap = "8px", height = "fit-content", components = [
+        idHeader@GemText(value = "ID", weight = "bold", width = "5rem", height = "auto"),
+        statusHeader@GemText(value = "Status", weight = "bold", width = "7rem", height = "auto"),
+        nameHeader@GemText(value = "Name", weight = "bold", width = "16rem", height = "auto"),
+        durationHeader@GemText(value = "Duration (s)", weight = "bold", width = "8rem", height = "auto"),
+        machinesHeader@GemText(value = "Machines", weight = "bold", width = "7rem", height = "auto"),
+        consumptionHeader@GemText(value = "Consumption (Wh)", weight = "bold", width = "10rem", height = "auto"),
+        modeHeader@GemText(value = "Mode", weight = "bold", width = "6rem", height = "auto")
+      ]),
+      @iterate(Simulation run : getShownRuns()) {
+        runEntry@GemButton(width = "100%", margin = "0", leftClick = openRun(run), content = [
+          runRow@GemRow(colGap = "8px", height = "fit-content", components = [
+            idCell@GemText(value = run.simulationId, width = "5rem", height = "auto"),
+            statusCell@GemText(value = statusOf(run), width = "7rem", height = "auto"),
+            nameCell@GemText(value = run.name, width = "16rem", height = "auto"),
+            durationCell@GemText(value = durationOf(run), width = "8rem", height = "auto"),
+            machinesCell@GemText(value = machinesOf(run), width = "7rem", height = "auto"),
+            consumptionCell@GemText(value = consumptionOf(run), width = "10rem", height = "auto"),
+            modeCell@GemText(value = modeOf(run), width = "6rem", height = "auto")
+          ])
+        ]);
+      }
+    ]),
+
+    detailsDialog@GemDialog(isOpen = detailsOpen, component = runDetailsPanel@GemColumn(rowGap = "12px", height = "fit-content", components = [
+      selectedRunDetails@GemColumn(height = "fit-content", components = [
+        @iterate(Simulation selectedRun : getSelection()) {
+          shownRunDetails@RunDetails(run = selectedRun);
+        }
+      ]),
+      closeDetailsButton@GemButton(label = "Close", leftClick = closeDetails())
+    ]))
+  ]);
+}

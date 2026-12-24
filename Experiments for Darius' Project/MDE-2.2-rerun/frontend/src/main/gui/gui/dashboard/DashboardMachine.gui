@@ -1,0 +1,20 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.dashboard;
+
+import mc.fenix.arrange.GemColumn;
+import mc.fenix.basic.GemText;
+import gui.monitoring.MachineEntry;
+import Dtps.MonitoringMachine;
+import Dtps.MachineState;
+
+// One machine of the dashboard strip; a running machine is marked as active (MON-1).
+component DashboardMachine(MonitoringMachine machine) {
+  stripEntry@GemColumn(rowGap = "4px", height = "fit-content", components = [
+    // never under a guard on the state: re-creating the entry would close its open details
+    stripMachine@MachineEntry(machine = machine, asRow = false),
+    @guard(isActive(machine.state)) {
+      activeMark@GemText(value = "Active", height = "auto");
+    }
+  ]);
+}

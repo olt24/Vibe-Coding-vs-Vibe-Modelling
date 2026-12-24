@@ -1,0 +1,15 @@
+:host ::ng-deep {
+  .fileButton {
+    padding: 6px 14px;
+    border: 1px solid var(--app-border-color);
+    border-radius: 6px;
+    background-color: var(--app-surface-color);
+    color: var(--app-text-color);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .fileButton:hover {
+    background-color: var(--app-hover-color);
+  }
+}

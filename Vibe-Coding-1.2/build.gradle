@@ -1,0 +1,185 @@
+import com.github.gradle.node.npm.task.NpmTask
+
+plugins {
+	id 'java'
+	// Shared between the unit and the browser tests: src/testFixtures.
+	id 'java-test-fixtures'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'com.github.node-gradle.node' version '7.0.2'
+	id 'com.google.cloud.tools.jib' version '3.4.2'
+}
+
+group = 'com.SE'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+sourceSets {
+	// Playwright browser tests. They see the application, but not the unit tests or their resources.
+	testApp {
+		compileClasspath += sourceSets.main.output
+		runtimeClasspath += sourceSets.main.output
+	}
+}
+
+configurations {
+	// The fixtures work on the application's classes, which need what the application needs.
+	testFixturesImplementation.extendsFrom implementation
+	testAppImplementation.extendsFrom testImplementation
+	testAppRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+// Versions fixed by the PLAN.md tech stack, overriding the Spring Boot BOM.
+ext['h2.version'] = '2.1.214'
+ext['slf4j.version'] = '1.7.10'
+
+configurations.all {
+	// SLF4J Simple is the only logging backend.
+	exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.slf4j:slf4j-simple'
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	implementation 'com.h2database:h2'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAppImplementation 'com.microsoft.playwright:playwright:1.44.0'
+	testAppImplementation testFixtures(project(':'))
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+	useJUnitPlatform()
+}
+
+tasks.named('test') {
+	// M1RecordingTest reads the recording, so a changed file must rerun the tests.
+	inputs.file('material/simple_process.csv').withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// ---- Angular UI -------------------------------------------------------------
+
+node {
+	// Node is downloaded, so neither developers nor the CI image need their own.
+	download = true
+	version = '20.18.0'
+	nodeProjectDir = file('frontend')
+	// Install exactly what the committed lock file says.
+	npmInstallCommand = 'ci'
+}
+
+def uiSources = fileTree('frontend') {
+	exclude 'node_modules', 'dist', '.angular'
+}
+
+def buildFrontend = tasks.register('buildFrontend', NpmTask) {
+	group = 'build'
+	description = 'Builds the Angular production bundle.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'build']
+	environment = ['NG_CLI_ANALYTICS': 'false']
+	inputs.files(uiSources).withPathSensitivity(PathSensitivity.RELATIVE)
+	outputs.dir('frontend/dist/ft-dt')
+}
+
+def karmaTest = tasks.register('karmaTest', NpmTask) {
+	group = 'verification'
+	description = 'Runs the Angular unit tests with Karma in headless Chrome.'
+	dependsOn tasks.named('npmInstall')
+	args = ['run', 'test:ci']
+	environment = ['NG_CLI_ANALYTICS': 'false']
+}
+
+tasks.named('processResources') {
+	dependsOn buildFrontend
+	def uiTarget = layout.buildDirectory.dir('resources/main/static')
+	// Bundle names carry a content hash; without this, old bundles would pile up in the jar.
+	doFirst {
+		delete uiTarget
+	}
+	from('frontend/dist/ft-dt/browser') {
+		into 'static'
+	}
+}
+
+tasks.named('check') {
+	dependsOn karmaTest
+}
+
+// ---- Browser tests ----------------------------------------------------------
+
+def installPlaywrightBrowsers = tasks.register('installPlaywrightBrowsers', JavaExec) {
+	group = 'verification'
+	description = 'Downloads the Chromium build used by the browser tests.'
+	classpath = sourceSets.testApp.runtimeClasspath
+	mainClass = 'com.microsoft.playwright.CLI'
+	args 'install', 'chromium'
+}
+
+def testApp = tasks.register('testApp', Test) {
+	group = 'verification'
+	description = 'Runs the Playwright browser tests against an application they start themselves.'
+	dependsOn installPlaywrightBrowsers
+	testClassesDirs = sourceSets.testApp.output.classesDirs
+	classpath = sourceSets.testApp.runtimeClasspath
+	// Without this, Playwright would fetch every browser on first use.
+	environment 'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD', '1'
+	shouldRunAfter tasks.named('test'), karmaTest
+}
+
+tasks.named('check') {
+	dependsOn testApp
+}
+
+// ---- Container images and deployment ----------------------------------------
+
+// Settings shared by the backend image here and the replay image in :replay.
+allprojects {
+	plugins.withId('com.google.cloud.tools.jib') {
+		jib {
+			from {
+				image = 'eclipse-temurin:21-jre'
+				// Build for the CPU of the host that will run the containers.
+				platforms {
+					platform {
+						os = 'linux'
+						architecture = System.getProperty('os.arch') in ['aarch64', 'arm64'] ? 'arm64' : 'amd64'
+					}
+				}
+			}
+		}
+	}
+}
+
+jib {
+	to {
+		image = 'ftdt-backend'
+	}
+	container {
+		mainClass = 'com.SE.Vibe.Coding_Base.VibeCodingBaseApplication'
+		ports = ['8080']
+	}
+}
+
+tasks.register('composeUp', Exec) {
+	group = 'deployment'
+	description = 'Builds both images into the local Docker daemon and starts the system with Docker Compose.'
+	dependsOn 'jibDockerBuild', ':replay:jibDockerBuild'
+	workingDir rootDir
+	commandLine 'docker', 'compose', 'up', '-d'
+}

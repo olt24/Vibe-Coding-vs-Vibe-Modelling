@@ -1,0 +1,20 @@
+/* (c) https://github.com/MontiCore/monticore */
+
+package gui.simulation;
+
+import mc.fenix.basic.GemText;
+import gui.common.NavContainer;
+import gui.simulation.NewRunForm;
+import gui.simulation.RunList;
+import gui.simulation.RunImport;
+import Dtps.Simulation;
+
+// The page's list grows in place, so the parts get a copy: a new list tells them to look again.
+page SimulationOverview(List<Simulation> simulations) {
+  @NavContainer(content = [
+    viewHeading@GemText(value = "Simulation overview", height = "fit-content"),
+    newRun@NewRunForm(simulations = current(simulations)),
+    importRun@RunImport(),
+    runs@RunList(simulations = current(simulations))
+  ]);
+}
