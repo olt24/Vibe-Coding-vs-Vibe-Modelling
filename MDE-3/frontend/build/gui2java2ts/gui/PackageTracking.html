@@ -1,0 +1,258 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[trackingColumnTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTextTpl>
+    
+    
+<gem-text class='titleText'
+      [value] = 'getTitleTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #colourTextTpl>
+    
+    
+<gem-text class='colourText'
+      [value] = 'getColourTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #leadTimeTextTpl>
+    
+    
+<gem-text class='leadTimeText'
+      [value] = 'getLeadTimeTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #throughputTextTpl>
+    
+    
+<gem-text class='throughputText'
+      [value] = 'getThroughputTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerIdTpl>
+    
+    
+<gem-text class='headerId'
+      [value] = 'getHeaderIdValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerColourTpl>
+    
+    
+<gem-text class='headerColour'
+      [value] = 'getHeaderColourValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerMachineTpl>
+    
+    
+<gem-text class='headerMachine'
+      [value] = 'getHeaderMachineValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerProgressTpl>
+    
+    
+<gem-text class='headerProgress'
+      [value] = 'getHeaderProgressValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #tableHeaderTpl>
+    
+    
+<gem-row class='tableHeader'
+      [height] = 'getTableHeaderHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[headerIdTpl, headerColourTpl, headerMachineTpl, headerProgressTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let p of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-row class='packageRow'
+      [height] = 'getPackageRowHeightForAngular__ChangeDetection(
+        p)'
+      [components] = '[gemText3Tpl, gemText4Tpl, gemText5Tpl, gemText6Tpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #gemText3Tpl>
+    
+    
+<gem-text class='gemText3'
+      [value] = 'getGemText3ValueForAngular__ChangeDetection(
+        p)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText4Tpl>
+    
+    
+<gem-text class='gemText4'
+      [value] = 'getGemText4ValueForAngular__ChangeDetection(
+        p)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText5Tpl>
+    
+    
+<gem-text class='gemText5'
+      [value] = 'getGemText5ValueForAngular__ChangeDetection(
+        p)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText6Tpl>
+    
+    
+<gem-text class='gemText6'
+      [value] = 'getGemText6ValueForAngular__ChangeDetection(
+        p)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #packageRowsTpl>
+    
+    
+<gem-column class='packageRows'
+      [height] = 'getPackageRowsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='activeArea'
+      [height] = 'getActiveAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[colourTextTpl, leadTimeTextTpl, throughputTextTpl, tableHeaderTpl, packageRowsTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-text class='noRunText'
+      [value] = 'getNoRunTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #trackingColumnTpl>
+    
+    
+<gem-column class='trackingColumn'
+      [height] = 'getTrackingColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[titleTextTpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

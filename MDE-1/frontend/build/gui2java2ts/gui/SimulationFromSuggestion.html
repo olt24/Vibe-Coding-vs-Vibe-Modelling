@@ -1,0 +1,200 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[gemColumn1Tpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageTitleTpl>
+    
+    
+<gem-text class='pageTitle'
+      [value] = 'getPageTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #formTpl>
+    
+    
+<simulation-parameter-form class='form'
+      [days] = 'getFormDaysForAngular__ChangeDetection(
+        )'
+        (daysChange) = 'setFormDays(
+          $event)'
+      [hours] = 'getFormHoursForAngular__ChangeDetection(
+        )'
+        (hoursChange) = 'setFormHours(
+          $event)'
+      [minutes] = 'getFormMinutesForAngular__ChangeDetection(
+        )'
+        (minutesChange) = 'setFormMinutes(
+          $event)'
+      [speedMultiplier] = 'getFormSpeedMultiplierForAngular__ChangeDetection(
+        )'
+        (speedMultiplierChange) = 'setFormSpeedMultiplier(
+          $event)'
+      [packageGenerationInterval] = 'getFormPackageGenerationIntervalForAngular__ChangeDetection(
+        )'
+        (packageGenerationIntervalChange) = 'setFormPackageGenerationInterval(
+          $event)'
+      [mSortingLine01] = 'getFormMSortingLine01ForAngular__ChangeDetection(
+        )'
+        (mSortingLine01Change) = 'setFormMSortingLine01(
+          $event)'
+      [mVacuumGripper02] = 'getFormMVacuumGripper02ForAngular__ChangeDetection(
+        )'
+        (mVacuumGripper02Change) = 'setFormMVacuumGripper02(
+          $event)'
+      [mConveyorBelt01] = 'getFormMConveyorBelt01ForAngular__ChangeDetection(
+        )'
+        (mConveyorBelt01Change) = 'setFormMConveyorBelt01(
+          $event)'
+      [mVacuumGripper01] = 'getFormMVacuumGripper01ForAngular__ChangeDetection(
+        )'
+        (mVacuumGripper01Change) = 'setFormMVacuumGripper01(
+          $event)'
+      [mMultiProcessing01] = 'getFormMMultiProcessing01ForAngular__ChangeDetection(
+        )'
+        (mMultiProcessing01Change) = 'setFormMMultiProcessing01(
+          $event)'
+      [mHighBay01] = 'getFormMHighBay01ForAngular__ChangeDetection(
+        )'
+        (mHighBay01Change) = 'setFormMHighBay01(
+          $event)'
+      (restoreDefaults) = 'formRestoreDefaults.bind(this)($event)'
+>
+</simulation-parameter-form>
+
+
+
+  </ng-template>
+  <ng-template #startButtonTpl>
+    
+    
+<gem-button class='startButton'
+      [label] = 'getStartButtonLabelForAngular__ChangeDetection(
+        )'
+      [disabled] = 'getStartButtonDisabledForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'startButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #stopButtonTpl>
+    
+    
+<gem-button class='stopButton'
+      [label] = 'getStopButtonLabelForAngular__ChangeDetection(
+        )'
+      [disabled] = 'getStopButtonDisabledForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'stopButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #buttonRowTpl>
+    
+    
+<gem-row class='buttonRow'
+      [height] = 'getButtonRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[startButtonTpl, stopButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<run-progress-block class='fullProgressBlock'
+      [simulationService] = 'getFullProgressBlockSimulationServiceForAngular__ChangeDetection(
+        )'
+      [barHeight] = 'getFullProgressBlockBarHeightForAngular__ChangeDetection(
+        )'
+      [barWidth] = 'getFullProgressBlockBarWidthForAngular__ChangeDetection(
+        )'
+>
+</run-progress-block>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #fullProgressTpl>
+    
+    
+<gem-column class='fullProgress'
+      [height] = 'getFullProgressHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #runStateTpl>
+    
+    
+<gem-text class='runState'
+      [value] = 'getRunStateValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #statusMessageTpl>
+    
+    
+<gem-text class='statusMessage'
+      [value] = 'getStatusMessageValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn1Tpl>
+    
+    
+<gem-column class='gemColumn1'
+      [components] = '[pageTitleTpl, formTpl, buttonRowTpl, fullProgressTpl, runStateTpl, statusMessageTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

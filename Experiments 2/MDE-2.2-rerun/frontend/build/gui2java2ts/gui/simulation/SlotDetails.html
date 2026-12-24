@@ -1,0 +1,157 @@
+
+  
+  
+    
+<gem-card class='slotCard'
+      [title] = 'getSlotCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'slotBodyTpl'
+>
+</gem-card>
+
+
+
+  <ng-template #gemText0Tpl>
+    
+    
+<gem-text class='gemText0'
+      [value] = 'getGemText0ValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getGemText0WidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getGemText0HeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateValueTpl>
+    
+    
+<gem-text class='stateValue'
+      [value] = 'getStateValueValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getStateValueWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getStateValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateRowTpl>
+    
+    
+<gem-row class='stateRow'
+      [colGap] = 'getStateRowColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getStateRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[gemText0Tpl, stateValueTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<slot-result-view class='results'
+      [result] = 'getResultsResultForAngular__ChangeDetection(
+        )'
+      [config] = 'getResultsConfigForAngular__ChangeDetection(
+        )'
+>
+</slot-result-view>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-text class='waitingValue'
+      [value] = 'getWaitingValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWaitingValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #logButtonTpl>
+    
+    
+<gem-button class='logButton'
+      [label] = 'getLogButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'logButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='logText'
+      [value] = 'getLogTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getLogTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #slotBodyTpl>
+    
+    
+<gem-column class='slotBody'
+      [rowGap] = 'getSlotBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[stateRowTpl, guard1Tpl, logButtonTpl, guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

@@ -1,0 +1,314 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[gemColumn1Tpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #listTitleTpl>
+    
+    
+<gem-text class='listTitle'
+      [value] = 'getListTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #compareButtonTpl>
+    
+    
+<gem-button class='compareButton'
+      [label] = 'getCompareButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'compareButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #headerNameTpl>
+    
+    
+<gem-text class='headerName'
+      [width] = 'getHeaderNameWidthForAngular__ChangeDetection(
+        )'
+      [value] = 'getHeaderNameValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerStartTpl>
+    
+    
+<gem-text class='headerStart'
+      [width] = 'getHeaderStartWidthForAngular__ChangeDetection(
+        )'
+      [value] = 'getHeaderStartValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerDurationTpl>
+    
+    
+<gem-text class='headerDuration'
+      [width] = 'getHeaderDurationWidthForAngular__ChangeDetection(
+        )'
+      [value] = 'getHeaderDurationValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerSummaryTpl>
+    
+    
+<gem-text class='headerSummary'
+      [width] = 'getHeaderSummaryWidthForAngular__ChangeDetection(
+        )'
+      [value] = 'getHeaderSummaryValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerOpenTpl>
+    
+    
+<gem-text class='headerOpen'
+      [width] = 'getHeaderOpenWidthForAngular__ChangeDetection(
+        )'
+      [value] = 'getHeaderOpenValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #listHeaderTpl>
+    
+    
+<gem-row class='listHeader'
+      [height] = 'getListHeaderHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[headerNameTpl, headerStartTpl, headerDurationTpl, headerSummaryTpl, headerOpenTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let run of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-row class='runRow'
+      [height] = 'getRunRowHeightForAngular__ChangeDetection(
+        run)'
+      [components] = '[rowNameTpl, rowStartTpl, rowDurationTpl, rowSummaryTpl, rowOpenTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #rowNameTpl>
+    
+    
+<gem-text class='rowName'
+      [width] = 'getRowNameWidthForAngular__ChangeDetection(
+        run)'
+      [value] = 'getRowNameValueForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowStartTpl>
+    
+    
+<gem-text class='rowStart'
+      [width] = 'getRowStartWidthForAngular__ChangeDetection(
+        run)'
+      [value] = 'getRowStartValueForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowDurationTpl>
+    
+    
+<gem-text class='rowDuration'
+      [width] = 'getRowDurationWidthForAngular__ChangeDetection(
+        run)'
+      [value] = 'getRowDurationValueForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowSummaryTpl>
+    
+    
+<gem-text class='rowSummary'
+      [width] = 'getRowSummaryWidthForAngular__ChangeDetection(
+        run)'
+      [value] = 'getRowSummaryValueForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowOpenTpl>
+    
+    
+<gem-button class='rowOpen'
+      [label] = 'getRowOpenLabelForAngular__ChangeDetection(
+        run)'
+      [width] = 'getRowOpenWidthForAngular__ChangeDetection(
+        run)'
+      (leftClick) = 'rowOpenLeftClick.bind(this)($event, run)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #runRowsTpl>
+    
+    
+<gem-column class='runRows'
+      [height] = 'getRunRowsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noRuns'
+      [value] = 'getNoRunsValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #emptyHintTpl>
+    
+    
+<gem-column class='emptyHint'
+      [height] = 'getEmptyHintHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard4Tpl>
+    
+  
+<ng-template [ngIf]='getGuard4ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-button class='showMore'
+      [label] = 'getShowMoreLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'showMoreLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #moreRowTpl>
+    
+    
+<gem-column class='moreRow'
+      [height] = 'getMoreRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn1Tpl>
+    
+    
+<gem-column class='gemColumn1'
+      [components] = '[listTitleTpl, compareButtonTpl, listHeaderTpl, runRowsTpl, emptyHintTpl, moreRowTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

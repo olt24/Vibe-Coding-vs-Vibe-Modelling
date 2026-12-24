@@ -1,0 +1,294 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, prototypeNoteTpl, machineInputTpl, timelineChartTpl, suggestionHeadingTpl, bestRowTpl, secondRowTpl, draftRowTpl, scheduleHeadingTpl, scheduleListTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #prototypeNoteTpl>
+    
+    
+<gem-text class='prototypeNote'
+      [value] = 'getPrototypeNoteValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getPrototypeNoteHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machineInputTpl>
+    
+    
+<gem-dropdown-input class='machineInput'
+      [labelText] = 'getMachineInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getMachineInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getMachineInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMachineInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMachineInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #timelineChartTpl>
+    
+    
+<gem-time-series-chart class='timelineChart'
+      [data] = 'getTimelineChartDataForAngular__ChangeDetection(
+        )'
+      [hideLiveDataToggle] = 'getTimelineChartHideLiveDataToggleForAngular__ChangeDetection(
+        )'
+      [height] = 'getTimelineChartHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-time-series-chart>
+
+
+
+  </ng-template>
+  <ng-template #suggestionHeadingTpl>
+    
+    
+<gem-text class='suggestionHeading'
+      [value] = 'getSuggestionHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getSuggestionHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getSuggestionHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getSuggestionHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bestTextTpl>
+    
+    
+<gem-text class='bestText'
+      [value] = 'getBestTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #applyBestButtonTpl>
+    
+    
+<gem-button class='applyBestButton'
+      [label] = 'getApplyBestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'applyBestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #bestRowTpl>
+    
+    
+<gem-row class='bestRow'
+      [colGap] = 'getBestRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getBestRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getBestRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[bestTextTpl, applyBestButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #secondTextTpl>
+    
+    
+<gem-text class='secondText'
+      [value] = 'getSecondTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getSecondTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #applySecondButtonTpl>
+    
+    
+<gem-button class='applySecondButton'
+      [label] = 'getApplySecondButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'applySecondButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #secondRowTpl>
+    
+    
+<gem-row class='secondRow'
+      [colGap] = 'getSecondRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSecondRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSecondRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSecondRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[secondTextTpl, applySecondButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #draftLineTpl>
+    
+    
+<gem-text class='draftLine'
+      [value] = 'getDraftLineValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getDraftLineHeightForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDraftLineWeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #clearDraftButtonTpl>
+    
+    
+<gem-button class='clearDraftButton'
+      [label] = 'getClearDraftButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'clearDraftButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #draftRowTpl>
+    
+    
+<gem-row class='draftRow'
+      [colGap] = 'getDraftRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDraftRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getDraftRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDraftRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[draftLineTpl, clearDraftButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #scheduleHeadingTpl>
+    
+    
+<gem-text class='scheduleHeading'
+      [value] = 'getScheduleHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getScheduleHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getScheduleHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getScheduleHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-text class='scheduleLine'
+      [value] = 'getScheduleLineValueForAngular__ChangeDetection(
+        line)'
+      [height] = 'getScheduleLineHeightForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #scheduleListTpl>
+    
+    
+<gem-column class='scheduleList'
+      [rowGap] = 'getScheduleListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getScheduleListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

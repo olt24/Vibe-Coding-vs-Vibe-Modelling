@@ -1,0 +1,48 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[viewHeadingTpl, newScheduleTpl, boardTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #viewHeadingTpl>
+    
+    
+<gem-text class='viewHeading'
+      [value] = 'getViewHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getViewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #newScheduleTpl>
+    
+    
+<new-schedule-form class='newSchedule'
+>
+</new-schedule-form>
+
+
+
+  </ng-template>
+  <ng-template #boardTpl>
+    
+    
+<schedule-board class='board'
+      [schedules] = 'getBoardSchedulesForAngular__ChangeDetection(
+        )'
+>
+</schedule-board>
+
+
+
+  </ng-template>
+

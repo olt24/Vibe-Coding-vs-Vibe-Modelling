@@ -1,0 +1,84 @@
+
+  
+  
+    
+<gem-column class='progressBlock'
+      [height] = 'getProgressBlockHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getProgressBlockRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[timeTextTpl, progressTrackTpl, countsTextTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #timeTextTpl>
+    
+    
+<gem-text class='timeText'
+      [value] = 'getTimeTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #fillSpaceTpl>
+    
+    
+<gem-text class='fillSpace'
+      [value] = 'getFillSpaceValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #progressFillTpl>
+    
+    
+<gem-column class='progressFill'
+      [width] = 'getProgressFillWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getProgressFillHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[fillSpaceTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #progressTrackTpl>
+    
+    
+<gem-column class='progressTrack'
+      [height] = 'getProgressTrackHeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getProgressTrackWidthForAngular__ChangeDetection(
+        )'
+      [hAlign] = 'getProgressTrackHAlignForAngular__ChangeDetection(
+        )'
+      [components] = '[progressFillTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #countsTextTpl>
+    
+    
+<gem-text class='countsText'
+      [value] = 'getCountsTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+

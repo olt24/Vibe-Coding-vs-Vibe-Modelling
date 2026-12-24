@@ -1,0 +1,161 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[compareColumnTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTextTpl>
+    
+    
+<gem-text class='titleText'
+      [value] = 'getTitleTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let r of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-column class='runColumn'
+      [height] = 'getRunColumnHeightForAngular__ChangeDetection(
+        r)'
+      [components] = '[runNameTpl, lineColumnTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #runNameTpl>
+    
+    
+<gem-text class='runName'
+      [value] = 'getRunNameValueForAngular__ChangeDetection(
+        r)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt3IterableForAngular__ChangeDetection(r); index as cIt3'>
+  
+  
+    
+<gem-text class='gemText4'
+      [value] = 'getGemText4ValueForAngular__ChangeDetection(
+        line,r)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #lineColumnTpl>
+    
+    
+<gem-column class='lineColumn'
+      [height] = 'getLineColumnHeightForAngular__ChangeDetection(
+        r)'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-row class='compareRow'
+      [height] = 'getCompareRowHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getCompareRowWrapForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-row>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-text class='noRunsText'
+      [value] = 'getNoRunsTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #backButtonTpl>
+    
+    
+<gem-button class='backButton'
+      [label] = 'getBackButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'backButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #compareColumnTpl>
+    
+    
+<gem-column class='compareColumn'
+      [height] = 'getCompareColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[titleTextTpl, guard1Tpl, backButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

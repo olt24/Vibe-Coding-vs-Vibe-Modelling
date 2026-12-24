@@ -1,0 +1,56 @@
+
+  
+  
+    
+<gem-column class='stripEntry'
+      [rowGap] = 'getStripEntryRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getStripEntryHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[stripMachineTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #stripMachineTpl>
+    
+    
+<machine-entry class='stripMachine'
+      [machine] = 'getStripMachineMachineForAngular__ChangeDetection(
+        )'
+      [asRow] = 'getStripMachineAsRowForAngular__ChangeDetection(
+        )'
+>
+</machine-entry>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='activeMark'
+      [value] = 'getActiveMarkValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getActiveMarkHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

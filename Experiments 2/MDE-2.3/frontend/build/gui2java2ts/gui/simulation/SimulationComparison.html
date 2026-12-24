@@ -1,0 +1,171 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [heading] = 'getNavContainer0HeadingForAngular__ChangeDetection(
+        )'
+      [content] = '[sidesTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #leftChoiceTpl>
+    
+    
+<gem-dropdown-input class='leftChoice'
+      [labelText] = 'getLeftChoiceLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getLeftChoiceOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getLeftChoiceEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setLeftChoiceEntry(
+          $event)'
+      [width] = 'getLeftChoiceWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let left of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<comparison-side class='comparisonSide2'
+      [run] = 'getComparisonSide2RunForAngular__ChangeDetection(
+        left)'
+>
+</comparison-side>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #leftSideTpl>
+    
+    
+<gem-column class='leftSide'
+      [height] = 'getLeftSideHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #leftColumnTpl>
+    
+    
+<gem-column class='leftColumn'
+      [height] = 'getLeftColumnHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getLeftColumnRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[leftChoiceTpl, leftSideTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #rightChoiceTpl>
+    
+    
+<gem-dropdown-input class='rightChoice'
+      [labelText] = 'getRightChoiceLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getRightChoiceOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRightChoiceEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRightChoiceEntry(
+          $event)'
+      [width] = 'getRightChoiceWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let right of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<comparison-side class='comparisonSide4'
+      [run] = 'getComparisonSide4RunForAngular__ChangeDetection(
+        right)'
+>
+</comparison-side>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #rightSideTpl>
+    
+    
+<gem-column class='rightSide'
+      [height] = 'getRightSideHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #rightColumnTpl>
+    
+    
+<gem-column class='rightColumn'
+      [height] = 'getRightColumnHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getRightColumnRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[rightChoiceTpl, rightSideTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sidesTpl>
+    
+    
+<gem-row class='sides'
+      [height] = 'getSidesHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSidesWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getSidesColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSidesRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[leftColumnTpl, rightColumnTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

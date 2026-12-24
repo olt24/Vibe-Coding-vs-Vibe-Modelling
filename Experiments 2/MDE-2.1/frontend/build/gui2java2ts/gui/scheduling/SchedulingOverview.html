@@ -1,0 +1,1282 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, newScheduleHeadingTpl, newScheduleFormTpl, exportRowTpl, scheduleMainTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #newScheduleHeadingTpl>
+    
+    
+<gem-text class='newScheduleHeading'
+      [value] = 'getNewScheduleHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getNewScheduleHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getNewScheduleHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getNewScheduleHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #descriptionInputTpl>
+    
+    
+<gem-text-input class='descriptionInput'
+      [labelText] = 'getDescriptionInputLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDescriptionInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDescriptionInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #machineInputTpl>
+    
+    
+<gem-dropdown-input class='machineInput'
+      [labelText] = 'getMachineInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getMachineInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getMachineInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMachineInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMachineInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #dateInputTpl>
+    
+    
+<gem-text-input class='dateInput'
+      [labelText] = 'getDateInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getDateInputInputTypeForAngular__ChangeDetection(
+        )'
+      [width] = 'getDateInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDateInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDateInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #machineRowTpl>
+    
+    
+<gem-row class='machineRow'
+      [colGap] = 'getMachineRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getMachineRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachineRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[machineInputTpl, dateInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #durationInputTpl>
+    
+    
+<gem-text-input class='durationInput'
+      [labelText] = 'getDurationInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getDurationInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #durationUnitInputTpl>
+    
+    
+<gem-dropdown-input class='durationUnitInput'
+      [labelText] = 'getDurationUnitInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getDurationUnitInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getDurationUnitInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationUnitInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationUnitInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #everyInputTpl>
+    
+    
+<gem-text-input class='everyInput'
+      [labelText] = 'getEveryInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEveryInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEveryInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEveryInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #repeatUnitInputTpl>
+    
+    
+<gem-dropdown-input class='repeatUnitInput'
+      [labelText] = 'getRepeatUnitInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getRepeatUnitInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getRepeatUnitInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRepeatUnitInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRepeatUnitInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #lengthRowTpl>
+    
+    
+<gem-row class='lengthRow'
+      [colGap] = 'getLengthRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getLengthRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getLengthRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getLengthRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[durationInputTpl, durationUnitInputTpl, everyInputTpl, repeatUnitInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #createButtonTpl>
+    
+    
+<gem-button class='createButton'
+      [label] = 'getCreateButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'createButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let problemLine of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-text class='problemText'
+      [value] = 'getProblemTextValueForAngular__ChangeDetection(
+        problemLine)'
+      [height] = 'getProblemTextHeightForAngular__ChangeDetection(
+        problemLine)'
+      [weight] = 'getProblemTextWeightForAngular__ChangeDetection(
+        problemLine)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #problemListTpl>
+    
+    
+<gem-column class='problemList'
+      [rowGap] = 'getProblemListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getProblemListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #newScheduleFormTpl>
+    
+    
+<gem-column class='newScheduleForm'
+      [rowGap] = 'getNewScheduleFormRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getNewScheduleFormHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[descriptionInputTpl, machineRowTpl, lengthRowTpl, createButtonTpl, problemListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #exportButtonTpl>
+    
+    
+<file-download-button class='exportButton'
+      [fileName] = 'getExportButtonFileNameForAngular__ChangeDetection(
+        )'
+      [content] = 'getExportButtonContentForAngular__ChangeDetection(
+        )'
+      [contentType] = 'getExportButtonContentTypeForAngular__ChangeDetection(
+        )'
+      [label] = 'getExportButtonLabelForAngular__ChangeDetection(
+        )'
+>
+</file-download-button>
+
+
+
+  </ng-template>
+  <ng-template #exportRowTpl>
+    
+    
+<gem-row class='exportRow'
+      [colGap] = 'getExportRowColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getExportRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[exportButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #monthTitleTextTpl>
+    
+    
+<gem-text class='monthTitleText'
+      [value] = 'getMonthTitleTextValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getMonthTitleTextSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getMonthTitleTextWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getMonthTitleTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #previousButtonTpl>
+    
+    
+<gem-button class='previousButton'
+      [label] = 'getPreviousButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'previousButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #todayButtonTpl>
+    
+    
+<gem-button class='todayButton'
+      [label] = 'getTodayButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'todayButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #nextButtonTpl>
+    
+    
+<gem-button class='nextButton'
+      [label] = 'getNextButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'nextButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #monthNavigationTpl>
+    
+    
+<gem-row class='monthNavigation'
+      [colGap] = 'getMonthNavigationColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMonthNavigationHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[previousButtonTpl, todayButtonTpl, nextButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let weekdayText of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-text class='weekdayCell'
+      [value] = 'getWeekdayCellValueForAngular__ChangeDetection(
+        weekdayText)'
+      [weight] = 'getWeekdayCellWeightForAngular__ChangeDetection(
+        weekdayText)'
+      [width] = 'getWeekdayCellWidthForAngular__ChangeDetection(
+        weekdayText)'
+      [height] = 'getWeekdayCellHeightForAngular__ChangeDetection(
+        weekdayText)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #weekdayRowTpl>
+    
+    
+<gem-row class='weekdayRow'
+      [height] = 'getWeekdayRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let gridDay of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<calendar-day class='shownDay'
+      [dayText] = 'getShownDayDayTextForAngular__ChangeDetection(
+        gridDay)'
+      [schedules] = 'getShownDaySchedulesForAngular__ChangeDetection(
+        gridDay)'
+      (selected) = 'shownDaySelected.bind(this)($event, gridDay)'
+>
+</calendar-day>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #calendarGridTpl>
+    
+    
+<gem-row class='calendarGrid'
+      [wrap] = 'getCalendarGridWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCalendarGridHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #calendarColumnTpl>
+    
+    
+<gem-column class='calendarColumn'
+      [width] = 'getCalendarColumnWidthForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getCalendarColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCalendarColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[monthTitleTextTpl, monthNavigationTpl, weekdayRowTpl, calendarGridTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #confirmedHeadingTpl>
+    
+    
+<gem-text class='confirmedHeading'
+      [value] = 'getConfirmedHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getConfirmedHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getConfirmedHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getConfirmedHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let confirmedSchedule of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-button class='confirmedEntry'
+      [label] = 'getConfirmedEntryLabelForAngular__ChangeDetection(
+        confirmedSchedule)'
+      [width] = 'getConfirmedEntryWidthForAngular__ChangeDetection(
+        confirmedSchedule)'
+      [margin] = 'getConfirmedEntryMarginForAngular__ChangeDetection(
+        confirmedSchedule)'
+      (leftClick) = 'confirmedEntryLeftClick.bind(this)($event, confirmedSchedule)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #confirmedListTpl>
+    
+    
+<gem-column class='confirmedList'
+      [rowGap] = 'getConfirmedListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getConfirmedListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedHeadingTpl>
+    
+    
+<gem-text class='unconfirmedHeading'
+      [value] = 'getUnconfirmedHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getUnconfirmedHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getUnconfirmedHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getUnconfirmedHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let pendingSchedule of getIt5IterableForAngular__ChangeDetection(); index as cIt5'>
+  
+  
+    
+<gem-row class='unconfirmedRow'
+      [colGap] = 'getUnconfirmedRowColGapForAngular__ChangeDetection(
+        pendingSchedule)'
+      [height] = 'getUnconfirmedRowHeightForAngular__ChangeDetection(
+        pendingSchedule)'
+      [components] = '[unconfirmedEntryTpl, unconfirmedEditTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #unconfirmedEntryTpl>
+    
+    
+<gem-text class='unconfirmedEntry'
+      [value] = 'getUnconfirmedEntryValueForAngular__ChangeDetection(
+        pendingSchedule)'
+      [width] = 'getUnconfirmedEntryWidthForAngular__ChangeDetection(
+        pendingSchedule)'
+      [height] = 'getUnconfirmedEntryHeightForAngular__ChangeDetection(
+        pendingSchedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedEditTpl>
+    
+    
+<gem-button class='unconfirmedEdit'
+      [label] = 'getUnconfirmedEditLabelForAngular__ChangeDetection(
+        pendingSchedule)'
+      [margin] = 'getUnconfirmedEditMarginForAngular__ChangeDetection(
+        pendingSchedule)'
+      (leftClick) = 'unconfirmedEditLeftClick.bind(this)($event, pendingSchedule)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedListTpl>
+    
+    
+<gem-column class='unconfirmedList'
+      [rowGap] = 'getUnconfirmedListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getUnconfirmedListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sideColumnTpl>
+    
+    
+<gem-column class='sideColumn'
+      [width] = 'getSideColumnWidthForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSideColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSideColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[confirmedHeadingTpl, confirmedListTpl, unconfirmedHeadingTpl, unconfirmedListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #scheduleMainTpl>
+    
+    
+<gem-row class='scheduleMain'
+      [colGap] = 'getScheduleMainColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getScheduleMainRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getScheduleMainWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getScheduleMainHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[calendarColumnTpl, sideColumnTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it6Tpl>
+    
+  
+  <ng-container *ngFor='let chosenSchedule of getIt6IterableForAngular__ChangeDetection(); index as cIt6'>
+  
+  
+    
+<schedule-details class='shownDetails'
+      [schedule] = 'getShownDetailsScheduleForAngular__ChangeDetection(
+        chosenSchedule)'
+>
+</schedule-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #shownScheduleAreaTpl>
+    
+    
+<gem-column class='shownScheduleArea'
+      [height] = 'getShownScheduleAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it6Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #editDescriptionInputTpl>
+    
+    
+<gem-text-input class='editDescriptionInput'
+      [labelText] = 'getEditDescriptionInputLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditDescriptionInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditDescriptionInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #editMachineInputTpl>
+    
+    
+<gem-dropdown-input class='editMachineInput'
+      [labelText] = 'getEditMachineInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditMachineInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getEditMachineInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditMachineInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditMachineInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #editDateInputTpl>
+    
+    
+<gem-text-input class='editDateInput'
+      [labelText] = 'getEditDateInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getEditDateInputInputTypeForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditDateInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditDateInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditDateInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #editTimeInputTpl>
+    
+    
+<gem-text-input class='editTimeInput'
+      [labelText] = 'getEditTimeInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getEditTimeInputInputTypeForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditTimeInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditTimeInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditTimeInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #editMachineRowTpl>
+    
+    
+<gem-row class='editMachineRow'
+      [colGap] = 'getEditMachineRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getEditMachineRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getEditMachineRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEditMachineRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[editMachineInputTpl, editDateInputTpl, editTimeInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #editDurationInputTpl>
+    
+    
+<gem-text-input class='editDurationInput'
+      [labelText] = 'getEditDurationInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditDurationInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditDurationInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditDurationInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #editDurationUnitInputTpl>
+    
+    
+<gem-dropdown-input class='editDurationUnitInput'
+      [labelText] = 'getEditDurationUnitInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditDurationUnitInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getEditDurationUnitInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditDurationUnitInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditDurationUnitInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #editEveryInputTpl>
+    
+    
+<gem-text-input class='editEveryInput'
+      [labelText] = 'getEditEveryInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditEveryInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditEveryInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditEveryInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #editRepeatUnitInputTpl>
+    
+    
+<gem-dropdown-input class='editRepeatUnitInput'
+      [labelText] = 'getEditRepeatUnitInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getEditRepeatUnitInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getEditRepeatUnitInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getEditRepeatUnitInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setEditRepeatUnitInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #editLengthRowTpl>
+    
+    
+<gem-row class='editLengthRow'
+      [colGap] = 'getEditLengthRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getEditLengthRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getEditLengthRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEditLengthRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[editDurationInputTpl, editDurationUnitInputTpl, editEveryInputTpl, editRepeatUnitInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #editApplyInputTpl>
+    
+    
+<gem-check-box-input class='editApplyInput'
+      [labelText] = 'getEditApplyInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getEditApplyInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setEditApplyInputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #peakHeadingTpl>
+    
+    
+<gem-text class='peakHeading'
+      [value] = 'getPeakHeadingValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPeakHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPeakHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #peakStartInputTpl>
+    
+    
+<gem-text-input class='peakStartInput'
+      [labelText] = 'getPeakStartInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakStartInputInputTypeForAngular__ChangeDetection(
+        )'
+      [width] = 'getPeakStartInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakStartInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakStartInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #peakEndInputTpl>
+    
+    
+<gem-text-input class='peakEndInput'
+      [labelText] = 'getPeakEndInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakEndInputInputTypeForAngular__ChangeDetection(
+        )'
+      [width] = 'getPeakEndInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakEndInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakEndInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #peakRowTpl>
+    
+    
+<gem-row class='peakRow'
+      [colGap] = 'getPeakRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPeakRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getPeakRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPeakRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[peakStartInputTpl, peakEndInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #profileChartTpl>
+    
+    
+<gem-line-chart class='profileChart'
+      [data] = 'getProfileChartDataForAngular__ChangeDetection(
+        )'
+      [enableBackgroundColor] = 'getProfileChartEnableBackgroundColorForAngular__ChangeDetection(
+        )'
+      [maxValue] = 'getProfileChartMaxValueForAngular__ChangeDetection(
+        )'
+      [minValue] = 'getProfileChartMinValueForAngular__ChangeDetection(
+        )'
+>
+</gem-line-chart>
+
+
+
+  </ng-template>
+  <ng-template #suggestionNoteTpl>
+    
+    
+<gem-text class='suggestionNote'
+      [value] = 'getSuggestionNoteValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getSuggestionNoteHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it8Tpl>
+    
+  
+  <ng-container *ngFor='let suggestion of getIt8IterableForAngular__ChangeDetection(); index as cIt8'>
+  
+  
+    
+<gem-button class='suggestionButton'
+      [label] = 'getSuggestionButtonLabelForAngular__ChangeDetection(
+        suggestion)'
+      (leftClick) = 'suggestionButtonLeftClick.bind(this)($event, suggestion)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #suggestionListTpl>
+    
+    
+<gem-row class='suggestionList'
+      [colGap] = 'getSuggestionListColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSuggestionListRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSuggestionListWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSuggestionListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it8Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #saveButtonTpl>
+    
+    
+<gem-button class='saveButton'
+      [label] = 'getSaveButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'saveButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #cancelEditButtonTpl>
+    
+    
+<gem-button class='cancelEditButton'
+      [label] = 'getCancelEditButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'cancelEditButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #editActionsTpl>
+    
+    
+<gem-row class='editActions'
+      [colGap] = 'getEditActionsColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEditActionsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[saveButtonTpl, cancelEditButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #editButtonTpl>
+    
+    
+<gem-button class='editButton'
+      [label] = 'getEditButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'editButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #deleteButtonTpl>
+    
+    
+<gem-button class='deleteButton'
+      [label] = 'getDeleteButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'deleteButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #closeDetailsButtonTpl>
+    
+    
+<gem-button class='closeDetailsButton'
+      [label] = 'getCloseDetailsButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeDetailsButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard7Tpl>
+    
+  
+<ng-template [ngIf]='getGuard7ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard7Else'
+>
+  
+  
+    
+<gem-column class='editForm'
+      [rowGap] = 'getEditFormRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEditFormHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[editDescriptionInputTpl, editMachineRowTpl, editLengthRowTpl, editApplyInputTpl, peakHeadingTpl, peakRowTpl, profileChartTpl, suggestionNoteTpl, suggestionListTpl, editActionsTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard7Else>
+    
+  
+    
+<gem-row class='viewActions'
+      [colGap] = 'getViewActionsColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getViewActionsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[editButtonTpl, deleteButtonTpl, closeDetailsButtonTpl, ]'
+>
+</gem-row>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #modeAreaTpl>
+    
+    
+<gem-column class='modeArea'
+      [rowGap] = 'getModeAreaRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getModeAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it9Tpl>
+    
+  
+  <ng-container *ngFor='let editProblemLine of getIt9IterableForAngular__ChangeDetection(); index as cIt9'>
+  
+  
+    
+<gem-text class='editProblemText'
+      [value] = 'getEditProblemTextValueForAngular__ChangeDetection(
+        editProblemLine)'
+      [height] = 'getEditProblemTextHeightForAngular__ChangeDetection(
+        editProblemLine)'
+      [weight] = 'getEditProblemTextWeightForAngular__ChangeDetection(
+        editProblemLine)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #editProblemListTpl>
+    
+    
+<gem-column class='editProblemList'
+      [rowGap] = 'getEditProblemListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEditProblemListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it9Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #panelBodyTpl>
+    
+    
+<gem-column class='panelBody'
+      [rowGap] = 'getPanelBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPanelBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[modeAreaTpl, editProblemListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #schedulePanelTpl>
+    
+    
+<gem-column class='schedulePanel'
+      [rowGap] = 'getSchedulePanelRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSchedulePanelHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[shownScheduleAreaTpl, panelBodyTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'schedulePanelTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

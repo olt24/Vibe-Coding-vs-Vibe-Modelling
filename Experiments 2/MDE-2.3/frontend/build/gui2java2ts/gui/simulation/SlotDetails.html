@@ -1,0 +1,108 @@
+
+  
+  
+    
+<gem-column class='slotBox'
+      [height] = 'getSlotBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSlotBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[slotHeadTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #slotNameTpl>
+    
+    
+<gem-text class='slotName'
+      [value] = 'getSlotNameValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #slotCountTpl>
+    
+    
+<gem-text class='slotCount'
+      [value] = 'getSlotCountValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #slotStateTpl>
+    
+    
+<gem-text class='slotState'
+      [value] = 'getSlotStateValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #logButtonTpl>
+    
+    
+<gem-button class='logButton'
+      [label] = 'getLogButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'logButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #slotHeadTpl>
+    
+    
+<gem-row class='slotHead'
+      [height] = 'getSlotHeadHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSlotHeadWrapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getSlotHeadVAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getSlotHeadColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[slotNameTpl, slotCountTpl, slotStateTpl, logButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='logText'
+      [value] = 'getLogTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

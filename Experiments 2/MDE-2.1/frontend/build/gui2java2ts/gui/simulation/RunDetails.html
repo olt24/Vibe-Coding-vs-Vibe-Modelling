@@ -1,0 +1,327 @@
+
+  
+  
+    
+<gem-column class='detailsBody'
+      [rowGap] = 'getDetailsBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[detailsIdTpl, detailsModeTpl, detailsSummaryTpl, stopAreaTpl, restartAreaTpl, exportAreaTpl, slotListTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #detailsIdTpl>
+    
+    
+<gem-text class='detailsId'
+      [value] = 'getDetailsIdValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getDetailsIdSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDetailsIdWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsIdHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailsModeTpl>
+    
+    
+<gem-text class='detailsMode'
+      [value] = 'getDetailsModeValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsModeHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailsSummaryTpl>
+    
+    
+<gem-text class='detailsSummary'
+      [value] = 'getDetailsSummaryValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDetailsSummaryWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsSummaryHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-button class='stopButton'
+      [label] = 'getStopButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'stopButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #stopAreaTpl>
+    
+    
+<gem-column class='stopArea'
+      [height] = 'getStopAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-button class='restartButton'
+      [label] = 'getRestartButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'restartButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #restartAreaTpl>
+    
+    
+<gem-column class='restartArea'
+      [height] = 'getRestartAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #exportButtonTpl>
+    
+    
+<file-download-button class='exportButton'
+      [fileName] = 'getExportButtonFileNameForAngular__ChangeDetection(
+        )'
+      [content] = 'getExportButtonContentForAngular__ChangeDetection(
+        )'
+      [contentType] = 'getExportButtonContentTypeForAngular__ChangeDetection(
+        )'
+      [label] = 'getExportButtonLabelForAngular__ChangeDetection(
+        )'
+>
+</file-download-button>
+
+
+
+  </ng-template>
+  <ng-template #exportAreaTpl>
+    
+    
+<gem-column class='exportArea'
+      [height] = 'getExportAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[exportButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let slot of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-column class='slotBlock'
+      [rowGap] = 'getSlotBlockRowGapForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getSlotBlockHeightForAngular__ChangeDetection(
+        slot)'
+      [components] = '[slotHeaderTpl, logAreaTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #slotKeyTextTpl>
+    
+    
+<gem-text class='slotKeyText'
+      [value] = 'getSlotKeyTextValueForAngular__ChangeDetection(
+        slot)'
+      [weight] = 'getSlotKeyTextWeightForAngular__ChangeDetection(
+        slot)'
+      [width] = 'getSlotKeyTextWidthForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getSlotKeyTextHeightForAngular__ChangeDetection(
+        slot)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #slotProcessedTextTpl>
+    
+    
+<gem-text class='slotProcessedText'
+      [value] = 'getSlotProcessedTextValueForAngular__ChangeDetection(
+        slot)'
+      [width] = 'getSlotProcessedTextWidthForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getSlotProcessedTextHeightForAngular__ChangeDetection(
+        slot)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #slotStateTextTpl>
+    
+    
+<gem-text class='slotStateText'
+      [value] = 'getSlotStateTextValueForAngular__ChangeDetection(
+        slot)'
+      [width] = 'getSlotStateTextWidthForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getSlotStateTextHeightForAngular__ChangeDetection(
+        slot)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #logToggleTpl>
+    
+    
+<gem-button class='logToggle'
+      [label] = 'getLogToggleLabelForAngular__ChangeDetection(
+        slot)'
+      (leftClick) = 'logToggleLeftClick.bind(this)($event, slot)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #slotHeaderTpl>
+    
+    
+<gem-row class='slotHeader'
+      [colGap] = 'getSlotHeaderColGapForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getSlotHeaderHeightForAngular__ChangeDetection(
+        slot)'
+      [components] = '[slotKeyTextTpl, slotProcessedTextTpl, slotStateTextTpl, logToggleTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection( slot)'
+             
+>
+  
+  
+    
+<gem-text class='logText'
+      [value] = 'getLogTextValueForAngular__ChangeDetection(
+        slot)'
+      [height] = 'getLogTextHeightForAngular__ChangeDetection(
+        slot)'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #logAreaTpl>
+    
+    
+<gem-column class='logArea'
+      [height] = 'getLogAreaHeightForAngular__ChangeDetection(
+        slot)'
+      [components] = '[guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #slotListTpl>
+    
+    
+<gem-column class='slotList'
+      [rowGap] = 'getSlotListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

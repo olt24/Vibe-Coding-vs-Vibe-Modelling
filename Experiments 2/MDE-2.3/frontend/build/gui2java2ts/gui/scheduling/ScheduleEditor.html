@@ -1,0 +1,333 @@
+
+  
+  
+    
+<gem-column class='editorBox'
+      [height] = 'getEditorBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getEditorBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[editorTitleTpl, descriptionEditTpl, machineEditTpl, startRowTpl, durationRowTpl, intervalRowTpl, slotAdvisorTpl, applyEditTpl, guard0Tpl, editorActionsTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #editorTitleTpl>
+    
+    
+<gem-text class='editorTitle'
+      [value] = 'getEditorTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #descriptionEditTpl>
+    
+    
+<gem-text-input class='descriptionEdit'
+      [labelText] = 'getDescriptionEditLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDescriptionEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDescriptionEditEntry(
+          $event)'
+      [width] = 'getDescriptionEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #machineEditTpl>
+    
+    
+<gem-dropdown-input class='machineEdit'
+      [labelText] = 'getMachineEditLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getMachineEditOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMachineEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMachineEditEntry(
+          $event)'
+      [width] = 'getMachineEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #dateEditTpl>
+    
+    
+<gem-text-input class='dateEdit'
+      [labelText] = 'getDateEditLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getDateEditInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDateEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDateEditEntry(
+          $event)'
+      [width] = 'getDateEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #timeEditTpl>
+    
+    
+<gem-text-input class='timeEdit'
+      [labelText] = 'getTimeEditLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getTimeEditInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getTimeEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setTimeEditEntry(
+          $event)'
+      [width] = 'getTimeEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #startRowTpl>
+    
+    
+<gem-row class='startRow'
+      [height] = 'getStartRowHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getStartRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[dateEditTpl, timeEditTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #durationEditTpl>
+    
+    
+<gem-text-input class='durationEdit'
+      [labelText] = 'getDurationEditLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getDurationEditInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationEditEntry(
+          $event)'
+      [width] = 'getDurationEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #durationUnitEditTpl>
+    
+    
+<gem-dropdown-input class='durationUnitEdit'
+      [labelText] = 'getDurationUnitEditLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getDurationUnitEditOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationUnitEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationUnitEditEntry(
+          $event)'
+      [width] = 'getDurationUnitEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #durationRowTpl>
+    
+    
+<gem-row class='durationRow'
+      [height] = 'getDurationRowHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getDurationRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[durationEditTpl, durationUnitEditTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #intervalEditTpl>
+    
+    
+<gem-text-input class='intervalEdit'
+      [labelText] = 'getIntervalEditLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getIntervalEditInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getIntervalEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setIntervalEditEntry(
+          $event)'
+      [width] = 'getIntervalEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #intervalUnitEditTpl>
+    
+    
+<gem-dropdown-input class='intervalUnitEdit'
+      [labelText] = 'getIntervalUnitEditLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getIntervalUnitEditOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getIntervalUnitEditEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setIntervalUnitEditEntry(
+          $event)'
+      [width] = 'getIntervalUnitEditWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #intervalRowTpl>
+    
+    
+<gem-row class='intervalRow'
+      [height] = 'getIntervalRowHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getIntervalRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[intervalEditTpl, intervalUnitEditTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #slotAdvisorTpl>
+    
+    
+<slot-advisor class='slotAdvisor'
+      [duration] = 'getSlotAdvisorDurationForAngular__ChangeDetection(
+        )'
+        (durationChange) = 'setSlotAdvisorDuration(
+          $event)'
+      [durationUnit] = 'getSlotAdvisorDurationUnitForAngular__ChangeDetection(
+        )'
+        (durationUnitChange) = 'setSlotAdvisorDurationUnit(
+          $event)'
+      (picked) = 'slotAdvisorPicked.bind(this)($event)'
+>
+</slot-advisor>
+
+
+
+  </ng-template>
+  <ng-template #applyEditTpl>
+    
+    
+<gem-check-box-input class='applyEdit'
+      [id] = 'getApplyEditIdForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getApplyEditLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getApplyEditCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setApplyEditChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='editorError'
+      [value] = 'getEditorErrorValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #saveButtonTpl>
+    
+    
+<gem-button class='saveButton'
+      [label] = 'getSaveButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'saveButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #cancelButtonTpl>
+    
+    
+<gem-button class='cancelButton'
+      [label] = 'getCancelButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'cancelButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #editorActionsTpl>
+    
+    
+<gem-row class='editorActions'
+      [height] = 'getEditorActionsHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getEditorActionsColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[saveButtonTpl, cancelButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

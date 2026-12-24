@@ -1,0 +1,243 @@
+
+  
+  
+    
+<gem-column class='advisorBox'
+      [height] = 'getAdvisorBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getAdvisorBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[advisorTitleTpl, windowRowTpl, guard0Tpl, guard1Tpl, guard2Tpl, guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #advisorTitleTpl>
+    
+    
+<gem-text class='advisorTitle'
+      [value] = 'getAdvisorTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #peakStartInputTpl>
+    
+    
+<gem-text-input class='peakStartInput'
+      [labelText] = 'getPeakStartInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakStartInputInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakStartInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakStartInputEntry(
+          $event)'
+      [width] = 'getPeakStartInputWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #peakEndInputTpl>
+    
+    
+<gem-text-input class='peakEndInput'
+      [labelText] = 'getPeakEndInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakEndInputInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakEndInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakEndInputEntry(
+          $event)'
+      [width] = 'getPeakEndInputWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #windowRowTpl>
+    
+    
+<gem-row class='windowRow'
+      [height] = 'getWindowRowHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getWindowRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[peakStartInputTpl, peakEndInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='windowHint'
+      [value] = 'getWindowHintValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-line-chart class='profileChart'
+      [data] = 'getProfileChartDataForAngular__ChangeDetection(
+        )'
+      [minValue] = 'getProfileChartMinValueForAngular__ChangeDetection(
+        )'
+      [maxValue] = 'getProfileChartMaxValueForAngular__ChangeDetection(
+        )'
+>
+</gem-line-chart>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #bestTextTpl>
+    
+    
+<gem-text class='bestText'
+      [value] = 'getBestTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bestButtonTpl>
+    
+    
+<gem-button class='bestButton'
+      [label] = 'getBestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'bestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-row class='bestRow'
+      [height] = 'getBestRowHeightForAngular__ChangeDetection(
+        )'
+      [hAlign] = 'getBestRowHAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getBestRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[bestTextTpl, bestButtonTpl, ]'
+>
+</gem-row>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #alternativeTextTpl>
+    
+    
+<gem-text class='alternativeText'
+      [value] = 'getAlternativeTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #alternativeButtonTpl>
+    
+    
+<gem-button class='alternativeButton'
+      [label] = 'getAlternativeButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'alternativeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-row class='alternativeRow'
+      [height] = 'getAlternativeRowHeightForAngular__ChangeDetection(
+        )'
+      [hAlign] = 'getAlternativeRowHAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getAlternativeRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[alternativeTextTpl, alternativeButtonTpl, ]'
+>
+</gem-row>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

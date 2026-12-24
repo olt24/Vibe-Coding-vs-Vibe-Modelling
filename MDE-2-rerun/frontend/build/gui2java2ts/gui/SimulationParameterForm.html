@@ -1,0 +1,347 @@
+
+  
+  
+    
+<gem-column class='parameters'
+      [rowGap] = 'getParametersRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getParametersHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[durationTitleTpl, durationRowTpl, runRowTpl, multiplierTitleTpl, multiplierRowTpl, resultRowTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #durationTitleTpl>
+    
+    
+<gem-text class='durationTitle'
+      [value] = 'getDurationTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #daysFieldTpl>
+    
+    
+<run-parameter-field class='daysField'
+      [label] = 'getDaysFieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getDaysFieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDaysFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDaysFieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #hoursFieldTpl>
+    
+    
+<run-parameter-field class='hoursField'
+      [label] = 'getHoursFieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getHoursFieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getHoursFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setHoursFieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #minutesFieldTpl>
+    
+    
+<run-parameter-field class='minutesField'
+      [label] = 'getMinutesFieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getMinutesFieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMinutesFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMinutesFieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #durationRowTpl>
+    
+    
+<gem-row class='durationRow'
+      [wrap] = 'getDurationRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getDurationRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDurationRowRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[daysFieldTpl, hoursFieldTpl, minutesFieldTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #speedFieldTpl>
+    
+    
+<run-parameter-field class='speedField'
+      [label] = 'getSpeedFieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getSpeedFieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getSpeedFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setSpeedFieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #intervalFieldTpl>
+    
+    
+<run-parameter-field class='intervalField'
+      [label] = 'getIntervalFieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getIntervalFieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getIntervalFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setIntervalFieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #runRowTpl>
+    
+    
+<gem-row class='runRow'
+      [wrap] = 'getRunRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getRunRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getRunRowRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[speedFieldTpl, intervalFieldTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #multiplierTitleTpl>
+    
+    
+<gem-text class='multiplierTitle'
+      [value] = 'getMultiplierTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #sortingLine01FieldTpl>
+    
+    
+<run-parameter-field class='sortingLine01Field'
+      [label] = 'getSortingLine01FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getSortingLine01FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getSortingLine01FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setSortingLine01FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper02FieldTpl>
+    
+    
+<run-parameter-field class='vacuumGripper02Field'
+      [label] = 'getVacuumGripper02FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getVacuumGripper02FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getVacuumGripper02FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setVacuumGripper02FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #conveyorBelt01FieldTpl>
+    
+    
+<run-parameter-field class='conveyorBelt01Field'
+      [label] = 'getConveyorBelt01FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getConveyorBelt01FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getConveyorBelt01FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setConveyorBelt01FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper01FieldTpl>
+    
+    
+<run-parameter-field class='vacuumGripper01Field'
+      [label] = 'getVacuumGripper01FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getVacuumGripper01FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getVacuumGripper01FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setVacuumGripper01FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #multiProcessing01FieldTpl>
+    
+    
+<run-parameter-field class='multiProcessing01Field'
+      [label] = 'getMultiProcessing01FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getMultiProcessing01FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMultiProcessing01FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMultiProcessing01FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #highBay01FieldTpl>
+    
+    
+<run-parameter-field class='highBay01Field'
+      [label] = 'getHighBay01FieldLabelForAngular__ChangeDetection(
+        )'
+      [kind] = 'getHighBay01FieldKindForAngular__ChangeDetection(
+        )'
+      [entry] = 'getHighBay01FieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setHighBay01FieldEntry(
+          $event)'
+>
+</run-parameter-field>
+
+
+
+  </ng-template>
+  <ng-template #multiplierRowTpl>
+    
+    
+<gem-row class='multiplierRow'
+      [wrap] = 'getMultiplierRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getMultiplierRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMultiplierRowRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[sortingLine01FieldTpl, vacuumGripper02FieldTpl, conveyorBelt01FieldTpl, vacuumGripper01FieldTpl, multiProcessing01FieldTpl, highBay01FieldTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #totalDurationTpl>
+    
+    
+<gem-text class='totalDuration'
+      [value] = 'getTotalDurationValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getTotalDurationWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #realDurationTpl>
+    
+    
+<gem-text class='realDuration'
+      [value] = 'getRealDurationValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getRealDurationWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #restoreButtonTpl>
+    
+    
+<gem-button class='restoreButton'
+      [label] = 'getRestoreButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'restoreButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #resultRowTpl>
+    
+    
+<gem-row class='resultRow'
+      [wrap] = 'getResultRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getResultRowColGapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getResultRowVAlignForAngular__ChangeDetection(
+        )'
+      [components] = '[totalDurationTpl, realDurationTpl, restoreButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

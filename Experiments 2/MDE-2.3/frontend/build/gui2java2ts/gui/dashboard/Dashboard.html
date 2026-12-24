@@ -1,0 +1,326 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [heading] = 'getNavContainer0HeadingForAngular__ChangeDetection(
+        )'
+      [content] = '[metricsAreaTpl, stripTitleTpl, stripRowTpl, previewTitleTpl, previewListTpl, overviewLinkTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let s of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<metrics-panel class='metricsPanel2'
+      [stats] = 'getMetricsPanel2StatsForAngular__ChangeDetection(
+        s)'
+>
+</metrics-panel>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #metricsAreaTpl>
+    
+    
+<gem-column class='metricsArea'
+      [height] = 'getMetricsAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #stripTitleTpl>
+    
+    
+<gem-text class='stripTitle'
+      [value] = 'getStripTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+  
+<ng-template [ngIf]='getGuard4ConditionForAngular__ChangeDetection( m)'
+             [ngIfElse]='guard4Else'
+>
+  
+  
+    
+<gem-button class='activeEntry'
+      (leftClick) = 'activeEntryLeftClick.bind(this)($event, m)'
+      [content] = '[activeNameTpl, stateBadge5Tpl, activeMarkTpl, ]'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard4Else>
+    
+  
+    
+<gem-button class='idleEntry'
+      (leftClick) = 'idleEntryLeftClick.bind(this)($event, m)'
+      [content] = '[idleNameTpl, stateBadge6Tpl, ]'
+>
+</gem-button>
+
+
+
+
+  </ng-template>
+
+
+
+  <ng-template #activeNameTpl>
+    
+    
+<gem-text class='activeName'
+      [value] = 'getActiveNameValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge5Tpl>
+    
+    
+<state-badge class='stateBadge5'
+      [state] = 'getStateBadge5StateForAngular__ChangeDetection(
+        m)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #activeMarkTpl>
+    
+    
+<gem-text class='activeMark'
+      [value] = 'getActiveMarkValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #idleNameTpl>
+    
+    
+<gem-text class='idleName'
+      [value] = 'getIdleNameValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge6Tpl>
+    
+    
+<state-badge class='stateBadge6'
+      [state] = 'getStateBadge6StateForAngular__ChangeDetection(
+        m)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #stripRowTpl>
+    
+    
+<gem-row class='stripRow'
+      [height] = 'getStripRowHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getStripRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getStripRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getStripRowRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #previewTitleTpl>
+    
+    
+<gem-text class='previewTitle'
+      [value] = 'getPreviewTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it7Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt7IterableForAngular__ChangeDetection(); index as cIt7'>
+  
+  
+    
+<gem-row class='previewRow'
+      [height] = 'getPreviewRowHeightForAngular__ChangeDetection(
+        m)'
+      [colGap] = 'getPreviewRowColGapForAngular__ChangeDetection(
+        m)'
+      [vAlign] = 'getPreviewRowVAlignForAngular__ChangeDetection(
+        m)'
+      [components] = '[previewNameTpl, stateBadge8Tpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #previewNameTpl>
+    
+    
+<gem-text class='previewName'
+      [value] = 'getPreviewNameValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge8Tpl>
+    
+    
+<state-badge class='stateBadge8'
+      [state] = 'getStateBadge8StateForAngular__ChangeDetection(
+        m)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #previewListTpl>
+    
+    
+<gem-column class='previewList'
+      [height] = 'getPreviewListHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPreviewListRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #overviewLinkTpl>
+    
+    
+<gem-nav-item class='overviewLink'
+      [title] = 'getOverviewLinkTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getOverviewLinkTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #it9Tpl>
+    
+  
+  <ng-container *ngFor='let selected of getIt9IterableForAngular__ChangeDetection(); index as cIt9'>
+  
+  
+    
+<machine-details class='machineDetails10'
+      [machine] = 'getMachineDetails10MachineForAngular__ChangeDetection(
+        selected)'
+>
+</machine-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dialogBodyTpl>
+    
+    
+<gem-column class='dialogBody'
+      [height] = 'getDialogBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it9Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'dialogBodyTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

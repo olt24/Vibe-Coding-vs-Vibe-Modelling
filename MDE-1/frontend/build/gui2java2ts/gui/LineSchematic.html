@@ -1,0 +1,362 @@
+
+  
+  
+    
+<gem-row class='lineLayout'
+      [height] = 'getLineLayoutHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[schematicTpl, legendColumnTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let machine of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection( machine)'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='boxRunning'
+      [width] = 'getBoxRunningWidthForAngular__ChangeDetection(
+        machine)'
+      [height] = 'getBoxRunningHeightForAngular__ChangeDetection(
+        machine)'
+      [components] = '[nameRunningTpl, markerRedRunningTpl, markerBlueRunningTpl, markerWhiteRunningTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection( machine)'
+             [ngIfElse]='guard2Else'
+>
+  
+  
+    
+<gem-column class='boxOverheated'
+      [width] = 'getBoxOverheatedWidthForAngular__ChangeDetection(
+        machine)'
+      [height] = 'getBoxOverheatedHeightForAngular__ChangeDetection(
+        machine)'
+      [components] = '[nameOverheatedTpl, markerRedOverheatedTpl, markerBlueOverheatedTpl, markerWhiteOverheatedTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard2Else>
+    
+  
+    
+<gem-column class='boxIdle'
+      [width] = 'getBoxIdleWidthForAngular__ChangeDetection(
+        machine)'
+      [height] = 'getBoxIdleHeightForAngular__ChangeDetection(
+        machine)'
+      [components] = '[nameIdleTpl, markerRedIdleTpl, markerBlueIdleTpl, markerWhiteIdleTpl, ]'
+>
+</gem-column>
+
+
+
+
+  </ng-template>
+
+
+
+
+  </ng-template>
+
+
+
+  
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection( machine)'
+             
+>
+  
+  
+    
+<gem-text class='arrow'
+      [width] = 'getArrowWidthForAngular__ChangeDetection(
+        machine)'
+      [value] = 'getArrowValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  <ng-template #nameRunningTpl>
+    
+    
+<gem-text class='nameRunning'
+      [value] = 'getNameRunningValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerRedRunningTpl>
+    
+    
+<gem-text class='markerRedRunning'
+      [value] = 'getMarkerRedRunningValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerBlueRunningTpl>
+    
+    
+<gem-text class='markerBlueRunning'
+      [value] = 'getMarkerBlueRunningValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerWhiteRunningTpl>
+    
+    
+<gem-text class='markerWhiteRunning'
+      [value] = 'getMarkerWhiteRunningValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #nameOverheatedTpl>
+    
+    
+<gem-text class='nameOverheated'
+      [value] = 'getNameOverheatedValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerRedOverheatedTpl>
+    
+    
+<gem-text class='markerRedOverheated'
+      [value] = 'getMarkerRedOverheatedValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerBlueOverheatedTpl>
+    
+    
+<gem-text class='markerBlueOverheated'
+      [value] = 'getMarkerBlueOverheatedValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerWhiteOverheatedTpl>
+    
+    
+<gem-text class='markerWhiteOverheated'
+      [value] = 'getMarkerWhiteOverheatedValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #nameIdleTpl>
+    
+    
+<gem-text class='nameIdle'
+      [value] = 'getNameIdleValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerRedIdleTpl>
+    
+    
+<gem-text class='markerRedIdle'
+      [value] = 'getMarkerRedIdleValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerBlueIdleTpl>
+    
+    
+<gem-text class='markerBlueIdle'
+      [value] = 'getMarkerBlueIdleValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #markerWhiteIdleTpl>
+    
+    
+<gem-text class='markerWhiteIdle'
+      [value] = 'getMarkerWhiteIdleValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #boxRowTpl>
+    
+    
+<gem-row class='boxRow'
+      [height] = 'getBoxRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #linkTextTpl>
+    
+    
+<gem-text class='linkText'
+      [value] = 'getLinkTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #linkRowTpl>
+    
+    
+<gem-row class='linkRow'
+      [height] = 'getLinkRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[linkTextTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #schematicTpl>
+    
+    
+<gem-column class='schematic'
+      [height] = 'getSchematicHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[boxRowTpl, linkRowTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let entry of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-text class='legendEntry'
+      [value] = 'getLegendEntryValueForAngular__ChangeDetection(
+        entry)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #legendListTpl>
+    
+    
+<gem-column class='legendList'
+      [height] = 'getLegendListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #legendColumnTpl>
+    
+    
+<gem-column class='legendColumn'
+      [height] = 'getLegendColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[legendListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

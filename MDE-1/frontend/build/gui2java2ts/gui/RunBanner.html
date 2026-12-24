@@ -1,0 +1,216 @@
+
+  
+  
+    
+<gem-column class='runBanner'
+      [height] = 'getRunBannerHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[bannerActiveTpl, bannerEndedTpl, offerOverlayTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='activeText'
+      [value] = 'getActiveTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  
+    
+<run-progress-block class='activeProgress'
+      [simulationService] = 'getActiveProgressSimulationServiceForAngular__ChangeDetection(
+        )'
+      [barHeight] = 'getActiveProgressBarHeightForAngular__ChangeDetection(
+        )'
+      [barWidth] = 'getActiveProgressBarWidthForAngular__ChangeDetection(
+        )'
+>
+</run-progress-block>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #bannerActiveTpl>
+    
+    
+<gem-column class='bannerActive'
+      [height] = 'getBannerActiveHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='endedText'
+      [value] = 'getEndedTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  
+    
+<gem-button class='openResults'
+      [label] = 'getOpenResultsLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'openResultsLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #bannerEndedTpl>
+    
+    
+<gem-column class='bannerEnded'
+      [height] = 'getBannerEndedHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #offerTitleTpl>
+    
+    
+<gem-text class='offerTitle'
+      [value] = 'getOfferTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #offerTextTpl>
+    
+    
+<gem-text class='offerText'
+      [value] = 'getOfferTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #offerOpenResultsTpl>
+    
+    
+<gem-button class='offerOpenResults'
+      [label] = 'getOfferOpenResultsLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'offerOpenResultsLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #offerCloseTpl>
+    
+    
+<gem-button class='offerClose'
+      [label] = 'getOfferCloseLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'offerCloseLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #offerButtonsTpl>
+    
+    
+<gem-row class='offerButtons'
+      [height] = 'getOfferButtonsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[offerOpenResultsTpl, offerCloseTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='offerCard'
+      [width] = 'getOfferCardWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getOfferCardHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[offerTitleTpl, offerTextTpl, offerButtonsTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #offerOverlayTpl>
+    
+    
+<gem-column class='offerOverlay'
+      [height] = 'getOfferOverlayHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

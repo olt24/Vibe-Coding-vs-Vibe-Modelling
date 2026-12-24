@@ -1,0 +1,203 @@
+
+  
+  
+    
+<gem-column class='entry'
+      [height] = 'getEntryHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, detailsDialogTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #rowNameTpl>
+    
+    
+<gem-text class='rowName'
+      [value] = 'getRowNameValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getRowNameWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getRowNameHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowStateTpl>
+    
+    
+<state-badge class='rowState'
+      [state] = 'getRowStateStateForAngular__ChangeDetection(
+        )'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #rowContentTpl>
+    
+    
+<gem-row class='rowContent'
+      [hAlign] = 'getRowContentHAlignForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getRowContentVAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getRowContentColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getRowContentHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[rowNameTpl, rowStateTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #cardNameTpl>
+    
+    
+<gem-text class='cardName'
+      [value] = 'getCardNameValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getCardNameWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getCardNameHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cardStateTpl>
+    
+    
+<state-badge class='cardState'
+      [state] = 'getCardStateStateForAngular__ChangeDetection(
+        )'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #cardContentTpl>
+    
+    
+<gem-column class='cardContent'
+      [hAlign] = 'getCardContentHAlignForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getCardContentRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCardContentHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[cardNameTpl, cardStateTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<gem-button class='rowEntry'
+      [width] = 'getRowEntryWidthForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'rowEntryLeftClick.bind(this)($event)'
+      [content] = '[rowContentTpl, ]'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-button class='cardEntry'
+      [width] = 'getCardEntryWidthForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'cardEntryLeftClick.bind(this)($event)'
+      [content] = '[cardContentTpl, ]'
+>
+</gem-button>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #dialogDetailsTpl>
+    
+    
+<machine-details class='dialogDetails'
+      [machine] = 'getDialogDetailsMachineForAngular__ChangeDetection(
+        )'
+>
+</machine-details>
+
+
+
+  </ng-template>
+  <ng-template #closeButtonTpl>
+    
+    
+<gem-button class='closeButton'
+      [label] = 'getCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #dialogBodyTpl>
+    
+    
+<gem-column class='dialogBody'
+      [rowGap] = 'getDialogBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDialogBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[dialogDetailsTpl, closeButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'dialogBodyTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

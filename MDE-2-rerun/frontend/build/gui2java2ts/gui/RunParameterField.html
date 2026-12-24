@@ -1,0 +1,56 @@
+
+  
+  
+    
+<gem-column class='field'
+      [width] = 'getFieldWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getFieldHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[fieldInputTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #fieldInputTpl>
+    
+    
+<gem-text-input class='fieldInput'
+      [labelText] = 'getFieldInputLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getFieldInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setFieldInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='fieldError'
+      [value] = 'getFieldErrorValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

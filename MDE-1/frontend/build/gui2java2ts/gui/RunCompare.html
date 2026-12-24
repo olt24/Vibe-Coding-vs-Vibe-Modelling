@@ -1,0 +1,181 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[gemColumn1Tpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #compareTitleTpl>
+    
+    
+<gem-text class='compareTitle'
+      [value] = 'getCompareTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noRuns'
+      [value] = 'getNoRunsValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #emptyHintTpl>
+    
+    
+<gem-column class='emptyHint'
+      [height] = 'getEmptyHintHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-text class='labelLine'
+      [value] = 'getLabelLineValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #labelColumnTpl>
+    
+    
+<gem-column class='labelColumn'
+      [width] = 'getLabelColumnWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getLabelColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let run of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-column class='runColumn'
+      [width] = 'getRunColumnWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getRunColumnHeightForAngular__ChangeDetection(
+        run)'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt5IterableForAngular__ChangeDetection(run); index as cIt5'>
+  
+  
+    
+<gem-text class='compareLine'
+      [value] = 'getCompareLineValueForAngular__ChangeDetection(
+        line,run)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #runsRowTpl>
+    
+    
+<gem-row class='runsRow'
+      [height] = 'getRunsRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #compareRowTpl>
+    
+    
+<gem-row class='compareRow'
+      [height] = 'getCompareRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[labelColumnTpl, runsRowTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn1Tpl>
+    
+    
+<gem-column class='gemColumn1'
+      [components] = '[compareTitleTpl, emptyHintTpl, compareRowTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

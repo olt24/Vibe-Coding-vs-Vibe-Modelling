@@ -1,0 +1,245 @@
+
+  
+  
+    
+<gem-row class='layout'
+      [colGap] = 'getLayoutColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getLayoutHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[navigationTpl, pageColumnTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #homeItemTpl>
+    
+    
+<gem-nav-item class='homeItem'
+      [title] = 'getHomeItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getHomeItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #monitoringHeaderTpl>
+    
+    
+<gem-text class='monitoringHeader'
+      [value] = 'getMonitoringHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #monitoringOverviewItemTpl>
+    
+    
+<gem-nav-item class='monitoringOverviewItem'
+      [title] = 'getMonitoringOverviewItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getMonitoringOverviewItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #machineFlowItemTpl>
+    
+    
+<gem-nav-item class='machineFlowItem'
+      [title] = 'getMachineFlowItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getMachineFlowItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #monitoringSectionTpl>
+    
+    
+<gem-nav-list class='monitoringSection'
+      [height] = 'getMonitoringSectionHeightForAngular__ChangeDetection(
+        )'
+      [header] = 'monitoringHeaderTpl'
+      [components] = '[monitoringOverviewItemTpl, machineFlowItemTpl, ]'
+>
+</gem-nav-list>
+
+
+
+  </ng-template>
+  <ng-template #simulationHeaderTpl>
+    
+    
+<gem-text class='simulationHeader'
+      [value] = 'getSimulationHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #simulationOverviewItemTpl>
+    
+    
+<gem-nav-item class='simulationOverviewItem'
+      [title] = 'getSimulationOverviewItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getSimulationOverviewItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #comparisonItemTpl>
+    
+    
+<gem-nav-item class='comparisonItem'
+      [title] = 'getComparisonItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getComparisonItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #simulationSectionTpl>
+    
+    
+<gem-nav-list class='simulationSection'
+      [height] = 'getSimulationSectionHeightForAngular__ChangeDetection(
+        )'
+      [header] = 'simulationHeaderTpl'
+      [components] = '[simulationOverviewItemTpl, comparisonItemTpl, ]'
+>
+</gem-nav-list>
+
+
+
+  </ng-template>
+  <ng-template #schedulingHeaderTpl>
+    
+    
+<gem-text class='schedulingHeader'
+      [value] = 'getSchedulingHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #schedulingOverviewItemTpl>
+    
+    
+<gem-nav-item class='schedulingOverviewItem'
+      [title] = 'getSchedulingOverviewItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getSchedulingOverviewItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #timePlanningItemTpl>
+    
+    
+<gem-nav-item class='timePlanningItem'
+      [title] = 'getTimePlanningItemTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getTimePlanningItemTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #schedulingSectionTpl>
+    
+    
+<gem-nav-list class='schedulingSection'
+      [height] = 'getSchedulingSectionHeightForAngular__ChangeDetection(
+        )'
+      [header] = 'schedulingHeaderTpl'
+      [components] = '[schedulingOverviewItemTpl, timePlanningItemTpl, ]'
+>
+</gem-nav-list>
+
+
+
+  </ng-template>
+  <ng-template #navigationTpl>
+    
+    
+<gem-nav-list class='navigation'
+      [width] = 'getNavigationWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getNavigationHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[homeItemTpl, monitoringSectionTpl, simulationSectionTpl, schedulingSectionTpl, ]'
+>
+</gem-nav-list>
+
+
+
+  </ng-template>
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #pageContentTpl>
+    
+    
+<gem-column class='pageContent'
+      [height] = 'getPageContentHeightForAngular__ChangeDetection(
+        )'
+      [components] = 'content'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #pageColumnTpl>
+    
+    
+<gem-column class='pageColumn'
+      [height] = 'getPageColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[pageHeadingTpl, pageContentTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

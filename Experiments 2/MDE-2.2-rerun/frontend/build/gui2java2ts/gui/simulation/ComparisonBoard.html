@@ -1,0 +1,227 @@
+
+  
+  
+    
+<gem-column class='boardColumn'
+      [height] = 'getBoardColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[sidesTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #leftInputTpl>
+    
+    
+<gem-dropdown-input class='leftInput'
+      [width] = 'getLeftInputWidthForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getLeftInputLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getLeftInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getLeftInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setLeftInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let leftRun of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<compared-run class='leftValues'
+      [run] = 'getLeftValuesRunForAngular__ChangeDetection(
+        leftRun)'
+>
+</compared-run>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #leftPlaceTpl>
+    
+    
+<gem-column class='leftPlace'
+      [height] = 'getLeftPlaceHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='leftNone'
+      [value] = 'getLeftNoneValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getLeftNoneHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #leftSideTpl>
+    
+    
+<gem-column class='leftSide'
+      [width] = 'getLeftSideWidthForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getLeftSideRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getLeftSideHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[leftInputTpl, leftPlaceTpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #rightInputTpl>
+    
+    
+<gem-dropdown-input class='rightInput'
+      [width] = 'getRightInputWidthForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getRightInputLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getRightInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRightInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRightInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let rightRun of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<compared-run class='rightValues'
+      [run] = 'getRightValuesRunForAngular__ChangeDetection(
+        rightRun)'
+>
+</compared-run>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #rightPlaceTpl>
+    
+    
+<gem-column class='rightPlace'
+      [height] = 'getRightPlaceHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='rightNone'
+      [value] = 'getRightNoneValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getRightNoneHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #rightSideTpl>
+    
+    
+<gem-column class='rightSide'
+      [width] = 'getRightSideWidthForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getRightSideRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getRightSideHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[rightInputTpl, rightPlaceTpl, guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sidesTpl>
+    
+    
+<gem-row class='sides'
+      [colGap] = 'getSidesColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSidesRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSidesWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSidesHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[leftSideTpl, rightSideTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

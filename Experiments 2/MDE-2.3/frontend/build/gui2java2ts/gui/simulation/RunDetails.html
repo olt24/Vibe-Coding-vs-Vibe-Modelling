@@ -1,0 +1,180 @@
+
+  
+  
+    
+<gem-column class='runDetails'
+      [height] = 'getRunDetailsHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getRunDetailsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[runTitleTpl, runIdTpl, runSummaryTpl, runModeTpl, runActionsTpl, slotListTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #runTitleTpl>
+    
+    
+<gem-text class='runTitle'
+      [value] = 'getRunTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #runIdTpl>
+    
+    
+<gem-text class='runId'
+      [value] = 'getRunIdValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #runSummaryTpl>
+    
+    
+<gem-text class='runSummary'
+      [value] = 'getRunSummaryValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #runModeTpl>
+    
+    
+<gem-text class='runMode'
+      [value] = 'getRunModeValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<gem-button class='stopButton'
+      [label] = 'getStopButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'stopButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-button class='restartButton'
+      [label] = 'getRestartButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'restartButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #fileDownloadButton1Tpl>
+    
+    
+<file-download-button class='fileDownloadButton1'
+      [fileName] = 'getFileDownloadButton1FileNameForAngular__ChangeDetection(
+        )'
+      [content] = 'getFileDownloadButton1ContentForAngular__ChangeDetection(
+        )'
+>
+</file-download-button>
+
+
+
+  </ng-template>
+  <ng-template #closeButtonTpl>
+    
+    
+<gem-button class='closeButton'
+      [label] = 'getCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #runActionsTpl>
+    
+    
+<gem-row class='runActions'
+      [height] = 'getRunActionsHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getRunActionsColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, fileDownloadButton1Tpl, closeButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let slot of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<slot-details class='slotDetails3'
+      [slot] = 'getSlotDetails3SlotForAngular__ChangeDetection(
+        slot)'
+>
+</slot-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #slotListTpl>
+    
+    
+<gem-column class='slotList'
+      [height] = 'getSlotListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

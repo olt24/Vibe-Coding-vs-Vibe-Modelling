@@ -1,0 +1,191 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[titleTpl, hintTextTpl, columnsTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTpl>
+    
+    
+<gem-text class='title'
+      [value] = 'getTitleValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getTitleSizeForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #hintTextTpl>
+    
+    
+<gem-text class='hintText'
+      [value] = 'getHintTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let compared of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-card class='runColumn'
+      [title] = 'getRunColumnTitleForAngular__ChangeDetection(
+        compared)'
+      [width] = 'getRunColumnWidthForAngular__ChangeDetection(
+        compared)'
+      [component] = 'gemColumn2Tpl'
+>
+</gem-card>
+
+
+
+  <ng-template #startTextTpl>
+    
+    
+<gem-text class='startText'
+      [value] = 'getStartTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #durationTextTpl>
+    
+    
+<gem-text class='durationText'
+      [value] = 'getDurationTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #throughputTextTpl>
+    
+    
+<gem-text class='throughputText'
+      [value] = 'getThroughputTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #energyTextTpl>
+    
+    
+<gem-text class='energyText'
+      [value] = 'getEnergyTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #expectedTextTpl>
+    
+    
+<gem-text class='expectedText'
+      [value] = 'getExpectedTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #generatedTextTpl>
+    
+    
+<gem-text class='generatedText'
+      [value] = 'getGeneratedTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #differenceTextTpl>
+    
+    
+<gem-text class='differenceText'
+      [value] = 'getDifferenceTextValueForAngular__ChangeDetection(
+        compared)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #resultsButtonTpl>
+    
+    
+<gem-button class='resultsButton'
+      [label] = 'getResultsButtonLabelForAngular__ChangeDetection(
+        compared)'
+      (leftClick) = 'resultsButtonLeftClick.bind(this)($event, compared)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn2Tpl>
+    
+    
+<gem-column class='gemColumn2'
+      [rowGap] = 'getGemColumn2RowGapForAngular__ChangeDetection(
+        compared)'
+      [components] = '[startTextTpl, durationTextTpl, throughputTextTpl, energyTextTpl, expectedTextTpl, generatedTextTpl, differenceTextTpl, resultsButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #columnsTpl>
+    
+    
+<gem-row class='columns'
+      [height] = 'getColumnsHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getColumnsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getColumnsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getColumnsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

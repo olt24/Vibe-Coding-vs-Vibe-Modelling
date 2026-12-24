@@ -1,0 +1,446 @@
+
+  
+  
+    
+<gem-column class='plannerBody'
+      [rowGap] = 'getPlannerBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPlannerBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[machineChoiceTpl, timelineCardTpl, hoursCardTpl, allCardTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #planMachineInputTpl>
+    
+    
+<gem-dropdown-input class='planMachineInput'
+      [width] = 'getPlanMachineInputWidthForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getPlanMachineInputLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getPlanMachineInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPlanMachineInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPlanMachineInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #machineChoiceTpl>
+    
+    
+<gem-row class='machineChoice'
+      [height] = 'getMachineChoiceHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getMachineChoiceWrapForAngular__ChangeDetection(
+        )'
+      [components] = '[planMachineInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #timelineTitleTpl>
+    
+    
+<gem-text class='timelineTitle'
+      [value] = 'getTimelineTitleValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getTimelineTitleHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #timelineChartTpl>
+    
+    
+<gem-time-series-chart class='timelineChart'
+      [data] = 'getTimelineChartDataForAngular__ChangeDetection(
+        )'
+      [hideLiveDataToggle] = 'getTimelineChartHideLiveDataToggleForAngular__ChangeDetection(
+        )'
+      [height] = 'getTimelineChartHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-time-series-chart>
+
+
+
+  </ng-template>
+  <ng-template #timelineBodyTpl>
+    
+    
+<gem-column class='timelineBody'
+      [rowGap] = 'getTimelineBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getTimelineBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[timelineTitleTpl, timelineChartTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #timelineCardTpl>
+    
+    
+<gem-card class='timelineCard'
+      [title] = 'getTimelineCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'timelineBodyTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #bestHourTextTpl>
+    
+    
+<gem-text class='bestHourText'
+      [value] = 'getBestHourTextValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getBestHourTextWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestHourTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #applyBestButtonTpl>
+    
+    
+<gem-button class='applyBestButton'
+      [label] = 'getApplyBestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'applyBestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #bestRowTpl>
+    
+    
+<gem-row class='bestRow'
+      [colGap] = 'getBestRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getBestRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getBestRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[bestHourTextTpl, applyBestButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #secondHourTextTpl>
+    
+    
+<gem-text class='secondHourText'
+      [value] = 'getSecondHourTextValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getSecondHourTextWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getSecondHourTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #applySecondButtonTpl>
+    
+    
+<gem-button class='applySecondButton'
+      [label] = 'getApplySecondButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'applySecondButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #secondRowTpl>
+    
+    
+<gem-row class='secondRow'
+      [colGap] = 'getSecondRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSecondRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSecondRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSecondRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[secondHourTextTpl, applySecondButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #draftTextTpl>
+    
+    
+<gem-text class='draftText'
+      [value] = 'getDraftTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getDraftTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #draftNoteTpl>
+    
+    
+<gem-text class='draftNote'
+      [value] = 'getDraftNoteValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getDraftNoteHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='draftBox'
+      [rowGap] = 'getDraftBoxRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDraftBoxHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[draftTextTpl, draftNoteTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #hoursBodyTpl>
+    
+    
+<gem-column class='hoursBody'
+      [rowGap] = 'getHoursBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getHoursBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[bestRowTpl, secondRowTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #hoursCardTpl>
+    
+    
+<gem-card class='hoursCard'
+      [title] = 'getHoursCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'hoursBodyTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #descriptionHeaderTpl>
+    
+    
+<gem-text class='descriptionHeader'
+      [value] = 'getDescriptionHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machineHeaderTpl>
+    
+    
+<gem-text class='machineHeader'
+      [value] = 'getMachineHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #startHeaderTpl>
+    
+    
+<gem-text class='startHeader'
+      [value] = 'getStartHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #durationHeaderTpl>
+    
+    
+<gem-text class='durationHeader'
+      [value] = 'getDurationHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #intervalHeaderTpl>
+    
+    
+<gem-text class='intervalHeader'
+      [value] = 'getIntervalHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #confirmedHeaderTpl>
+    
+    
+<gem-text class='confirmedHeader'
+      [value] = 'getConfirmedHeaderValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #planningHeaderTpl>
+    
+    
+<gem-row class='planningHeader'
+      [height] = 'getPlanningHeaderHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[descriptionHeaderTpl, machineHeaderTpl, startHeaderTpl, durationHeaderTpl, intervalHeaderTpl, confirmedHeaderTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let listed of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<planning-schedule class='planningRow'
+      [schedule] = 'getPlanningRowScheduleForAngular__ChangeDetection(
+        listed)'
+>
+</planning-schedule>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noSchedules'
+      [value] = 'getNoSchedulesValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getNoSchedulesHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #planningTableTpl>
+    
+    
+<gem-column class='planningTable'
+      [height] = 'getPlanningTableHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[planningHeaderTpl, it1Tpl, guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #allCardTpl>
+    
+    
+<gem-card class='allCard'
+      [title] = 'getAllCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'planningTableTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+

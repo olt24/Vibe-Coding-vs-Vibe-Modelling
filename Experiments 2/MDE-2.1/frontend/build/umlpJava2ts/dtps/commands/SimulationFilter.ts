@@ -1,0 +1,21 @@
+/* Generated from Java with JSweet 3.2.3-UMLP-SNAPSHOT - http://www.jsweet.org */
+import { IUMLPList } from '@umlp/commonj2ts';
+import { UMLPArrayList } from '@umlp/commonj2ts';
+import { Log } from '@umlp/commonj2ts';
+import { DomainTypeFilter } from '@umlp/commonj2ts';
+import { StringHelper } from '@umlp/commonj2ts';
+
+export class SimulationFilter implements DomainTypeFilter {
+    public test(type: string): boolean {
+        return (type === ("dtps.commands.Simulation_create")) || (type === ("dtps.commands.Simulation_delete"));
+    }
+
+    constructor() {
+    }
+}
+SimulationFilter["__class"] = "dtps.commands.SimulationFilter";
+SimulationFilter["__interfaces"] = ["umlp.backendrte.command.DomainTypeFilter"];
+
+
+
+

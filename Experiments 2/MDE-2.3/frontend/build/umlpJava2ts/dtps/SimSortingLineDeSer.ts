@@ -1,0 +1,135 @@
+/* Generated from Java with JSweet 3.2.3-UMLP-SNAPSHOT - http://www.jsweet.org */
+import { IUMLPList } from '@umlp/commonj2ts';
+import { UMLPArrayList } from '@umlp/commonj2ts';
+import { Log } from '@umlp/commonj2ts';
+import { JsonPrinter } from '@umlp/commonj2ts';
+import { StringHelper } from '@umlp/commonj2ts';
+import { JsonDeSer } from '@umlp/commonj2ts';
+import { Gem } from '@umlp/commonj2ts';
+import { GemBuildable } from '@umlp/commonj2ts';
+import { GemIdentifiable } from '@umlp/commonj2ts';
+import { GemList } from '@umlp/commonj2ts';
+import { NotificationScope } from '@umlp/commonj2ts';
+
+export class SimSortingLineDeSer implements JsonDeSer<SimSortingLine> {
+    serializeName(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("name", obj.getName());
+    }
+
+    deserializeName(json: any): string {
+        return /* getValue *//* getAsJsonString *//* getMember */json["name"];
+    }
+
+    serializeCurrentState(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("currentState", /* Enum.name */SlotState[obj.getCurrentState()]);
+    }
+
+    deserializeCurrentState(json: any): SlotState {
+        return /* Enum.valueOf */<any>SlotState[/* getValue *//* getAsJsonString *//* getMember */json["currentState"]];
+    }
+
+    serializeRunning(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("running", obj.isRunning());
+    }
+
+    deserializeRunning(json: any): boolean {
+        return /* getValue *//* getAsJsonBoolean *//* getMember */json["running"];
+    }
+
+    serializeActionLog(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("actionLog", obj.getActionLog());
+    }
+
+    deserializeActionLog(json: any): string {
+        return /* getValue *//* getAsJsonString *//* getMember */json["actionLog"];
+    }
+
+    serializeConfig(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("config", obj.getConfigGem().getGemId());
+    }
+
+    async deserializeConfig(json: any): Promise<Gem<SimConfig>> {
+        if (!/* hasMember */(json["config"] != undefined && json["config"] != null)){
+            return <any>(new Gem<any>());
+        }
+        return await DtpsManager.createSimConfigGem(/* getNumberAsLong *//* getAsJsonNumber *//* getMember */json["config"]);
+    }
+
+    serializeResult(obj: SimSortingLine, printer: JsonPrinter) {
+        printer.member("result", obj.getResultGem().getGemId());
+    }
+
+    async deserializeResult(json: any): Promise<Gem<SimMachineResult>> {
+        if (!/* hasMember */(json["result"] != undefined && json["result"] != null)){
+            return <any>(new Gem<any>());
+        }
+        return await DtpsManager.createSimMachineResultGem(/* getNumberAsLong *//* getAsJsonNumber *//* getMember */json["result"]);
+    }
+
+    public async serialize(obj: SimSortingLine): Promise<string> {
+        const jsonPrinter: JsonPrinter = new JsonPrinter(true);
+        jsonPrinter.beginObject();
+        this.buildJson(obj, jsonPrinter);
+        jsonPrinter.endObject();
+        return jsonPrinter.toString();
+    }
+
+    public async deserialize(json: any): Promise<(SimSortingLine | null)> {
+        const builder: SimSortingLineBuilder = DtpsManager.simSortingLineBuilderFromId(/* getLongMember */json["gemId"]);
+        builder.setINTERNAL_deser_mode(true);
+        builder.name(this.deserializeName(json)).currentState(this.deserializeCurrentState(json)).running(this.deserializeRunning(json)).actionLog(this.deserializeActionLog(json)).configGem((await this.deserializeConfig(json))).resultGem((await this.deserializeResult(json)));
+        this.deserialize_Addons(builder, json);
+        return await builder.build();
+    }
+
+    public buildJson(obj: SimSortingLine, jsonPrinter: JsonPrinter) {
+        jsonPrinter.member("gemId", obj.getGemId());
+        this.serializeName(obj, jsonPrinter);
+        this.serializeCurrentState(obj, jsonPrinter);
+        this.serializeRunning(obj, jsonPrinter);
+        this.serializeActionLog(obj, jsonPrinter);
+        this.serializeConfig(obj, jsonPrinter);
+        this.serializeResult(obj, jsonPrinter);
+        this.serialize_Addons(obj, jsonPrinter);
+    }
+
+    public async fromJson(jsonElement: any): Promise<(SimSortingLine | null)> {
+        return await this.deserialize(/* getAsJsonObject */jsonElement);
+    }
+
+    serialize_Addons(obj: SimSortingLine, jsonPrinter: JsonPrinter) {
+    }
+
+    deserialize_Addons(builder: SimSortingLineBuilder, json: any) {
+    }
+
+    constructor() {
+    }
+}
+SimSortingLineDeSer["__class"] = "dtps.SimSortingLineDeSer";
+SimSortingLineDeSer["__interfaces"] = ["umlp.backendrte.command.JsonDeSer","umlp.backendrte.command.DeSer"];
+
+
+
+
+
+import { SimSortingLineBuilder } from 'dtps/SimSortingLineBuilder';
+
+
+import { DtpsManager } from 'dtps/DtpsManager';
+
+
+import { SimSortingLine } from 'dtps/SimSortingLine';
+
+
+import { SlotState } from 'dtps/SlotState';
+
+
+import { SimMachineResult } from 'dtps/SimMachineResult';
+
+
+import { SimMachine } from 'dtps/SimMachine';
+
+
+import { SimConfig } from 'dtps/SimConfig';
+

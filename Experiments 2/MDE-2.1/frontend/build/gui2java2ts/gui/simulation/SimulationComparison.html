@@ -1,0 +1,291 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, chooseRowTpl, comparisonRowsTpl, toggleRowTpl, leftMachinesTpl, rightMachinesTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #leftChoiceTpl>
+    
+    
+<gem-dropdown-input class='leftChoice'
+      [labelText] = 'getLeftChoiceLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getLeftChoiceWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getLeftChoiceOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getLeftChoiceEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setLeftChoiceEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #rightChoiceTpl>
+    
+    
+<gem-dropdown-input class='rightChoice'
+      [labelText] = 'getRightChoiceLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getRightChoiceWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getRightChoiceOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRightChoiceEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRightChoiceEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #chooseRowTpl>
+    
+    
+<gem-row class='chooseRow'
+      [colGap] = 'getChooseRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getChooseRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getChooseRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getChooseRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[leftChoiceTpl, rightChoiceTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-row class='comparisonRow'
+      [colGap] = 'getComparisonRowColGapForAngular__ChangeDetection(
+        label)'
+      [height] = 'getComparisonRowHeightForAngular__ChangeDetection(
+        label)'
+      [components] = '[rowLabelTpl, leftValueTpl, rightValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #rowLabelTpl>
+    
+    
+<gem-text class='rowLabel'
+      [value] = 'getRowLabelValueForAngular__ChangeDetection(
+        label)'
+      [weight] = 'getRowLabelWeightForAngular__ChangeDetection(
+        label)'
+      [width] = 'getRowLabelWidthForAngular__ChangeDetection(
+        label)'
+      [height] = 'getRowLabelHeightForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #leftValueTpl>
+    
+    
+<gem-text class='leftValue'
+      [value] = 'getLeftValueValueForAngular__ChangeDetection(
+        label)'
+      [width] = 'getLeftValueWidthForAngular__ChangeDetection(
+        label)'
+      [height] = 'getLeftValueHeightForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rightValueTpl>
+    
+    
+<gem-text class='rightValue'
+      [value] = 'getRightValueValueForAngular__ChangeDetection(
+        label)'
+      [width] = 'getRightValueWidthForAngular__ChangeDetection(
+        label)'
+      [height] = 'getRightValueHeightForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #comparisonRowsTpl>
+    
+    
+<gem-column class='comparisonRows'
+      [rowGap] = 'getComparisonRowsRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getComparisonRowsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #leftToggleTpl>
+    
+    
+<gem-button class='leftToggle'
+      [label] = 'getLeftToggleLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'leftToggleLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #rightToggleTpl>
+    
+    
+<gem-button class='rightToggle'
+      [label] = 'getRightToggleLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'rightToggleLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #toggleRowTpl>
+    
+    
+<gem-row class='toggleRow'
+      [colGap] = 'getToggleRowColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getToggleRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[leftToggleTpl, rightToggleTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let openLeft of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<comparison-machines class='leftMachineResults'
+      [run] = 'getLeftMachineResultsRunForAngular__ChangeDetection(
+        openLeft)'
+>
+</comparison-machines>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #leftMachinesTpl>
+    
+    
+<gem-column class='leftMachines'
+      [rowGap] = 'getLeftMachinesRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getLeftMachinesHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let openRight of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<comparison-machines class='rightMachineResults'
+      [run] = 'getRightMachineResultsRunForAngular__ChangeDetection(
+        openRight)'
+>
+</comparison-machines>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #rightMachinesTpl>
+    
+    
+<gem-column class='rightMachines'
+      [rowGap] = 'getRightMachinesRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getRightMachinesHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

@@ -1,0 +1,84 @@
+
+  
+  
+    
+<gem-column class='openBox'
+      [rowGap] = 'getOpenBoxRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getOpenBoxHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[openHeadTpl, openDurationTpl, openButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #openWarningTpl>
+    
+    
+<gem-icon class='openWarning'
+      [name] = 'getOpenWarningNameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #openMachineTpl>
+    
+    
+<gem-text class='openMachine'
+      [value] = 'getOpenMachineValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getOpenMachineHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #openHeadTpl>
+    
+    
+<gem-row class='openHead'
+      [colGap] = 'getOpenHeadColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getOpenHeadHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[openWarningTpl, openMachineTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #openDurationTpl>
+    
+    
+<gem-text class='openDuration'
+      [value] = 'getOpenDurationValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getOpenDurationHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #openButtonTpl>
+    
+    
+<gem-button class='openButton'
+      [label] = 'getOpenButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'openButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+

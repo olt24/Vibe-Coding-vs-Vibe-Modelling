@@ -1,0 +1,164 @@
+/* Generated from Java with JSweet 3.2.3-UMLP-SNAPSHOT - http://www.jsweet.org */
+import { StringHelper } from '@umlp/commonj2ts';
+import { Directive } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ComponentObserverManager } from '@umlp/commonj2ts';
+import ManyKeysMap from 'many-keys-map';import { GemIdentifiable } from '@umlp/commonj2ts';
+import { GemListUtil } from '@umlp/commonj2ts';
+
+@Directive()
+export abstract class FileUploadButtonTOP {
+    private static nextId: number = 0;
+    protected uniqueIdentifier:number = FileUploadButtonTOP.nextId++;
+
+    private static nextHash: number = 0;
+    protected hashes: ManyKeysMap<any, number> = new ManyKeysMap();
+    protected computeHash(objs: any[]): number {
+        let key = [];
+        for (const obj of objs) {
+            if (typeof obj.getGemId === 'function') {
+                key.push(obj.getGemId());
+            } else {
+                key.push(obj);
+            }
+        }
+        if (this.hashes.has(key)) {
+            return this.hashes.get(key);
+        } else {
+            let hash: number = FileUploadButtonTOP.nextHash++;
+            this.hashes.set(key, hash);
+            return hash;
+        }
+    }
+
+    protected createDomainObserverRegisterFunction<T extends GemIdentifiable>(updateName: string, update: (() => void)):
+        (obj: T) => T {
+        return (obj: T) => {
+            if (obj != undefined && obj != null) {
+                return ComponentObserverManager.addDomainObjectObserver(obj, update.bind(this), updateName, "gui.common.FileUploadButton" + this.uniqueIdentifier);
+            } else {
+                return null;
+            }
+        }
+    }
+
+    protected createStateVarObserverRegisterFunction<T>(updateName: string, update: (() => void)):
+        (obj: T, variableName: string) => T {
+        return (obj: T, variableName: string) => {
+            return ComponentObserverManager.addStateVariableObserver(obj, variableName, update.bind(this), updateName, "gui.common.FileUploadButton" + this.uniqueIdentifier);
+        }
+    }
+
+
+    protected _router: Router;
+
+    /*private*/ _fileRead: (p1: string) => void;
+
+    _fileReadSetExternally: boolean;
+
+    public constructor() {
+        if (this._fileRead === undefined) { this._fileRead = null; }
+        this._fileReadSetExternally = false;
+    }
+
+    public getFileRead(
+            __regObsToDomainObj: <T extends GemIdentifiable> (__domainObj: T) => T = __domainObj => __domainObj, 
+            __regObsToStateVar: <T> (__stateVar: T, varName: string) => T = (__stateVar, _) => __stateVar): (p1: string) => void {
+        return <any>(((funcInst: any) => { if (funcInst == null || typeof funcInst == 'function') { return funcInst } return (arg0) =>  (funcInst['accept'] ? funcInst['accept'] : funcInst) .call(funcInst, arg0)})(this._fileRead));
+    }
+
+    private getFileReadForAngular__CachedResult: (p1: string) => void = undefined;
+    public getFileReadForAngular__ChangeDetection(): (p1: string) => void {
+        if (!this.allVarsInited) {
+            return undefined;
+        }
+        if (this.getFileReadForAngular__CachedResult === undefined) {
+            this.getFileReadForAngular__CachedResult = null;
+            this.getFileReadForAngular__update();
+        }
+        return this.getFileReadForAngular__CachedResult;
+    }
+
+    public getFileReadForAngular__update(): void {
+        
+        Promise.resolve(this.getFileReadForAngular(
+            this.createDomainObserverRegisterFunction('getFileReadForAngular__update' + this.computeHash([]), () => this.getFileReadForAngular__update()),
+            this.createStateVarObserverRegisterFunction('getFileReadForAngular__update' + this.computeHash([]), () => this.getFileReadForAngular__update())
+        )).then(__v => this.getFileReadForAngular__CachedResult = __v === undefined ? null : __v);
+    }
+
+    /*private*/ getFileReadForAngular(
+            __regObsToDomainObj: <T extends GemIdentifiable> (__domainObj: T) => T = __domainObj => __domainObj, 
+            __regObsToStateVar: <T> (__stateVar: T, varName: string) => T = (__stateVar, _) => __stateVar): (p1: string) => void {
+        return <any>(((funcInst: any) => { if (funcInst == null || typeof funcInst == 'function') { return funcInst } return (arg0) =>  (funcInst['accept'] ? funcInst['accept'] : funcInst) .call(funcInst, arg0)})(__regObsToStateVar(this.getFileRead(), "_fileRead")));
+    }
+
+    public notifyFileReadObservers() {
+        
+        ComponentObserverManager.callStateVariableObserver("_fileRead", "gui.common.FileUploadButton" + this.uniqueIdentifier);
+        this.getFileReadForAngular__update();
+    }
+
+    public setFileRead(val: (p1: string) => void) {
+        this._fileReadSetExternally = true;
+        this._fileRead = <any>(((funcInst: any) => { if (funcInst == null || typeof funcInst == 'function') { return funcInst } return (arg0) =>  (funcInst['accept'] ? funcInst['accept'] : funcInst) .call(funcInst, arg0)})(val));
+        this.notifyFileReadObservers();
+    }
+
+    setFileReadInternal(val: (p1: string) => void) {
+        this._fileRead = <any>(((funcInst: any) => { if (funcInst == null || typeof funcInst == 'function') { return funcInst } return (arg0) =>  (funcInst['accept'] ? funcInst['accept'] : funcInst) .call(funcInst, arg0)})(val));
+    }
+
+    public getUploadHintValue(
+            __regObsToDomainObj: <T extends GemIdentifiable> (__domainObj: T) => T = __domainObj => __domainObj, 
+            __regObsToStateVar: <T> (__stateVar: T, varName: string) => T = (__stateVar, _) => __stateVar): string {
+        if (false){
+            return null;
+        }
+        const val_$: string = "Import configuration";
+        return val_$;
+    }
+
+    private getUploadHintValueForAngular__CachedResult: string = undefined;
+    public getUploadHintValueForAngular__ChangeDetection(): string {
+        if (!this.allVarsInited) {
+            return undefined;
+        }
+        if (this.getUploadHintValueForAngular__CachedResult === undefined) {
+            this.getUploadHintValueForAngular__CachedResult = null;
+            this.getUploadHintValueForAngular__update();
+        }
+        return this.getUploadHintValueForAngular__CachedResult;
+    }
+
+    public getUploadHintValueForAngular__update(): void {
+        
+        Promise.resolve(this.getUploadHintValueForAngular(
+            this.createDomainObserverRegisterFunction('getUploadHintValueForAngular__update' + this.computeHash([]), () => this.getUploadHintValueForAngular__update()),
+            this.createStateVarObserverRegisterFunction('getUploadHintValueForAngular__update' + this.computeHash([]), () => this.getUploadHintValueForAngular__update())
+        )).then(__v => this.getUploadHintValueForAngular__CachedResult = __v === undefined ? null : __v);
+    }
+
+    /*private*/ getUploadHintValueForAngular(
+            __regObsToDomainObj: <T extends GemIdentifiable> (__domainObj: T) => T = __domainObj => __domainObj, 
+            __regObsToStateVar: <T> (__stateVar: T, varName: string) => T = (__stateVar, _) => __stateVar): string {
+        return this.getUploadHintValue(__regObsToDomainObj, __regObsToStateVar);
+    }
+
+    initFileRead() {
+        if (!this._fileReadSetExternally){
+        }
+    }
+
+    protected allVarsInited: boolean = false;
+    public init() {
+        this.initFileRead();
+    }
+
+    public destroy() {
+    }
+}
+FileUploadButtonTOP["__class"] = "gui.common.FileUploadButtonTOP";
+
+
+

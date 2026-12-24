@@ -1,0 +1,969 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[viewColumnTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTextTpl>
+    
+    
+<gem-text class='titleText'
+      [value] = 'getTitleTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='runningText'
+      [value] = 'getRunningTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #startTextTpl>
+    
+    
+<gem-text class='startText'
+      [value] = 'getStartTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #durationTextTpl>
+    
+    
+<gem-text class='durationText'
+      [value] = 'getDurationTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #parametersTitleTpl>
+    
+    
+<gem-text class='parametersTitle'
+      [value] = 'getParametersTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-text class='gemText4'
+      [value] = 'getGemText4ValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #parameterColumnTpl>
+    
+    
+<gem-column class='parameterColumn'
+      [height] = 'getParameterColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #resultsTitleTpl>
+    
+    
+<gem-text class='resultsTitle'
+      [value] = 'getResultsTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt5IterableForAngular__ChangeDetection(); index as cIt5'>
+  
+  
+    
+<gem-text class='gemText6'
+      [value] = 'getGemText6ValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #resultColumnTpl>
+    
+    
+<gem-column class='resultColumn'
+      [height] = 'getResultColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #machinesTitleTpl>
+    
+    
+<gem-text class='machinesTitle'
+      [value] = 'getMachinesTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it7Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt7IterableForAngular__ChangeDetection(); index as cIt7'>
+  
+  
+    
+<gem-text class='gemText8'
+      [value] = 'getGemText8ValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #machineColumnTpl>
+    
+    
+<gem-column class='machineColumn'
+      [height] = 'getMachineColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #noteTextTpl>
+    
+    
+<gem-text class='noteText'
+      [value] = 'getNoteTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #chartsTitleTpl>
+    
+    
+<gem-text class='chartsTitle'
+      [value] = 'getChartsTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #overheatingChartTpl>
+    
+    
+<gem-bar-chart class='overheatingChart'
+      [data] = 'getOverheatingChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-bar-chart>
+
+
+
+  </ng-template>
+  <ng-template #overheatingCardTpl>
+    
+    
+<gem-card class='overheatingCard'
+      [title] = 'getOverheatingCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'overheatingChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #packagesChartTpl>
+    
+    
+<gem-bar-chart class='packagesChart'
+      [data] = 'getPackagesChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-bar-chart>
+
+
+
+  </ng-template>
+  <ng-template #packagesCardTpl>
+    
+    
+<gem-card class='packagesCard'
+      [title] = 'getPackagesCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'packagesChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #throughputChartTpl>
+    
+    
+<gem-bar-chart class='throughputChart'
+      [data] = 'getThroughputChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-bar-chart>
+
+
+
+  </ng-template>
+  <ng-template #throughputCardTpl>
+    
+    
+<gem-card class='throughputCard'
+      [title] = 'getThroughputCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'throughputChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #timeChartTpl>
+    
+    
+<gem-bar-chart class='timeChart'
+      [data] = 'getTimeChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-bar-chart>
+
+
+
+  </ng-template>
+  <ng-template #timeCardTpl>
+    
+    
+<gem-card class='timeCard'
+      [title] = 'getTimeCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'timeChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #machineEnergyChartTpl>
+    
+    
+<gem-bar-chart class='machineEnergyChart'
+      [data] = 'getMachineEnergyChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-bar-chart>
+
+
+
+  </ng-template>
+  <ng-template #machineEnergyCardTpl>
+    
+    
+<gem-card class='machineEnergyCard'
+      [title] = 'getMachineEnergyCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'machineEnergyChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #energyChartTpl>
+    
+    
+<gem-line-chart class='energyChart'
+      [data] = 'getEnergyChartDataForAngular__ChangeDetection(
+        )'
+>
+</gem-line-chart>
+
+
+
+  </ng-template>
+  <ng-template #energyCardTpl>
+    
+    
+<gem-card class='energyCard'
+      [title] = 'getEnergyCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'energyChartTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #chartRowTpl>
+    
+    
+<gem-row class='chartRow'
+      [wrap] = 'getChartRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getChartRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[overheatingCardTpl, packagesCardTpl, throughputCardTpl, timeCardTpl, machineEnergyCardTpl, energyCardTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #tableTitleTpl>
+    
+    
+<gem-text class='tableTitle'
+      [value] = 'getTableTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it9Tpl>
+    
+  
+  <ng-container *ngFor='let head of getIt9IterableForAngular__ChangeDetection(); index as cIt9'>
+  
+  
+    
+<gem-text class='gemText10'
+      [value] = 'getGemText10ValueForAngular__ChangeDetection(
+        head)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #tableHeaderRowTpl>
+    
+    
+<gem-row class='tableHeaderRow'
+      [height] = 'getTableHeaderRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it9Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it11Tpl>
+    
+  
+  <ng-container *ngFor='let machine of getIt11IterableForAngular__ChangeDetection(); index as cIt11'>
+  
+  
+    
+<gem-row class='tableRow'
+      [height] = 'getTableRowHeightForAngular__ChangeDetection(
+        machine)'
+      [components] = '[cellMachineTpl, cellEnergyTpl, cellShareTpl, cellPerPackageTpl, cellEventsTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #cellMachineTpl>
+    
+    
+<gem-text class='cellMachine'
+      [value] = 'getCellMachineValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellEnergyTpl>
+    
+    
+<gem-text class='cellEnergy'
+      [value] = 'getCellEnergyValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellShareTpl>
+    
+    
+<gem-text class='cellShare'
+      [value] = 'getCellShareValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellPerPackageTpl>
+    
+    
+<gem-text class='cellPerPackage'
+      [value] = 'getCellPerPackageValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellEventsTpl>
+    
+    
+<gem-text class='cellEvents'
+      [value] = 'getCellEventsValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #tableColumnTpl>
+    
+    
+<gem-column class='tableColumn'
+      [height] = 'getTableColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it11Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #mostTextTpl>
+    
+    
+<gem-text class='mostText'
+      [value] = 'getMostTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #suggestTitleTpl>
+    
+    
+<gem-text class='suggestTitle'
+      [value] = 'getSuggestTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #keepGInputTpl>
+    
+    
+<gem-check-box-input class='keepGInput'
+      [labelText] = 'getKeepGInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepGInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepGInputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepSortingLine01InputTpl>
+    
+    
+<gem-check-box-input class='keepSortingLine01Input'
+      [labelText] = 'getKeepSortingLine01InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepSortingLine01InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepSortingLine01InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepVacuumGripper02InputTpl>
+    
+    
+<gem-check-box-input class='keepVacuumGripper02Input'
+      [labelText] = 'getKeepVacuumGripper02InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepVacuumGripper02InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepVacuumGripper02InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepConveyorBelt01InputTpl>
+    
+    
+<gem-check-box-input class='keepConveyorBelt01Input'
+      [labelText] = 'getKeepConveyorBelt01InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepConveyorBelt01InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepConveyorBelt01InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepVacuumGripper01InputTpl>
+    
+    
+<gem-check-box-input class='keepVacuumGripper01Input'
+      [labelText] = 'getKeepVacuumGripper01InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepVacuumGripper01InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepVacuumGripper01InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepMultiProcessing01InputTpl>
+    
+    
+<gem-check-box-input class='keepMultiProcessing01Input'
+      [labelText] = 'getKeepMultiProcessing01InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepMultiProcessing01InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepMultiProcessing01InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepHighBay01InputTpl>
+    
+    
+<gem-check-box-input class='keepHighBay01Input'
+      [labelText] = 'getKeepHighBay01InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getKeepHighBay01InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setKeepHighBay01InputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #keepColumnTpl>
+    
+    
+<gem-column class='keepColumn'
+      [height] = 'getKeepColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[keepGInputTpl, keepSortingLine01InputTpl, keepVacuumGripper02InputTpl, keepConveyorBelt01InputTpl, keepVacuumGripper01InputTpl, keepMultiProcessing01InputTpl, keepHighBay01InputTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #suggestButtonTpl>
+    
+    
+<gem-button class='suggestButton'
+      [label] = 'getSuggestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'suggestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #suggestStatusTextTpl>
+    
+    
+<gem-text class='suggestStatusText'
+      [value] = 'getSuggestStatusTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #goalButton0Tpl>
+    
+    
+<gem-button class='goalButton0'
+      [label] = 'getGoalButton0LabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'goalButton0LeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #goalButton1Tpl>
+    
+    
+<gem-button class='goalButton1'
+      [label] = 'getGoalButton1LabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'goalButton1LeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #goalButton2Tpl>
+    
+    
+<gem-button class='goalButton2'
+      [label] = 'getGoalButton2LabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'goalButton2LeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #it13Tpl>
+    
+  
+  <ng-container *ngFor='let head of getIt13IterableForAngular__ChangeDetection(); index as cIt13'>
+  
+  
+    
+<gem-text class='gemText14'
+      [value] = 'getGemText14ValueForAngular__ChangeDetection(
+        head)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #it15Tpl>
+    
+  
+  <ng-container *ngFor='let parameter of getIt15IterableForAngular__ChangeDetection(); index as cIt15'>
+  
+  
+    
+<gem-row class='suggestRow'
+      [height] = 'getSuggestRowHeightForAngular__ChangeDetection(
+        parameter)'
+      [components] = '[cellParameterTpl, cellCurrentTpl, cellSuggestedTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #cellParameterTpl>
+    
+    
+<gem-text class='cellParameter'
+      [value] = 'getCellParameterValueForAngular__ChangeDetection(
+        parameter)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellCurrentTpl>
+    
+    
+<gem-text class='cellCurrent'
+      [value] = 'getCellCurrentValueForAngular__ChangeDetection(
+        parameter)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cellSuggestedTpl>
+    
+    
+<gem-text class='cellSuggested'
+      [value] = 'getCellSuggestedValueForAngular__ChangeDetection(
+        parameter)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard12Tpl>
+    
+  
+<ng-template [ngIf]='getGuard12ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-row class='goalRow'
+      [height] = 'getGoalRowHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getGoalRowWrapForAngular__ChangeDetection(
+        )'
+      [components] = '[goalButton0Tpl, goalButton1Tpl, goalButton2Tpl, ]'
+>
+</gem-row>
+
+
+
+  
+    
+<gem-text class='goalText'
+      [value] = 'getGoalTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  
+    
+<gem-row class='suggestHeaderRow'
+      [height] = 'getSuggestHeaderRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it13Tpl, ]'
+>
+</gem-row>
+
+
+
+  
+    
+<gem-column class='suggestColumn'
+      [height] = 'getSuggestColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it15Tpl, ]'
+>
+</gem-column>
+
+
+
+  
+    
+<gem-button class='useButton'
+      [label] = 'getUseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'useButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #suggestAreaTpl>
+    
+    
+<gem-column class='suggestArea'
+      [height] = 'getSuggestAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard12Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='foundArea'
+      [height] = 'getFoundAreaHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard2Tpl, startTextTpl, durationTextTpl, parametersTitleTpl, parameterColumnTpl, resultsTitleTpl, resultColumnTpl, machinesTitleTpl, machineColumnTpl, noteTextTpl, chartsTitleTpl, chartRowTpl, tableTitleTpl, tableHeaderRowTpl, tableColumnTpl, mostTextTpl, suggestTitleTpl, keepColumnTpl, suggestButtonTpl, suggestStatusTextTpl, suggestAreaTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-text class='notFoundText'
+      [value] = 'getNotFoundTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #viewColumnTpl>
+    
+    
+<gem-column class='viewColumn'
+      [height] = 'getViewColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[titleTextTpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

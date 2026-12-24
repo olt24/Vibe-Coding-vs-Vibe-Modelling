@@ -1,0 +1,115 @@
+
+  
+  
+    
+<gem-column class='detailsBody'
+      [rowGap] = 'getDetailsBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[detailsNameTpl, detailsStateTpl, detailsListTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #detailsNameTpl>
+    
+    
+<gem-text class='detailsName'
+      [value] = 'getDetailsNameValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getDetailsNameSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDetailsNameWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsNameHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailsStateTpl>
+    
+    
+<state-badge class='detailsState'
+      [machine] = 'getDetailsStateMachineForAngular__ChangeDetection(
+        )'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<gem-row class='detailRow'
+      [colGap] = 'getDetailRowColGapForAngular__ChangeDetection(
+        label)'
+      [height] = 'getDetailRowHeightForAngular__ChangeDetection(
+        label)'
+      [components] = '[detailLabelTpl, detailValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #detailLabelTpl>
+    
+    
+<gem-text class='detailLabel'
+      [value] = 'getDetailLabelValueForAngular__ChangeDetection(
+        label)'
+      [width] = 'getDetailLabelWidthForAngular__ChangeDetection(
+        label)'
+      [height] = 'getDetailLabelHeightForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailValueTpl>
+    
+    
+<gem-text class='detailValue'
+      [value] = 'getDetailValueValueForAngular__ChangeDetection(
+        label)'
+      [height] = 'getDetailValueHeightForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #detailsListTpl>
+    
+    
+<gem-column class='detailsList'
+      [rowGap] = 'getDetailsListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

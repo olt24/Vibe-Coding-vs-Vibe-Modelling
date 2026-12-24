@@ -1,0 +1,119 @@
+
+  
+  
+    
+<gem-column class='machineBox'
+      [height] = 'getMachineBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[machineNameTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #machineNameTpl>
+    
+    
+<gem-text class='machineName'
+      [value] = 'getMachineNameValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-row class='machineLine'
+      [height] = 'getMachineLineHeightForAngular__ChangeDetection(
+        label)'
+      [hAlign] = 'getMachineLineHAlignForAngular__ChangeDetection(
+        label)'
+      [colGap] = 'getMachineLineColGapForAngular__ChangeDetection(
+        label)'
+      [components] = '[machineLabelTpl, machineValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #machineLabelTpl>
+    
+    
+<gem-text class='machineLabel'
+      [value] = 'getMachineLabelValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machineValueTpl>
+    
+    
+<gem-text class='machineValue'
+      [value] = 'getMachineValueValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<gem-column class='machineLines'
+      [height] = 'getMachineLinesHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineLinesRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-text class='notStarted'
+      [value] = 'getNotStartedValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+

@@ -1,0 +1,268 @@
+
+  
+  
+    
+<gem-column class='calendarDay'
+      [width] = 'getCalendarDayWidthForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getCalendarDayRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCalendarDayHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[dayNumberTextTpl, sortingLineColumnTpl, vacuumGripper1ColumnTpl, conveyorBeltColumnTpl, vacuumGripper2ColumnTpl, multiProcessingColumnTpl, highBayColumnTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #dayNumberTextTpl>
+    
+    
+<gem-text class='dayNumberText'
+      [value] = 'getDayNumberTextValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDayNumberTextWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getDayNumberTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let sortingLineItem of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<gem-button class='sortingLineEntry'
+      [label] = 'getSortingLineEntryLabelForAngular__ChangeDetection(
+        sortingLineItem)'
+      (leftClick) = 'sortingLineEntryLeftClick.bind(this)($event, sortingLineItem)'
+      [margin] = 'getSortingLineEntryMarginForAngular__ChangeDetection(
+        sortingLineItem)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #sortingLineColumnTpl>
+    
+    
+<gem-column class='sortingLineColumn'
+      [rowGap] = 'getSortingLineColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSortingLineColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let vacuumGripper1Item of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-button class='vacuumGripper1Entry'
+      [label] = 'getVacuumGripper1EntryLabelForAngular__ChangeDetection(
+        vacuumGripper1Item)'
+      (leftClick) = 'vacuumGripper1EntryLeftClick.bind(this)($event, vacuumGripper1Item)'
+      [margin] = 'getVacuumGripper1EntryMarginForAngular__ChangeDetection(
+        vacuumGripper1Item)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper1ColumnTpl>
+    
+    
+<gem-column class='vacuumGripper1Column'
+      [rowGap] = 'getVacuumGripper1ColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getVacuumGripper1ColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let conveyorBeltItem of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-button class='conveyorBeltEntry'
+      [label] = 'getConveyorBeltEntryLabelForAngular__ChangeDetection(
+        conveyorBeltItem)'
+      (leftClick) = 'conveyorBeltEntryLeftClick.bind(this)($event, conveyorBeltItem)'
+      [margin] = 'getConveyorBeltEntryMarginForAngular__ChangeDetection(
+        conveyorBeltItem)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #conveyorBeltColumnTpl>
+    
+    
+<gem-column class='conveyorBeltColumn'
+      [rowGap] = 'getConveyorBeltColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getConveyorBeltColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let vacuumGripper2Item of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-button class='vacuumGripper2Entry'
+      [label] = 'getVacuumGripper2EntryLabelForAngular__ChangeDetection(
+        vacuumGripper2Item)'
+      (leftClick) = 'vacuumGripper2EntryLeftClick.bind(this)($event, vacuumGripper2Item)'
+      [margin] = 'getVacuumGripper2EntryMarginForAngular__ChangeDetection(
+        vacuumGripper2Item)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper2ColumnTpl>
+    
+    
+<gem-column class='vacuumGripper2Column'
+      [rowGap] = 'getVacuumGripper2ColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getVacuumGripper2ColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let multiProcessingItem of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-button class='multiProcessingEntry'
+      [label] = 'getMultiProcessingEntryLabelForAngular__ChangeDetection(
+        multiProcessingItem)'
+      (leftClick) = 'multiProcessingEntryLeftClick.bind(this)($event, multiProcessingItem)'
+      [margin] = 'getMultiProcessingEntryMarginForAngular__ChangeDetection(
+        multiProcessingItem)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #multiProcessingColumnTpl>
+    
+    
+<gem-column class='multiProcessingColumn'
+      [rowGap] = 'getMultiProcessingColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMultiProcessingColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let highBayItem of getIt5IterableForAngular__ChangeDetection(); index as cIt5'>
+  
+  
+    
+<gem-button class='highBayEntry'
+      [label] = 'getHighBayEntryLabelForAngular__ChangeDetection(
+        highBayItem)'
+      (leftClick) = 'highBayEntryLeftClick.bind(this)($event, highBayItem)'
+      [margin] = 'getHighBayEntryMarginForAngular__ChangeDetection(
+        highBayItem)'
+>
+</gem-button>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #highBayColumnTpl>
+    
+    
+<gem-column class='highBayColumn'
+      [rowGap] = 'getHighBayColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getHighBayColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

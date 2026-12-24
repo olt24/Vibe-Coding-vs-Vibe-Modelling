@@ -1,0 +1,615 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [heading] = 'getNavContainer0HeadingForAngular__ChangeDetection(
+        )'
+      [content] = '[scheduleForm1Tpl, overviewRowTpl, scheduleDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #scheduleForm1Tpl>
+    
+    
+<schedule-form class='scheduleForm1'
+>
+</schedule-form>
+
+
+
+  </ng-template>
+  <ng-template #previousButtonTpl>
+    
+    
+<gem-button class='previousButton'
+      [label] = 'getPreviousButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'previousButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #todayButtonTpl>
+    
+    
+<gem-button class='todayButton'
+      [label] = 'getTodayButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'todayButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #nextButtonTpl>
+    
+    
+<gem-button class='nextButton'
+      [label] = 'getNextButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'nextButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #monthTitleTpl>
+    
+    
+<gem-text class='monthTitle'
+      [value] = 'getMonthTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #exportTitleTpl>
+    
+    
+<gem-text class='exportTitle'
+      [value] = 'getExportTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #fileDownloadButton2Tpl>
+    
+    
+<file-download-button class='fileDownloadButton2'
+      [fileName] = 'getFileDownloadButton2FileNameForAngular__ChangeDetection(
+        )'
+      [content] = 'getFileDownloadButton2ContentForAngular__ChangeDetection(
+        )'
+>
+</file-download-button>
+
+
+
+  </ng-template>
+  <ng-template #calendarBarTpl>
+    
+    
+<gem-row class='calendarBar'
+      [height] = 'getCalendarBarHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getCalendarBarWrapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getCalendarBarVAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getCalendarBarColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[previousButtonTpl, todayButtonTpl, nextButtonTpl, monthTitleTpl, exportTitleTpl, fileDownloadButton2Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #monHeadTpl>
+    
+    
+<gem-text class='monHead'
+      [value] = 'getMonHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #tueHeadTpl>
+    
+    
+<gem-text class='tueHead'
+      [value] = 'getTueHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #wedHeadTpl>
+    
+    
+<gem-text class='wedHead'
+      [value] = 'getWedHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #thuHeadTpl>
+    
+    
+<gem-text class='thuHead'
+      [value] = 'getThuHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #friHeadTpl>
+    
+    
+<gem-text class='friHead'
+      [value] = 'getFriHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #satHeadTpl>
+    
+    
+<gem-text class='satHead'
+      [value] = 'getSatHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #sunHeadTpl>
+    
+    
+<gem-text class='sunHead'
+      [value] = 'getSunHeadValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekHeaderTpl>
+    
+    
+<gem-row class='weekHeader'
+      [height] = 'getWeekHeaderHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[monHeadTpl, tueHeadTpl, wedHeadTpl, thuHeadTpl, friHeadTpl, satHeadTpl, sunHeadTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let day of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-column class='dayCell'
+      [height] = 'getDayCellHeightForAngular__ChangeDetection(
+        day)'
+      [rowGap] = 'getDayCellRowGapForAngular__ChangeDetection(
+        day)'
+      [components] = '[dayNumberTpl, dayEntriesTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #dayNumberTpl>
+    
+    
+<gem-text class='dayNumber'
+      [value] = 'getDayNumberValueForAngular__ChangeDetection(
+        day)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt4IterableForAngular__ChangeDetection(day); index as cIt4'>
+  
+  
+    
+<calendar-entry class='calendarEntry5'
+      [schedule] = 'getCalendarEntry5ScheduleForAngular__ChangeDetection(
+        schedule,day)'
+      [day] = 'getCalendarEntry5DayForAngular__ChangeDetection(
+        schedule,day)'
+      (selected) = 'calendarEntry5Selected.bind(this)($event, schedule, day)'
+>
+</calendar-entry>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dayEntriesTpl>
+    
+    
+<gem-column class='dayEntries'
+      [height] = 'getDayEntriesHeightForAngular__ChangeDetection(
+        day)'
+      [rowGap] = 'getDayEntriesRowGapForAngular__ChangeDetection(
+        day)'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dayGridTpl>
+    
+    
+<gem-row class='dayGrid'
+      [height] = 'getDayGridHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getDayGridWrapForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #calendarColumnTpl>
+    
+    
+<gem-column class='calendarColumn'
+      [height] = 'getCalendarColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[calendarBarTpl, weekHeaderTpl, dayGridTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #upcomingTitleTpl>
+    
+    
+<gem-text class='upcomingTitle'
+      [value] = 'getUpcomingTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it6Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt6IterableForAngular__ChangeDetection(); index as cIt6'>
+  
+  
+    
+<gem-column class='upcomingEntry'
+      [height] = 'getUpcomingEntryHeightForAngular__ChangeDetection(
+        schedule)'
+      [rowGap] = 'getUpcomingEntryRowGapForAngular__ChangeDetection(
+        schedule)'
+      [components] = '[upcomingNameTpl, upcomingDurationTpl, upcomingTimeTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #upcomingNameTpl>
+    
+    
+<gem-text class='upcomingName'
+      [value] = 'getUpcomingNameValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #upcomingDurationTpl>
+    
+    
+<gem-text class='upcomingDuration'
+      [value] = 'getUpcomingDurationValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #upcomingTimeTpl>
+    
+    
+<gem-text class='upcomingTime'
+      [value] = 'getUpcomingTimeValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #upcomingListTpl>
+    
+    
+<gem-column class='upcomingList'
+      [height] = 'getUpcomingListHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getUpcomingListRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it6Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedTitleTpl>
+    
+    
+<gem-text class='unconfirmedTitle'
+      [value] = 'getUnconfirmedTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it7Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt7IterableForAngular__ChangeDetection(); index as cIt7'>
+  
+  
+    
+<gem-column class='unconfirmedEntry'
+      [height] = 'getUnconfirmedEntryHeightForAngular__ChangeDetection(
+        schedule)'
+      [rowGap] = 'getUnconfirmedEntryRowGapForAngular__ChangeDetection(
+        schedule)'
+      [components] = '[unconfirmedNameTpl, unconfirmedDurationTpl, unconfirmedMarkTpl, fixButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #unconfirmedNameTpl>
+    
+    
+<gem-text class='unconfirmedName'
+      [value] = 'getUnconfirmedNameValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedDurationTpl>
+    
+    
+<gem-text class='unconfirmedDuration'
+      [value] = 'getUnconfirmedDurationValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedMarkTpl>
+    
+    
+<gem-text class='unconfirmedMark'
+      [value] = 'getUnconfirmedMarkValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #fixButtonTpl>
+    
+    
+<gem-button class='fixButton'
+      [label] = 'getFixButtonLabelForAngular__ChangeDetection(
+        schedule)'
+      (leftClick) = 'fixButtonLeftClick.bind(this)($event, schedule)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #unconfirmedListTpl>
+    
+    
+<gem-column class='unconfirmedList'
+      [height] = 'getUnconfirmedListHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getUnconfirmedListRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sideColumnTpl>
+    
+    
+<gem-column class='sideColumn'
+      [height] = 'getSideColumnHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSideColumnRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[upcomingTitleTpl, upcomingListTpl, unconfirmedTitleTpl, unconfirmedListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #overviewRowTpl>
+    
+    
+<gem-row class='overviewRow'
+      [height] = 'getOverviewRowHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getOverviewRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[calendarColumnTpl, sideColumnTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it8Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt8IterableForAngular__ChangeDetection(); index as cIt8'>
+  
+  
+  
+<ng-template [ngIf]='getGuard9ConditionForAngular__ChangeDetection( schedule)'
+             [ngIfElse]='guard9Else'
+>
+  
+  
+    
+<schedule-editor class='scheduleEditor10'
+      [schedule] = 'getScheduleEditor10ScheduleForAngular__ChangeDetection(
+        schedule)'
+      (closed) = 'scheduleEditor10Closed.bind(this)($event, schedule)'
+>
+</schedule-editor>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard9Else>
+    
+  
+    
+<schedule-details class='scheduleDetails11'
+      [schedule] = 'getScheduleDetails11ScheduleForAngular__ChangeDetection(
+        schedule)'
+      (closed) = 'scheduleDetails11Closed.bind(this)($event, schedule)'
+      (editRequested) = 'scheduleDetails11EditRequested.bind(this)($event, schedule)'
+>
+</schedule-details>
+
+
+
+
+  </ng-template>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dialogBodyTpl>
+    
+    
+<gem-column class='dialogBody'
+      [height] = 'getDialogBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it8Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #scheduleDialogTpl>
+    
+    
+<gem-dialog class='scheduleDialog'
+      [isOpen] = 'getScheduleDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setScheduleDialogIsOpen(
+          $event)'
+      [component] = 'dialogBodyTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

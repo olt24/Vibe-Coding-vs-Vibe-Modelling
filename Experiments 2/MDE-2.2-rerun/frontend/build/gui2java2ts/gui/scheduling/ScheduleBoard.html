@@ -1,0 +1,281 @@
+
+  
+  
+    
+<gem-column class='boardColumn'
+      [rowGap] = 'getBoardColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getBoardColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[watchColumnTpl, exportSchedulesTpl, planRowTpl, scheduleDialogTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let watched of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<schedule-watch class='watch'
+      [schedule] = 'getWatchScheduleForAngular__ChangeDetection(
+        watched)'
+      (changed) = 'watchChanged.bind(this)($event, watched)'
+>
+</schedule-watch>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #watchColumnTpl>
+    
+    
+<gem-column class='watchColumn'
+      [height] = 'getWatchColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #exportSchedulesTpl>
+    
+    
+<schedule-export class='exportSchedules'
+      [schedules] = 'getExportSchedulesSchedulesForAngular__ChangeDetection(
+        )'
+>
+</schedule-export>
+
+
+
+  </ng-template>
+  <ng-template #calendarTpl>
+    
+    
+<month-calendar class='calendar'
+      [schedules] = 'getCalendarSchedulesForAngular__ChangeDetection(
+        )'
+      (picked) = 'calendarPicked.bind(this)($event)'
+>
+</month-calendar>
+
+
+
+  </ng-template>
+  <ng-template #calendarPlaceTpl>
+    
+    
+<gem-column class='calendarPlace'
+      [height] = 'getCalendarPlaceHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[calendarTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sideListsTpl>
+    
+    
+<schedule-side-lists class='sideLists'
+      [schedules] = 'getSideListsSchedulesForAngular__ChangeDetection(
+        )'
+      (edit) = 'sideListsEdit.bind(this)($event)'
+>
+</schedule-side-lists>
+
+
+
+  </ng-template>
+  <ng-template #listPlaceTpl>
+    
+    
+<gem-column class='listPlace'
+      [height] = 'getListPlaceHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[sideListsTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #planRowTpl>
+    
+    
+<gem-row class='planRow'
+      [colGap] = 'getPlanRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPlanRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getPlanRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPlanRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[calendarPlaceTpl, listPlaceTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let chosen of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-column class='chosenPlace'
+      [height] = 'getChosenPlaceHeightForAngular__ChangeDetection(
+        chosen)'
+      [components] = '[guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection( chosen)'
+             [ngIfElse]='guard2Else'
+>
+  
+  
+    
+<schedule-editor class='editor'
+      [schedule] = 'getEditorScheduleForAngular__ChangeDetection(
+        chosen)'
+      (done) = 'editorDone.bind(this)($event, chosen)'
+>
+</schedule-editor>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard2Else>
+    
+  
+    
+<schedule-details class='details'
+      [schedule] = 'getDetailsScheduleForAngular__ChangeDetection(
+        chosen)'
+      (edit) = 'detailsEdit.bind(this)($event, chosen)'
+      (done) = 'detailsDone.bind(this)($event, chosen)'
+>
+</schedule-details>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #goneTextTpl>
+    
+    
+<gem-text class='goneText'
+      [value] = 'getGoneTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getGoneTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #goneButtonTpl>
+    
+    
+<gem-button class='goneButton'
+      [label] = 'getGoneButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'goneButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='goneBody'
+      [rowGap] = 'getGoneBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getGoneBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[goneTextTpl, goneButtonTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #scheduleDialogBodyTpl>
+    
+    
+<gem-column class='scheduleDialogBody'
+      [rowGap] = 'getScheduleDialogBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getScheduleDialogBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #scheduleDialogTpl>
+    
+    
+<gem-dialog class='scheduleDialog'
+      [isOpen] = 'getScheduleDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setScheduleDialogIsOpen(
+          $event)'
+      [component] = 'scheduleDialogBodyTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

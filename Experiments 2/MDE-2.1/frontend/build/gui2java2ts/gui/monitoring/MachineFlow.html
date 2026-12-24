@@ -1,0 +1,766 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, flowGridTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let sorting of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-button class='sortingNode'
+      [width] = 'getSortingNodeWidthForAngular__ChangeDetection(
+        sorting)'
+      [height] = 'getSortingNodeHeightForAngular__ChangeDetection(
+        sorting)'
+      [margin] = 'getSortingNodeMarginForAngular__ChangeDetection(
+        sorting)'
+      (leftClick) = 'sortingNodeLeftClick.bind(this)($event, sorting)'
+      [content] = '[sortingNameTpl, sortingStateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #sortingNameTpl>
+    
+    
+<gem-text class='sortingName'
+      [value] = 'getSortingNameValueForAngular__ChangeDetection(
+        sorting)'
+      [weight] = 'getSortingNameWeightForAngular__ChangeDetection(
+        sorting)'
+      [height] = 'getSortingNameHeightForAngular__ChangeDetection(
+        sorting)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #sortingStateTpl>
+    
+    
+<state-badge class='sortingState'
+      [machine] = 'getSortingStateMachineForAngular__ChangeDetection(
+        sorting)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #sortingSlotTpl>
+    
+    
+<gem-column class='sortingSlot'
+      [height] = 'getSortingSlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #sortingCellTpl>
+    
+    
+<gem-grid-cell class='sortingCell'
+      [a] = 'getSortingCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'sortingSlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #sortingToGripper1Tpl>
+    
+    
+<gem-icon class='sortingToGripper1'
+      [name] = 'getSortingToGripper1NameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #sortingToGripper1CellTpl>
+    
+    
+<gem-grid-cell class='sortingToGripper1Cell'
+      [a] = 'getSortingToGripper1CellAForAngular__ChangeDetection(
+        )'
+      [content] = 'sortingToGripper1Tpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let gripper1 of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-button class='gripper1Node'
+      [width] = 'getGripper1NodeWidthForAngular__ChangeDetection(
+        gripper1)'
+      [height] = 'getGripper1NodeHeightForAngular__ChangeDetection(
+        gripper1)'
+      [margin] = 'getGripper1NodeMarginForAngular__ChangeDetection(
+        gripper1)'
+      (leftClick) = 'gripper1NodeLeftClick.bind(this)($event, gripper1)'
+      [content] = '[gripper1NameTpl, gripper1StateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #gripper1NameTpl>
+    
+    
+<gem-text class='gripper1Name'
+      [value] = 'getGripper1NameValueForAngular__ChangeDetection(
+        gripper1)'
+      [weight] = 'getGripper1NameWeightForAngular__ChangeDetection(
+        gripper1)'
+      [height] = 'getGripper1NameHeightForAngular__ChangeDetection(
+        gripper1)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gripper1StateTpl>
+    
+    
+<state-badge class='gripper1State'
+      [machine] = 'getGripper1StateMachineForAngular__ChangeDetection(
+        gripper1)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #gripper1SlotTpl>
+    
+    
+<gem-column class='gripper1Slot'
+      [height] = 'getGripper1SlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #gripper1CellTpl>
+    
+    
+<gem-grid-cell class='gripper1Cell'
+      [a] = 'getGripper1CellAForAngular__ChangeDetection(
+        )'
+      [content] = 'gripper1SlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #gripper1ToBeltTpl>
+    
+    
+<gem-icon class='gripper1ToBelt'
+      [name] = 'getGripper1ToBeltNameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #gripper1ToBeltCellTpl>
+    
+    
+<gem-grid-cell class='gripper1ToBeltCell'
+      [a] = 'getGripper1ToBeltCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'gripper1ToBeltTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let belt of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-button class='beltNode'
+      [width] = 'getBeltNodeWidthForAngular__ChangeDetection(
+        belt)'
+      [height] = 'getBeltNodeHeightForAngular__ChangeDetection(
+        belt)'
+      [margin] = 'getBeltNodeMarginForAngular__ChangeDetection(
+        belt)'
+      (leftClick) = 'beltNodeLeftClick.bind(this)($event, belt)'
+      [content] = '[beltNameTpl, beltStateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #beltNameTpl>
+    
+    
+<gem-text class='beltName'
+      [value] = 'getBeltNameValueForAngular__ChangeDetection(
+        belt)'
+      [weight] = 'getBeltNameWeightForAngular__ChangeDetection(
+        belt)'
+      [height] = 'getBeltNameHeightForAngular__ChangeDetection(
+        belt)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #beltStateTpl>
+    
+    
+<state-badge class='beltState'
+      [machine] = 'getBeltStateMachineForAngular__ChangeDetection(
+        belt)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #beltSlotTpl>
+    
+    
+<gem-column class='beltSlot'
+      [height] = 'getBeltSlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #beltCellTpl>
+    
+    
+<gem-grid-cell class='beltCell'
+      [a] = 'getBeltCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'beltSlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #beltToGripper2Tpl>
+    
+    
+<gem-icon class='beltToGripper2'
+      [name] = 'getBeltToGripper2NameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #beltToGripper2CellTpl>
+    
+    
+<gem-grid-cell class='beltToGripper2Cell'
+      [a] = 'getBeltToGripper2CellAForAngular__ChangeDetection(
+        )'
+      [content] = 'beltToGripper2Tpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let gripper2 of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-button class='gripper2Node'
+      [width] = 'getGripper2NodeWidthForAngular__ChangeDetection(
+        gripper2)'
+      [height] = 'getGripper2NodeHeightForAngular__ChangeDetection(
+        gripper2)'
+      [margin] = 'getGripper2NodeMarginForAngular__ChangeDetection(
+        gripper2)'
+      (leftClick) = 'gripper2NodeLeftClick.bind(this)($event, gripper2)'
+      [content] = '[gripper2NameTpl, gripper2StateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #gripper2NameTpl>
+    
+    
+<gem-text class='gripper2Name'
+      [value] = 'getGripper2NameValueForAngular__ChangeDetection(
+        gripper2)'
+      [weight] = 'getGripper2NameWeightForAngular__ChangeDetection(
+        gripper2)'
+      [height] = 'getGripper2NameHeightForAngular__ChangeDetection(
+        gripper2)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gripper2StateTpl>
+    
+    
+<state-badge class='gripper2State'
+      [machine] = 'getGripper2StateMachineForAngular__ChangeDetection(
+        gripper2)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #gripper2SlotTpl>
+    
+    
+<gem-column class='gripper2Slot'
+      [height] = 'getGripper2SlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #gripper2CellTpl>
+    
+    
+<gem-grid-cell class='gripper2Cell'
+      [a] = 'getGripper2CellAForAngular__ChangeDetection(
+        )'
+      [content] = 'gripper2SlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #gripper2ToHighBayTpl>
+    
+    
+<gem-icon class='gripper2ToHighBay'
+      [name] = 'getGripper2ToHighBayNameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #gripper2ToHighBayCellTpl>
+    
+    
+<gem-grid-cell class='gripper2ToHighBayCell'
+      [a] = 'getGripper2ToHighBayCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'gripper2ToHighBayTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let highBay of getIt5IterableForAngular__ChangeDetection(); index as cIt5'>
+  
+  
+    
+<gem-button class='highBayNode'
+      [width] = 'getHighBayNodeWidthForAngular__ChangeDetection(
+        highBay)'
+      [height] = 'getHighBayNodeHeightForAngular__ChangeDetection(
+        highBay)'
+      [margin] = 'getHighBayNodeMarginForAngular__ChangeDetection(
+        highBay)'
+      (leftClick) = 'highBayNodeLeftClick.bind(this)($event, highBay)'
+      [content] = '[highBayNameTpl, highBayStateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #highBayNameTpl>
+    
+    
+<gem-text class='highBayName'
+      [value] = 'getHighBayNameValueForAngular__ChangeDetection(
+        highBay)'
+      [weight] = 'getHighBayNameWeightForAngular__ChangeDetection(
+        highBay)'
+      [height] = 'getHighBayNameHeightForAngular__ChangeDetection(
+        highBay)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #highBayStateTpl>
+    
+    
+<state-badge class='highBayState'
+      [machine] = 'getHighBayStateMachineForAngular__ChangeDetection(
+        highBay)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #highBaySlotTpl>
+    
+    
+<gem-column class='highBaySlot'
+      [height] = 'getHighBaySlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #highBayCellTpl>
+    
+    
+<gem-grid-cell class='highBayCell'
+      [a] = 'getHighBayCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'highBaySlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #gripper2ToOvenTpl>
+    
+    
+<gem-icon class='gripper2ToOven'
+      [name] = 'getGripper2ToOvenNameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #ovenToGripper2Tpl>
+    
+    
+<gem-icon class='ovenToGripper2'
+      [name] = 'getOvenToGripper2NameForAngular__ChangeDetection(
+        )'
+>
+</gem-icon>
+
+
+
+  </ng-template>
+  <ng-template #ovenLinksTpl>
+    
+    
+<gem-row class='ovenLinks'
+      [hAlign] = 'getOvenLinksHAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getOvenLinksColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getOvenLinksHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[gripper2ToOvenTpl, ovenToGripper2Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #ovenLinksCellTpl>
+    
+    
+<gem-grid-cell class='ovenLinksCell'
+      [a] = 'getOvenLinksCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'ovenLinksTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #it6Tpl>
+    
+  
+  <ng-container *ngFor='let oven of getIt6IterableForAngular__ChangeDetection(); index as cIt6'>
+  
+  
+    
+<gem-button class='ovenNode'
+      [width] = 'getOvenNodeWidthForAngular__ChangeDetection(
+        oven)'
+      [height] = 'getOvenNodeHeightForAngular__ChangeDetection(
+        oven)'
+      [margin] = 'getOvenNodeMarginForAngular__ChangeDetection(
+        oven)'
+      (leftClick) = 'ovenNodeLeftClick.bind(this)($event, oven)'
+      [content] = '[ovenNameTpl, ovenStateTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #ovenNameTpl>
+    
+    
+<gem-text class='ovenName'
+      [value] = 'getOvenNameValueForAngular__ChangeDetection(
+        oven)'
+      [weight] = 'getOvenNameWeightForAngular__ChangeDetection(
+        oven)'
+      [height] = 'getOvenNameHeightForAngular__ChangeDetection(
+        oven)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #ovenStateTpl>
+    
+    
+<state-badge class='ovenState'
+      [machine] = 'getOvenStateMachineForAngular__ChangeDetection(
+        oven)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #ovenSlotTpl>
+    
+    
+<gem-column class='ovenSlot'
+      [height] = 'getOvenSlotHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it6Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #ovenCellTpl>
+    
+    
+<gem-grid-cell class='ovenCell'
+      [a] = 'getOvenCellAForAngular__ChangeDetection(
+        )'
+      [content] = 'ovenSlotTpl'
+>
+</gem-grid-cell>
+
+
+
+  </ng-template>
+  <ng-template #flowGridTpl>
+    
+    
+<gem-grid class='flowGrid'
+      [x] = 'getFlowGridXForAngular__ChangeDetection(
+        )'
+      [y] = 'getFlowGridYForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getFlowGridRowGapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getFlowGridColGapForAngular__ChangeDetection(
+        )'
+      [cells] = '[sortingCellTpl, sortingToGripper1CellTpl, gripper1CellTpl, gripper1ToBeltCellTpl, beltCellTpl, beltToGripper2CellTpl, gripper2CellTpl, gripper2ToHighBayCellTpl, highBayCellTpl, ovenLinksCellTpl, ovenCellTpl, ]'
+>
+</gem-grid>
+
+
+
+  </ng-template>
+  <ng-template #it7Tpl>
+    
+  
+  <ng-container *ngFor='let selectedMachine of getIt7IterableForAngular__ChangeDetection(); index as cIt7'>
+  
+  
+    
+<machine-details class='shownDetails'
+      [machine] = 'getShownDetailsMachineForAngular__ChangeDetection(
+        selectedMachine)'
+>
+</machine-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #selectedDetailsTpl>
+    
+    
+<gem-column class='selectedDetails'
+      [height] = 'getSelectedDetailsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #closeButtonTpl>
+    
+    
+<gem-button class='closeButton'
+      [label] = 'getCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #detailsPanelTpl>
+    
+    
+<gem-column class='detailsPanel'
+      [rowGap] = 'getDetailsPanelRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsPanelHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[selectedDetailsTpl, closeButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'detailsPanelTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

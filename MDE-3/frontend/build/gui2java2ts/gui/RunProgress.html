@@ -1,0 +1,120 @@
+
+  
+  
+    
+<gem-column class='progressColumn'
+      [height] = 'getProgressColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[timeTextTpl, percentTextTpl, barRowTpl, packagesTextTpl, overheatingTextTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #timeTextTpl>
+    
+    
+<gem-text class='timeText'
+      [value] = 'getTimeTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #percentTextTpl>
+    
+    
+<gem-text class='percentText'
+      [value] = 'getPercentTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let segment of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection( segment)'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='filledSegment'
+      [components] = '[]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-column class='emptySegment'
+      [components] = '[]'
+>
+</gem-column>
+
+
+
+
+  </ng-template>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #barRowTpl>
+    
+    
+<gem-row class='barRow'
+      [height] = 'getBarRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #packagesTextTpl>
+    
+    
+<gem-text class='packagesText'
+      [value] = 'getPackagesTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #overheatingTextTpl>
+    
+    
+<gem-text class='overheatingText'
+      [value] = 'getOverheatingTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+

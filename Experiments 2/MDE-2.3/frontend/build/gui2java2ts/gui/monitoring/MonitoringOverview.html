@@ -1,0 +1,229 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [heading] = 'getNavContainer0HeadingForAngular__ChangeDetection(
+        )'
+      [content] = '[viewToggleTpl, overviewTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #viewToggleTpl>
+    
+    
+<gem-button class='viewToggle'
+      [label] = 'getViewToggleLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'viewToggleLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-button class='rowEntry'
+      [width] = 'getRowEntryWidthForAngular__ChangeDetection(
+        m)'
+      (leftClick) = 'rowEntryLeftClick.bind(this)($event, m)'
+      [content] = '[rowNameTpl, stateBadge3Tpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #rowNameTpl>
+    
+    
+<gem-text class='rowName'
+      [value] = 'getRowNameValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge3Tpl>
+    
+    
+<state-badge class='stateBadge3'
+      [state] = 'getStateBadge3StateForAngular__ChangeDetection(
+        m)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-button class='cardEntry'
+      (leftClick) = 'cardEntryLeftClick.bind(this)($event, m)'
+      [content] = '[cardNameTpl, stateBadge5Tpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #cardNameTpl>
+    
+    
+<gem-text class='cardName'
+      [value] = 'getCardNameValueForAngular__ChangeDetection(
+        m)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge5Tpl>
+    
+    
+<state-badge class='stateBadge5'
+      [state] = 'getStateBadge5StateForAngular__ChangeDetection(
+        m)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='machineRows'
+      [height] = 'getMachineRowsHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineRowsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-row class='machineCards'
+      [height] = 'getMachineCardsHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getMachineCardsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getMachineCardsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineCardsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-row>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #overviewTpl>
+    
+    
+<gem-column class='overview'
+      [height] = 'getOverviewHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it6Tpl>
+    
+  
+  <ng-container *ngFor='let selected of getIt6IterableForAngular__ChangeDetection(); index as cIt6'>
+  
+  
+    
+<machine-details class='machineDetails7'
+      [machine] = 'getMachineDetails7MachineForAngular__ChangeDetection(
+        selected)'
+>
+</machine-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dialogBodyTpl>
+    
+    
+<gem-column class='dialogBody'
+      [height] = 'getDialogBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it6Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'dialogBodyTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

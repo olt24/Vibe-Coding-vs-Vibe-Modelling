@@ -1,0 +1,152 @@
+
+  
+  
+    
+<gem-column class='sideBox'
+      [height] = 'getSideBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSideBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[sideTitleTpl, totalLinesTpl, expandButtonTpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #sideTitleTpl>
+    
+    
+<gem-text class='sideTitle'
+      [value] = 'getSideTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<gem-row class='totalLine'
+      [height] = 'getTotalLineHeightForAngular__ChangeDetection(
+        label)'
+      [hAlign] = 'getTotalLineHAlignForAngular__ChangeDetection(
+        label)'
+      [colGap] = 'getTotalLineColGapForAngular__ChangeDetection(
+        label)'
+      [components] = '[totalLabelTpl, totalValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #totalLabelTpl>
+    
+    
+<gem-text class='totalLabel'
+      [value] = 'getTotalLabelValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #totalValueTpl>
+    
+    
+<gem-text class='totalValue'
+      [value] = 'getTotalValueValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #totalLinesTpl>
+    
+    
+<gem-column class='totalLines'
+      [height] = 'getTotalLinesHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getTotalLinesRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #expandButtonTpl>
+    
+    
+<gem-button class='expandButton'
+      [label] = 'getExpandButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'expandButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let slot of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<machine-result class='machineResult3'
+      [slot] = 'getMachineResult3SlotForAngular__ChangeDetection(
+        slot)'
+>
+</machine-result>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='machineList'
+      [height] = 'getMachineListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

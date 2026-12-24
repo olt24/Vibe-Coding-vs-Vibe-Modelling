@@ -1,0 +1,97 @@
+
+  
+  
+    
+<gem-column class='dayBox'
+      [rowGap] = 'getDayBoxRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDayBoxHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, dayEntriesTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<gem-text class='outsideNumber'
+      [value] = 'getOutsideNumberValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getOutsideNumberHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-text class='dayNumber'
+      [value] = 'getDayNumberValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getDayNumberHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<calendar-chip class='chip'
+      [schedule] = 'getChipScheduleForAngular__ChangeDetection(
+        schedule)'
+      [cell] = 'getChipCellForAngular__ChangeDetection(
+        schedule)'
+      (picked) = 'chipPicked.bind(this)($event, schedule)'
+>
+</calendar-chip>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #dayEntriesTpl>
+    
+    
+<gem-column class='dayEntries'
+      [rowGap] = 'getDayEntriesRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDayEntriesHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

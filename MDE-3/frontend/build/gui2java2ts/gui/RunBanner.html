@@ -1,0 +1,230 @@
+
+  
+  
+    
+<gem-column class='bannerColumn'
+      [height] = 'getBannerColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard0Tpl, guard1Tpl, resultsDialogTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #activeTextTpl>
+    
+    
+<gem-text class='activeText'
+      [value] = 'getActiveTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bannerProgressTpl>
+    
+    
+<run-progress class='bannerProgress'
+      [simulationService] = 'getBannerProgressSimulationServiceForAngular__ChangeDetection(
+        )'
+>
+</run-progress>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='activeBanner'
+      [height] = 'getActiveBannerHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[activeTextTpl, bannerProgressTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #endedTextTpl>
+    
+    
+<gem-text class='endedText'
+      [value] = 'getEndedTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-button class='openResultsButton'
+      [label] = 'getOpenResultsButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'openResultsButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #dismissButtonTpl>
+    
+    
+<gem-button class='dismissButton'
+      [label] = 'getDismissButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'dismissButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-row class='endedBanner'
+      [height] = 'getEndedBannerHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[endedTextTpl, guard2Tpl, dismissButtonTpl, ]'
+>
+</gem-row>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #dialogTextTpl>
+    
+    
+<gem-text class='dialogText'
+      [value] = 'getDialogTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #dialogOpenButtonTpl>
+    
+    
+<gem-button class='dialogOpenButton'
+      [label] = 'getDialogOpenButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'dialogOpenButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #dialogCloseButtonTpl>
+    
+    
+<gem-button class='dialogCloseButton'
+      [label] = 'getDialogCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'dialogCloseButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #dialogButtonsTpl>
+    
+    
+<gem-row class='dialogButtons'
+      [height] = 'getDialogButtonsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[dialogOpenButtonTpl, dialogCloseButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn4Tpl>
+    
+    
+<gem-column class='gemColumn4'
+      [height] = 'getGemColumn4HeightForAngular__ChangeDetection(
+        )'
+      [components] = '[dialogTextTpl, dialogButtonsTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #gemCard3Tpl>
+    
+    
+<gem-card class='gemCard3'
+      [title] = 'getGemCard3TitleForAngular__ChangeDetection(
+        )'
+      [component] = 'gemColumn4Tpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #resultsDialogTpl>
+    
+    
+<gem-dialog class='resultsDialog'
+      [isOpen] = 'getResultsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setResultsDialogIsOpen(
+          $event)'
+      [component] = 'gemCard3Tpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

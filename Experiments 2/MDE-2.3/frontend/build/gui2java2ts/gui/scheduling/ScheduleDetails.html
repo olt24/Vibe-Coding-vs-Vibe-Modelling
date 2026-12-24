@@ -1,0 +1,171 @@
+
+  
+  
+    
+<gem-column class='detailsBox'
+      [height] = 'getDetailsBoxHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDetailsBoxRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[detailsTitleTpl, detailLinesTpl, guard1Tpl, detailActionsTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #detailsTitleTpl>
+    
+    
+<gem-text class='detailsTitle'
+      [value] = 'getDetailsTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<gem-row class='detailLine'
+      [height] = 'getDetailLineHeightForAngular__ChangeDetection(
+        label)'
+      [hAlign] = 'getDetailLineHAlignForAngular__ChangeDetection(
+        label)'
+      [colGap] = 'getDetailLineColGapForAngular__ChangeDetection(
+        label)'
+      [components] = '[detailLabelTpl, detailValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #detailLabelTpl>
+    
+    
+<gem-text class='detailLabel'
+      [value] = 'getDetailLabelValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailValueTpl>
+    
+    
+<gem-text class='detailValue'
+      [value] = 'getDetailValueValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #detailLinesTpl>
+    
+    
+<gem-column class='detailLines'
+      [height] = 'getDetailLinesHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDetailLinesRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='confirmHint'
+      [value] = 'getConfirmHintValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #editButtonTpl>
+    
+    
+<gem-button class='editButton'
+      [label] = 'getEditButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'editButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #deleteButtonTpl>
+    
+    
+<gem-button class='deleteButton'
+      [label] = 'getDeleteButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'deleteButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #closeButtonTpl>
+    
+    
+<gem-button class='closeButton'
+      [label] = 'getCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #detailActionsTpl>
+    
+    
+<gem-row class='detailActions'
+      [height] = 'getDetailActionsHeightForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getDetailActionsColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[editButtonTpl, deleteButtonTpl, closeButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+

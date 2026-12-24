@@ -1,0 +1,241 @@
+
+  
+  
+    
+<gem-column class='form'
+      [height] = 'getFormHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getFormRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[formTitleTpl, scheduleFieldsTpl, timingFieldsTpl, guard0Tpl, createButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #formTitleTpl>
+    
+    
+<gem-text class='formTitle'
+      [value] = 'getFormTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #descriptionFieldTpl>
+    
+    
+<gem-text-input class='descriptionField'
+      [labelText] = 'getDescriptionFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDescriptionFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDescriptionFieldEntry(
+          $event)'
+      [width] = 'getDescriptionFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #machineFieldTpl>
+    
+    
+<gem-dropdown-input class='machineField'
+      [labelText] = 'getMachineFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getMachineFieldOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMachineFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMachineFieldEntry(
+          $event)'
+      [width] = 'getMachineFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #dateFieldTpl>
+    
+    
+<gem-text-input class='dateField'
+      [labelText] = 'getDateFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getDateFieldInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDateFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDateFieldEntry(
+          $event)'
+      [width] = 'getDateFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #scheduleFieldsTpl>
+    
+    
+<gem-row class='scheduleFields'
+      [height] = 'getScheduleFieldsHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getScheduleFieldsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getScheduleFieldsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getScheduleFieldsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[descriptionFieldTpl, machineFieldTpl, dateFieldTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #durationFieldTpl>
+    
+    
+<gem-text-input class='durationField'
+      [labelText] = 'getDurationFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getDurationFieldInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationFieldEntry(
+          $event)'
+      [width] = 'getDurationFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #durationUnitFieldTpl>
+    
+    
+<gem-dropdown-input class='durationUnitField'
+      [labelText] = 'getDurationUnitFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getDurationUnitFieldOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDurationUnitFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDurationUnitFieldEntry(
+          $event)'
+      [width] = 'getDurationUnitFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #intervalFieldTpl>
+    
+    
+<gem-text-input class='intervalField'
+      [labelText] = 'getIntervalFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getIntervalFieldInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getIntervalFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setIntervalFieldEntry(
+          $event)'
+      [width] = 'getIntervalFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #intervalUnitFieldTpl>
+    
+    
+<gem-dropdown-input class='intervalUnitField'
+      [labelText] = 'getIntervalUnitFieldLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getIntervalUnitFieldOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getIntervalUnitFieldEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setIntervalUnitFieldEntry(
+          $event)'
+      [width] = 'getIntervalUnitFieldWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #timingFieldsTpl>
+    
+    
+<gem-row class='timingFields'
+      [height] = 'getTimingFieldsHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getTimingFieldsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getTimingFieldsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getTimingFieldsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[durationFieldTpl, durationUnitFieldTpl, intervalFieldTpl, intervalUnitFieldTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='formError'
+      [value] = 'getFormErrorValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #createButtonTpl>
+    
+    
+<gem-button class='createButton'
+      [label] = 'getCreateButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'createButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+

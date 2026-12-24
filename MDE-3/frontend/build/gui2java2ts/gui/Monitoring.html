@@ -1,0 +1,244 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [simulationService] = 'getNavContainer0SimulationServiceForAngular__ChangeDetection(
+        )'
+      [content] = '[pageColumnTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #gemText1Tpl>
+    
+    
+<gem-text class='gemText1'
+      [value] = 'getGemText1ValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #sourceLabelTpl>
+    
+    
+<gem-text class='sourceLabel'
+      [value] = 'getSourceLabelValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerRowTpl>
+    
+    
+<gem-row class='headerRow'
+      [components] = '[gemText1Tpl, sourceLabelTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #schematicTpl>
+    
+    
+<line-schematic class='schematic'
+      [sortingLine01State] = 'getSchematicSortingLine01StateForAngular__ChangeDetection(
+        )'
+      [vacuumGripper02State] = 'getSchematicVacuumGripper02StateForAngular__ChangeDetection(
+        )'
+      [conveyorBelt01State] = 'getSchematicConveyorBelt01StateForAngular__ChangeDetection(
+        )'
+      [vacuumGripper01State] = 'getSchematicVacuumGripper01StateForAngular__ChangeDetection(
+        )'
+      [multiProcessing01State] = 'getSchematicMultiProcessing01StateForAngular__ChangeDetection(
+        )'
+      [highBay01State] = 'getSchematicHighBay01StateForAngular__ChangeDetection(
+        )'
+      [simPackages] = 'getSchematicSimPackagesForAngular__ChangeDetection(
+        )'
+>
+</line-schematic>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let machine of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-button class='cardButton'
+      (leftClick) = 'cardButtonLeftClick.bind(this)($event, machine)'
+      [content] = '[machineCardTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #gemText4Tpl>
+    
+    
+<gem-text class='gemText4'
+      [value] = 'getGemText4ValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText5Tpl>
+    
+    
+<gem-text class='gemText5'
+      [value] = 'getGemText5ValueForAngular__ChangeDetection(
+        machine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #activityChartTpl>
+    
+    
+<gem-time-series-chart class='activityChart'
+      [data] = 'getActivityChartDataForAngular__ChangeDetection(
+        machine)'
+      [viewPort] = 'getActivityChartViewPortForAngular__ChangeDetection(
+        machine)'
+      [hideLiveDataToggle] = 'getActivityChartHideLiveDataToggleForAngular__ChangeDetection(
+        machine)'
+      [height] = 'getActivityChartHeightForAngular__ChangeDetection(
+        machine)'
+>
+</gem-time-series-chart>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn3Tpl>
+    
+    
+<gem-column class='gemColumn3'
+      [components] = '[gemText4Tpl, gemText5Tpl, activityChartTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #machineCardTpl>
+    
+    
+<gem-card class='machineCard'
+      [title] = 'getMachineCardTitleForAngular__ChangeDetection(
+        machine)'
+      [component] = 'gemColumn3Tpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #cardRowTpl>
+    
+    
+<gem-row class='cardRow'
+      [wrap] = 'getCardRowWrapForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it8Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt8IterableForAngular__ChangeDetection(); index as cIt8'>
+  
+  
+    
+<gem-text class='gemText9'
+      [value] = 'getGemText9ValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn7Tpl>
+    
+    
+<gem-column class='gemColumn7'
+      [components] = '[it8Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #gemCard6Tpl>
+    
+    
+<gem-card class='gemCard6'
+      [title] = 'getGemCard6TitleForAngular__ChangeDetection(
+        )'
+      [component] = 'gemColumn7Tpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'gemCard6Tpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+  <ng-template #pageColumnTpl>
+    
+    
+<gem-column class='pageColumn'
+      [components] = '[headerRowTpl, schematicTpl, cardRowTpl, detailsDialogTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

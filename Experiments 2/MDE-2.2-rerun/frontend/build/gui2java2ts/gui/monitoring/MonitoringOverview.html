@@ -1,0 +1,167 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[viewHeadingTpl, layoutSwitchTpl, guard1Tpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #viewHeadingTpl>
+    
+    
+<gem-text class='viewHeading'
+      [value] = 'getViewHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getViewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #cardsButtonTpl>
+    
+    
+<gem-button class='cardsButton'
+      [label] = 'getCardsButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'cardsButtonLeftClick.bind(this)($event)'
+      [disabled] = 'getCardsButtonDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #listButtonTpl>
+    
+    
+<gem-button class='listButton'
+      [label] = 'getListButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'listButtonLeftClick.bind(this)($event)'
+      [disabled] = 'getListButtonDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #layoutSwitchTpl>
+    
+    
+<gem-row class='layoutSwitch'
+      [colGap] = 'getLayoutSwitchColGapForAngular__ChangeDetection(
+        )'
+      [width] = 'getLayoutSwitchWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getLayoutSwitchHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[cardsButtonTpl, listButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<machine-entry class='rowItem'
+      [machine] = 'getRowItemMachineForAngular__ChangeDetection(
+        m)'
+      [asRow] = 'getRowItemAsRowForAngular__ChangeDetection(
+        m)'
+>
+</machine-entry>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let c of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<machine-entry class='cardItem'
+      [machine] = 'getCardItemMachineForAngular__ChangeDetection(
+        c)'
+      [asRow] = 'getCardItemAsRowForAngular__ChangeDetection(
+        c)'
+>
+</machine-entry>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-column class='machineList'
+      [rowGap] = 'getMachineListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachineListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-row class='machineCards'
+      [wrap] = 'getMachineCardsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getMachineCardsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getMachineCardsRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachineCardsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-row>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+

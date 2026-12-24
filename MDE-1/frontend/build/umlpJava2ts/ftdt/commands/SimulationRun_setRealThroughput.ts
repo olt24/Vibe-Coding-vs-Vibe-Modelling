@@ -1,0 +1,66 @@
+/* Generated from Java with JSweet 3.2.3-UMLP-SNAPSHOT - http://www.jsweet.org */
+import { IUMLPList } from '@umlp/commonj2ts';
+import { UMLPArrayList } from '@umlp/commonj2ts';
+import { Log } from '@umlp/commonj2ts';
+import { Command } from '@umlp/commonj2ts';
+import { StatusResult } from '@umlp/commonj2ts';
+import { ValidationResult } from '@umlp/commonj2ts';
+import { GeneralErrorCollector } from '@umlp/commonj2ts';
+import { NotificationScope } from '@umlp/commonj2ts';
+import { LogUtil } from '@umlp/commonj2ts';
+
+export class SimulationRun_setRealThroughput extends Command<void> {
+    gemId: number;
+
+    realThroughput: number;
+
+    public constructor(gemId: number, realThroughput: number) {
+        super("ftdt.commands.SimulationRun_setRealThroughput");
+        if (this.gemId === undefined) { this.gemId = 0; }
+        if (this.realThroughput === undefined) { this.realThroughput = null; }
+        this.gemId = gemId;
+        this.realThroughput = realThroughput;
+    }
+
+    public async doAction(): Promise<StatusResult> {
+        Log.trace("Executing set_realThroughput to " + this.realThroughput + " on simulationRun " + this.gemId, LogUtil.getLoggerName());
+        const simulationRunOpt: (SimulationRun | null) = await FtdtManager.simulationRunOpt(this.gemId);
+        if ((simulationRunOpt != null)){
+            await ((v) => { if (v == null) throw new Error('NoSuchElementException'); return v; })(simulationRunOpt).setRealThroughput$java_lang_Double$umlp_backendrte_common_NotificationScope(this.realThroughput, NotificationScope.LOCAL);
+            return StatusResult.ok(this.getId());
+        } else {
+            GeneralErrorCollector.reportSyncError();
+            return StatusResult.error(this.getId());
+        }
+    }
+
+    public async checkAccessPolicy(): Promise<boolean> {
+        const ap: SimulationRunAccessPolicy = new SimulationRunAccessPolicy();
+        return ap.checkUpdatePermission(this);
+    }
+
+    public getEffectedGemIds(): Array<number> {
+        return [this.getGemId()];
+    }
+
+    public getGemId(): number {
+        return this.gemId;
+    }
+
+    public getRealThroughput(): number {
+        return this.realThroughput;
+    }
+}
+SimulationRun_setRealThroughput["__class"] = "ftdt.commands.SimulationRun_setRealThroughput";
+
+
+
+
+import { SimulationRunAccessPolicy } from 'ftdt/SimulationRunAccessPolicy';
+
+
+import { SimulationRun } from 'ftdt/SimulationRun';
+
+
+import { FtdtManager } from 'ftdt/FtdtManager';
+

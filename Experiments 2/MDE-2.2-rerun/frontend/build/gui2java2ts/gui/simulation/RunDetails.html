@@ -1,0 +1,247 @@
+
+  
+  
+    
+<gem-column class='detailsColumn'
+      [rowGap] = 'getDetailsColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[titleTextTpl, summaryTextTpl, totalsGridTpl, guard4Tpl, exportRunTpl, slotColumnTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #titleTextTpl>
+    
+    
+<gem-text class='titleText'
+      [value] = 'getTitleTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getTitleTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #summaryTextTpl>
+    
+    
+<gem-text class='summaryText'
+      [value] = 'getSummaryTextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getSummaryTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText0Tpl>
+    
+    
+<gem-text class='gemText0'
+      [value] = 'getGemText0ValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #modeValueTpl>
+    
+    
+<gem-text class='modeValue'
+      [value] = 'getModeValueValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText1Tpl>
+    
+    
+<gem-text class='gemText1'
+      [value] = 'getGemText1ValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machinesValueTpl>
+    
+    
+<gem-text class='machinesValue'
+      [value] = 'getMachinesValueValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText2Tpl>
+    
+    
+<gem-text class='gemText2'
+      [value] = 'getGemText2ValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #totalValueTpl>
+    
+    
+<gem-text class='totalValue'
+      [value] = 'getTotalValueValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #gemText3Tpl>
+    
+    
+<gem-text class='gemText3'
+      [value] = 'getGemText3ValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #averageValueTpl>
+    
+    
+<gem-text class='averageValue'
+      [value] = 'getAverageValueValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #totalsGridTpl>
+    
+    
+<gem-grid class='totalsGrid'
+      [colGap] = 'getTotalsGridColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getTotalsGridRowGapForAngular__ChangeDetection(
+        )'
+      [rows] = '[[gemText0Tpl, modeValueTpl, ], [gemText1Tpl, machinesValueTpl, ], [gemText2Tpl, totalValueTpl, ], [gemText3Tpl, averageValueTpl, ], ]'
+>
+</gem-grid>
+
+
+
+  </ng-template>
+  <ng-template #guard4Tpl>
+    
+  
+<ng-template [ngIf]='getGuard4ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard4Else'
+>
+  
+  
+    
+<gem-button class='stopButton'
+      [label] = 'getStopButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'stopButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard4Else>
+    
+  
+    
+<gem-button class='restartButton'
+      [label] = 'getRestartButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'restartButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #exportRunTpl>
+    
+    
+<run-export class='exportRun'
+      [run] = 'getExportRunRunForAngular__ChangeDetection(
+        )'
+      [config] = 'getExportRunConfigForAngular__ChangeDetection(
+        )'
+>
+</run-export>
+
+
+
+  </ng-template>
+  <ng-template #it5Tpl>
+    
+  
+  <ng-container *ngFor='let slot of getIt5IterableForAngular__ChangeDetection(); index as cIt5'>
+  
+  
+    
+<slot-details class='slotDetails'
+      [slot] = 'getSlotDetailsSlotForAngular__ChangeDetection(
+        slot)'
+      [config] = 'getSlotDetailsConfigForAngular__ChangeDetection(
+        slot)'
+>
+</slot-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #slotColumnTpl>
+    
+    
+<gem-column class='slotColumn'
+      [rowGap] = 'getSlotColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

@@ -1,0 +1,60 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[viewHeadingTpl, newRunTpl, importRunTpl, runsTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #viewHeadingTpl>
+    
+    
+<gem-text class='viewHeading'
+      [value] = 'getViewHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getViewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #newRunTpl>
+    
+    
+<new-run-form class='newRun'
+      [simulations] = 'getNewRunSimulationsForAngular__ChangeDetection(
+        )'
+>
+</new-run-form>
+
+
+
+  </ng-template>
+  <ng-template #importRunTpl>
+    
+    
+<run-import class='importRun'
+>
+</run-import>
+
+
+
+  </ng-template>
+  <ng-template #runsTpl>
+    
+    
+<run-list class='runs'
+      [simulations] = 'getRunsSimulationsForAngular__ChangeDetection(
+        )'
+>
+</run-list>
+
+
+
+  </ng-template>
+

@@ -1,0 +1,137 @@
+
+  
+  
+    
+<gem-card class='detailsCard'
+      [title] = 'getDetailsCardTitleForAngular__ChangeDetection(
+        )'
+      [width] = 'getDetailsCardWidthForAngular__ChangeDetection(
+        )'
+      [component] = 'detailsBodyTpl'
+>
+</gem-card>
+
+
+
+  <ng-template #stateLabelTpl>
+    
+    
+<gem-text class='stateLabel'
+      [value] = 'getStateLabelValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stateBadge0Tpl>
+    
+    
+<state-badge class='stateBadge0'
+      [state] = 'getStateBadge0StateForAngular__ChangeDetection(
+        )'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #stateRowTpl>
+    
+    
+<gem-row class='stateRow'
+      [height] = 'getStateRowHeightForAngular__ChangeDetection(
+        )'
+      [hAlign] = 'getStateRowHAlignForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getStateRowVAlignForAngular__ChangeDetection(
+        )'
+      [components] = '[stateLabelTpl, stateBadge0Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let label of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-row class='detailRow'
+      [height] = 'getDetailRowHeightForAngular__ChangeDetection(
+        label)'
+      [hAlign] = 'getDetailRowHAlignForAngular__ChangeDetection(
+        label)'
+      [colGap] = 'getDetailRowColGapForAngular__ChangeDetection(
+        label)'
+      [components] = '[detailLabelTpl, detailValueTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #detailLabelTpl>
+    
+    
+<gem-text class='detailLabel'
+      [value] = 'getDetailLabelValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #detailValueTpl>
+    
+    
+<gem-text class='detailValue'
+      [value] = 'getDetailValueValueForAngular__ChangeDetection(
+        label)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #detailRowsTpl>
+    
+    
+<gem-column class='detailRows'
+      [height] = 'getDetailRowsHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDetailRowsRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsBodyTpl>
+    
+    
+<gem-column class='detailsBody'
+      [height] = 'getDetailsBodyHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDetailsBodyRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[stateRowTpl, detailRowsTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

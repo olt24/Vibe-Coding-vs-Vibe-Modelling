@@ -1,0 +1,1063 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, newRunHeadingTpl, newRunFormTpl, runsHeadingTpl, listControlsTpl, runTableTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #newRunHeadingTpl>
+    
+    
+<gem-text class='newRunHeading'
+      [value] = 'getNewRunHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getNewRunHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getNewRunHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getNewRunHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #nameInputTpl>
+    
+    
+<gem-text-input class='nameInput'
+      [labelText] = 'getNameInputLabelTextForAngular__ChangeDetection(
+        )'
+      [entry] = 'getNameInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setNameInputEntry(
+          $event)'
+      (keyRelease) = 'nameInputKeyRelease.bind(this)($event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #speedInputTpl>
+    
+    
+<gem-dropdown-input class='speedInput'
+      [labelText] = 'getSpeedInputLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getSpeedInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getSpeedInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setSpeedInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #fullRunInputTpl>
+    
+    
+<gem-check-box-input class='fullRunInput'
+      [labelText] = 'getFullRunInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getFullRunInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setFullRunInputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #sortingLineInputTpl>
+    
+    
+<gem-check-box-input class='sortingLineInput'
+      [labelText] = 'getSortingLineInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getSortingLineInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setSortingLineInputChecked(
+          $event)'
+      [disabled] = 'getSortingLineInputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper1InputTpl>
+    
+    
+<gem-check-box-input class='vacuumGripper1Input'
+      [labelText] = 'getVacuumGripper1InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getVacuumGripper1InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setVacuumGripper1InputChecked(
+          $event)'
+      [disabled] = 'getVacuumGripper1InputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #conveyorBeltInputTpl>
+    
+    
+<gem-check-box-input class='conveyorBeltInput'
+      [labelText] = 'getConveyorBeltInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getConveyorBeltInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setConveyorBeltInputChecked(
+          $event)'
+      [disabled] = 'getConveyorBeltInputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #vacuumGripper2InputTpl>
+    
+    
+<gem-check-box-input class='vacuumGripper2Input'
+      [labelText] = 'getVacuumGripper2InputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getVacuumGripper2InputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setVacuumGripper2InputChecked(
+          $event)'
+      [disabled] = 'getVacuumGripper2InputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #multiProcessingInputTpl>
+    
+    
+<gem-check-box-input class='multiProcessingInput'
+      [labelText] = 'getMultiProcessingInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getMultiProcessingInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setMultiProcessingInputChecked(
+          $event)'
+      [disabled] = 'getMultiProcessingInputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #highBayInputTpl>
+    
+    
+<gem-check-box-input class='highBayInput'
+      [labelText] = 'getHighBayInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getHighBayInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setHighBayInputChecked(
+          $event)'
+      [disabled] = 'getHighBayInputDisabledForAngular__ChangeDetection(
+        )'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #slotChoiceTpl>
+    
+    
+<gem-row class='slotChoice'
+      [colGap] = 'getSlotChoiceColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getSlotChoiceRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSlotChoiceWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotChoiceHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[sortingLineInputTpl, vacuumGripper1InputTpl, conveyorBeltInputTpl, vacuumGripper2InputTpl, multiProcessingInputTpl, highBayInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #errorChanceInputTpl>
+    
+    
+<gem-text-input class='errorChanceInput'
+      [labelText] = 'getErrorChanceInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getErrorChanceInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getErrorChanceInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setErrorChanceInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #nonRecoverableInputTpl>
+    
+    
+<gem-text-input class='nonRecoverableInput'
+      [labelText] = 'getNonRecoverableInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getNonRecoverableInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getNonRecoverableInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setNonRecoverableInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #retriesInputTpl>
+    
+    
+<gem-text-input class='retriesInput'
+      [labelText] = 'getRetriesInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getRetriesInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRetriesInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRetriesInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #recoveryInputTpl>
+    
+    
+<gem-text-input class='recoveryInput'
+      [labelText] = 'getRecoveryInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getRecoveryInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRecoveryInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRecoveryInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #chanceRowTpl>
+    
+    
+<gem-row class='chanceRow'
+      [colGap] = 'getChanceRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getChanceRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getChanceRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getChanceRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[errorChanceInputTpl, nonRecoverableInputTpl, retriesInputTpl, recoveryInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #redInputTpl>
+    
+    
+<gem-text-input class='redInput'
+      [labelText] = 'getRedInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getRedInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getRedInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setRedInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #blueInputTpl>
+    
+    
+<gem-text-input class='blueInput'
+      [labelText] = 'getBlueInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getBlueInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getBlueInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setBlueInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #orderInputTpl>
+    
+    
+<gem-dropdown-input class='orderInput'
+      [labelText] = 'getOrderInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getOrderInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getOrderInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getOrderInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setOrderInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #seedInputTpl>
+    
+    
+<gem-text-input class='seedInput'
+      [labelText] = 'getSeedInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getSeedInputWidthForAngular__ChangeDetection(
+        )'
+      [entry] = 'getSeedInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setSeedInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #packageRowTpl>
+    
+    
+<gem-row class='packageRow'
+      [colGap] = 'getPackageRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPackageRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getPackageRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPackageRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[redInputTpl, blueInputTpl, orderInputTpl, seedInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #estimatePlantTpl>
+    
+    
+<gem-text class='estimatePlant'
+      [value] = 'getEstimatePlantValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEstimatePlantHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #estimateRealTpl>
+    
+    
+<gem-text class='estimateReal'
+      [value] = 'getEstimateRealValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEstimateRealHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #estimateFlagTpl>
+    
+    
+<gem-text class='estimateFlag'
+      [value] = 'getEstimateFlagValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getEstimateFlagWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getEstimateFlagHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #estimateNoteTpl>
+    
+    
+<gem-text class='estimateNote'
+      [value] = 'getEstimateNoteValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEstimateNoteHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #estimateColumnTpl>
+    
+    
+<gem-column class='estimateColumn'
+      [rowGap] = 'getEstimateColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEstimateColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[estimatePlantTpl, estimateRealTpl, estimateFlagTpl, estimateNoteTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #verboseInputTpl>
+    
+    
+<gem-check-box-input class='verboseInput'
+      [labelText] = 'getVerboseInputLabelTextForAngular__ChangeDetection(
+        )'
+      [checked] = 'getVerboseInputCheckedForAngular__ChangeDetection(
+        )'
+        (checkedChange) = 'setVerboseInputChecked(
+          $event)'
+>
+</gem-check-box-input>
+
+
+
+  </ng-template>
+  <ng-template #startButtonTpl>
+    
+    
+<gem-button class='startButton'
+      [label] = 'getStartButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'startButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #importButtonTpl>
+    
+    
+<file-upload-button class='importButton'
+      [label] = 'getImportButtonLabelForAngular__ChangeDetection(
+        )'
+      [fileRead] = 'getImportButtonFileReadForAngular__ChangeDetection(
+        )'
+>
+</file-upload-button>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let problemLine of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-text class='problemText'
+      [value] = 'getProblemTextValueForAngular__ChangeDetection(
+        problemLine)'
+      [height] = 'getProblemTextHeightForAngular__ChangeDetection(
+        problemLine)'
+      [weight] = 'getProblemTextWeightForAngular__ChangeDetection(
+        problemLine)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #problemListTpl>
+    
+    
+<gem-column class='problemList'
+      [rowGap] = 'getProblemListRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getProblemListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #newRunFormTpl>
+    
+    
+<gem-column class='newRunForm'
+      [rowGap] = 'getNewRunFormRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getNewRunFormHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[nameInputTpl, speedInputTpl, fullRunInputTpl, slotChoiceTpl, chanceRowTpl, packageRowTpl, estimateColumnTpl, verboseInputTpl, startButtonTpl, importButtonTpl, problemListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #runsHeadingTpl>
+    
+    
+<gem-text class='runsHeading'
+      [value] = 'getRunsHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getRunsHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getRunsHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getRunsHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #filterInputTpl>
+    
+    
+<gem-dropdown-input class='filterInput'
+      [labelText] = 'getFilterInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getFilterInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getFilterInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getFilterInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setFilterInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #sortInputTpl>
+    
+    
+<gem-dropdown-input class='sortInput'
+      [labelText] = 'getSortInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getSortInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getSortInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getSortInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setSortInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #directionInputTpl>
+    
+    
+<gem-dropdown-input class='directionInput'
+      [labelText] = 'getDirectionInputLabelTextForAngular__ChangeDetection(
+        )'
+      [width] = 'getDirectionInputWidthForAngular__ChangeDetection(
+        )'
+      [options] = 'getDirectionInputOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getDirectionInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setDirectionInputEntry(
+          $event)'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #listControlsTpl>
+    
+    
+<gem-row class='listControls'
+      [colGap] = 'getListControlsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getListControlsRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getListControlsWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getListControlsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[filterInputTpl, sortInputTpl, directionInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #idHeaderTpl>
+    
+    
+<gem-text class='idHeader'
+      [value] = 'getIdHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getIdHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getIdHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getIdHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #statusHeaderTpl>
+    
+    
+<gem-text class='statusHeader'
+      [value] = 'getStatusHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getStatusHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getStatusHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getStatusHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #nameHeaderTpl>
+    
+    
+<gem-text class='nameHeader'
+      [value] = 'getNameHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getNameHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getNameHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getNameHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #durationHeaderTpl>
+    
+    
+<gem-text class='durationHeader'
+      [value] = 'getDurationHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getDurationHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getDurationHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getDurationHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machinesHeaderTpl>
+    
+    
+<gem-text class='machinesHeader'
+      [value] = 'getMachinesHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getMachinesHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getMachinesHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachinesHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #consumptionHeaderTpl>
+    
+    
+<gem-text class='consumptionHeader'
+      [value] = 'getConsumptionHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getConsumptionHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getConsumptionHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getConsumptionHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #modeHeaderTpl>
+    
+    
+<gem-text class='modeHeader'
+      [value] = 'getModeHeaderValueForAngular__ChangeDetection(
+        )'
+      [weight] = 'getModeHeaderWeightForAngular__ChangeDetection(
+        )'
+      [width] = 'getModeHeaderWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getModeHeaderHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerRowTpl>
+    
+    
+<gem-row class='headerRow'
+      [colGap] = 'getHeaderRowColGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getHeaderRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[idHeaderTpl, statusHeaderTpl, nameHeaderTpl, durationHeaderTpl, machinesHeaderTpl, consumptionHeaderTpl, modeHeaderTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let run of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-button class='runEntry'
+      [width] = 'getRunEntryWidthForAngular__ChangeDetection(
+        run)'
+      [margin] = 'getRunEntryMarginForAngular__ChangeDetection(
+        run)'
+      (leftClick) = 'runEntryLeftClick.bind(this)($event, run)'
+      [content] = '[runRowTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #idCellTpl>
+    
+    
+<gem-text class='idCell'
+      [value] = 'getIdCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getIdCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getIdCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #statusCellTpl>
+    
+    
+<gem-text class='statusCell'
+      [value] = 'getStatusCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getStatusCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getStatusCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #nameCellTpl>
+    
+    
+<gem-text class='nameCell'
+      [value] = 'getNameCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getNameCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getNameCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #durationCellTpl>
+    
+    
+<gem-text class='durationCell'
+      [value] = 'getDurationCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getDurationCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getDurationCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machinesCellTpl>
+    
+    
+<gem-text class='machinesCell'
+      [value] = 'getMachinesCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getMachinesCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getMachinesCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #consumptionCellTpl>
+    
+    
+<gem-text class='consumptionCell'
+      [value] = 'getConsumptionCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getConsumptionCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getConsumptionCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #modeCellTpl>
+    
+    
+<gem-text class='modeCell'
+      [value] = 'getModeCellValueForAngular__ChangeDetection(
+        run)'
+      [width] = 'getModeCellWidthForAngular__ChangeDetection(
+        run)'
+      [height] = 'getModeCellHeightForAngular__ChangeDetection(
+        run)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #runRowTpl>
+    
+    
+<gem-row class='runRow'
+      [colGap] = 'getRunRowColGapForAngular__ChangeDetection(
+        run)'
+      [height] = 'getRunRowHeightForAngular__ChangeDetection(
+        run)'
+      [components] = '[idCellTpl, statusCellTpl, nameCellTpl, durationCellTpl, machinesCellTpl, consumptionCellTpl, modeCellTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #runTableTpl>
+    
+    
+<gem-column class='runTable'
+      [rowGap] = 'getRunTableRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getRunTableHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[headerRowTpl, it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let selectedRun of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<run-details class='shownRunDetails'
+      [run] = 'getShownRunDetailsRunForAngular__ChangeDetection(
+        selectedRun)'
+>
+</run-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #selectedRunDetailsTpl>
+    
+    
+<gem-column class='selectedRunDetails'
+      [height] = 'getSelectedRunDetailsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #closeDetailsButtonTpl>
+    
+    
+<gem-button class='closeDetailsButton'
+      [label] = 'getCloseDetailsButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeDetailsButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #runDetailsPanelTpl>
+    
+    
+<gem-column class='runDetailsPanel'
+      [rowGap] = 'getRunDetailsPanelRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getRunDetailsPanelHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[selectedRunDetailsTpl, closeDetailsButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'runDetailsPanelTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

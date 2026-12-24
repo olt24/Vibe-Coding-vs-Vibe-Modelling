@@ -1,0 +1,53 @@
+
+  
+  
+    
+<gem-column class='importColumn'
+      [rowGap] = 'getImportColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getImportColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[uploadTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #uploadTpl>
+    
+    
+<file-upload-button class='upload'
+      (fileRead) = 'uploadFileRead.bind(this)($event)'
+>
+</file-upload-button>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='importProblem'
+      [value] = 'getImportProblemValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getImportProblemHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

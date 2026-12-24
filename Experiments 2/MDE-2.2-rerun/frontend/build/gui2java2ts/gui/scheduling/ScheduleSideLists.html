@@ -1,0 +1,169 @@
+
+  
+  
+    
+<gem-column class='sideColumn'
+      [rowGap] = 'getSideColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSideColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[nextCardTpl, openCardTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let due of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<next-entry class='dueEntry'
+      [schedule] = 'getDueEntryScheduleForAngular__ChangeDetection(
+        due)'
+      [ticks] = 'getDueEntryTicksForAngular__ChangeDetection(
+        due)'
+>
+</next-entry>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noNext'
+      [value] = 'getNoNextValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getNoNextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #nextBodyTpl>
+    
+    
+<gem-column class='nextBody'
+      [rowGap] = 'getNextBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getNextBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it0Tpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #nextCardTpl>
+    
+    
+<gem-card class='nextCard'
+      [title] = 'getNextCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'nextBodyTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let untimed of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<unconfirmed-entry class='openEntry'
+      [schedule] = 'getOpenEntryScheduleForAngular__ChangeDetection(
+        untimed)'
+      (edit) = 'openEntryEdit.bind(this)($event, untimed)'
+>
+</unconfirmed-entry>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noOpen'
+      [value] = 'getNoOpenValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getNoOpenHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #openBodyTpl>
+    
+    
+<gem-column class='openBody'
+      [rowGap] = 'getOpenBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getOpenBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #openCardTpl>
+    
+    
+<gem-card class='openCard'
+      [title] = 'getOpenCardTitleForAngular__ChangeDetection(
+        )'
+      [component] = 'openBodyTpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+

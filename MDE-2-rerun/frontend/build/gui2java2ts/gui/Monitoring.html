@@ -1,0 +1,255 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[headerTpl, schematicTpl, cardRowTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTpl>
+    
+    
+<gem-text class='title'
+      [value] = 'getTitleValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getTitleSizeForAngular__ChangeDetection(
+        )'
+      [width] = 'getTitleWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #dataSourceTpl>
+    
+    
+<gem-text class='dataSource'
+      [value] = 'getDataSourceValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getDataSourceWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerTpl>
+    
+    
+<gem-row class='header'
+      [colGap] = 'getHeaderColGapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getHeaderVAlignForAngular__ChangeDetection(
+        )'
+      [components] = '[titleTpl, dataSourceTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #schematicTpl>
+    
+    
+<line-schematic class='schematic'
+      [sortingLine01State] = 'getSchematicSortingLine01StateForAngular__ChangeDetection(
+        )'
+      [vacuumGripper02State] = 'getSchematicVacuumGripper02StateForAngular__ChangeDetection(
+        )'
+      [conveyorBelt01State] = 'getSchematicConveyorBelt01StateForAngular__ChangeDetection(
+        )'
+      [vacuumGripper01State] = 'getSchematicVacuumGripper01StateForAngular__ChangeDetection(
+        )'
+      [multiProcessing01State] = 'getSchematicMultiProcessing01StateForAngular__ChangeDetection(
+        )'
+      [highBay01State] = 'getSchematicHighBay01StateForAngular__ChangeDetection(
+        )'
+      [packages] = 'getSchematicPackagesForAngular__ChangeDetection(
+        )'
+>
+</line-schematic>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let twin of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<gem-button class='machineCard'
+      [width] = 'getMachineCardWidthForAngular__ChangeDetection(
+        twin)'
+      (leftClick) = 'machineCardLeftClick.bind(this)($event, twin)'
+      [content] = '[machinePanelTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #machineStateTpl>
+    
+    
+<gem-text class='machineState'
+      [value] = 'getMachineStateValueForAngular__ChangeDetection(
+        twin)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machineSummaryTpl>
+    
+    
+<gem-text class='machineSummary'
+      [value] = 'getMachineSummaryValueForAngular__ChangeDetection(
+        twin)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #activityChartTpl>
+    
+    
+<gem-time-series-chart class='activityChart'
+      [viewPort] = 'getActivityChartViewPortForAngular__ChangeDetection(
+        twin)'
+      [height] = 'getActivityChartHeightForAngular__ChangeDetection(
+        twin)'
+      [hideLiveDataToggle] = 'getActivityChartHideLiveDataToggleForAngular__ChangeDetection(
+        twin)'
+      [data] = 'getActivityChartDataForAngular__ChangeDetection(
+        twin)'
+>
+</gem-time-series-chart>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn2Tpl>
+    
+    
+<gem-column class='gemColumn2'
+      [rowGap] = 'getGemColumn2RowGapForAngular__ChangeDetection(
+        twin)'
+      [components] = '[machineStateTpl, machineSummaryTpl, activityChartTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #machinePanelTpl>
+    
+    
+<gem-card class='machinePanel'
+      [title] = 'getMachinePanelTitleForAngular__ChangeDetection(
+        twin)'
+      [width] = 'getMachinePanelWidthForAngular__ChangeDetection(
+        twin)'
+      [component] = 'gemColumn2Tpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #cardRowTpl>
+    
+    
+<gem-row class='cardRow'
+      [wrap] = 'getCardRowWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getCardRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getCardRowRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-text class='detailLine'
+      [value] = 'getDetailLineValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #gemColumn3Tpl>
+    
+    
+<gem-column class='gemColumn3'
+      [rowGap] = 'getGemColumn3RowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsPanelTpl>
+    
+    
+<gem-card class='detailsPanel'
+      [title] = 'getDetailsPanelTitleForAngular__ChangeDetection(
+        )'
+      [width] = 'getDetailsPanelWidthForAngular__ChangeDetection(
+        )'
+      [component] = 'gemColumn3Tpl'
+>
+</gem-card>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'detailsPanelTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

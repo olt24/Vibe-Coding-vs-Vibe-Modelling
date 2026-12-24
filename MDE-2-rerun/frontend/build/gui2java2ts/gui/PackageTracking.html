@@ -1,0 +1,296 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[titleTpl, guard1Tpl, guard3Tpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #titleTpl>
+    
+    
+<gem-text class='title'
+      [value] = 'getTitleValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getTitleSizeForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #colourCountsTpl>
+    
+    
+<gem-text class='colourCounts'
+      [value] = 'getColourCountsValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getColourCountsWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #leadTimeTpl>
+    
+    
+<gem-text class='leadTime'
+      [value] = 'getLeadTimeValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getLeadTimeWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #throughputTpl>
+    
+    
+<gem-text class='throughput'
+      [value] = 'getThroughputValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getThroughputWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #statisticsTpl>
+    
+    
+<gem-row class='statistics'
+      [height] = 'getStatisticsHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getStatisticsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getStatisticsColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[colourCountsTpl, leadTimeTpl, throughputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #headIdTpl>
+    
+    
+<gem-text class='headId'
+      [value] = 'getHeadIdValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getHeadIdWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headColourTpl>
+    
+    
+<gem-text class='headColour'
+      [value] = 'getHeadColourValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getHeadColourWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headMachineTpl>
+    
+    
+<gem-text class='headMachine'
+      [value] = 'getHeadMachineValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getHeadMachineWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headProgressTpl>
+    
+    
+<gem-text class='headProgress'
+      [value] = 'getHeadProgressValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getHeadProgressWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #headerRowTpl>
+    
+    
+<gem-row class='headerRow'
+      [height] = 'getHeaderRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[headIdTpl, headColourTpl, headMachineTpl, headProgressTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let shown of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-row class='packageRow'
+      [height] = 'getPackageRowHeightForAngular__ChangeDetection(
+        shown)'
+      [components] = '[rowIdTpl, rowColourTpl, rowMachineTpl, rowProgressTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #rowIdTpl>
+    
+    
+<gem-text class='rowId'
+      [value] = 'getRowIdValueForAngular__ChangeDetection(
+        shown)'
+      [width] = 'getRowIdWidthForAngular__ChangeDetection(
+        shown)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowColourTpl>
+    
+    
+<gem-text class='rowColour'
+      [value] = 'getRowColourValueForAngular__ChangeDetection(
+        shown)'
+      [width] = 'getRowColourWidthForAngular__ChangeDetection(
+        shown)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowMachineTpl>
+    
+    
+<gem-text class='rowMachine'
+      [value] = 'getRowMachineValueForAngular__ChangeDetection(
+        shown)'
+      [width] = 'getRowMachineWidthForAngular__ChangeDetection(
+        shown)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #rowProgressTpl>
+    
+    
+<gem-text class='rowProgress'
+      [value] = 'getRowProgressValueForAngular__ChangeDetection(
+        shown)'
+      [width] = 'getRowProgressWidthForAngular__ChangeDetection(
+        shown)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #packageListTpl>
+    
+    
+<gem-column class='packageList'
+      [height] = 'getPackageListHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='tracking'
+      [height] = 'getTrackingHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getTrackingRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[statisticsTpl, headerRowTpl, packageListTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noRunHint'
+      [value] = 'getNoRunHintValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+

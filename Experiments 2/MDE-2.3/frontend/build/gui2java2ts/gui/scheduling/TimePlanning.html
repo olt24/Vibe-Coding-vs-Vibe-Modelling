@@ -1,0 +1,320 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [heading] = 'getNavContainer0HeadingForAngular__ChangeDetection(
+        )'
+      [content] = '[planningTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #prototypeNoteTpl>
+    
+    
+<gem-text class='prototypeNote'
+      [value] = 'getPrototypeNoteValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #machineChoiceTpl>
+    
+    
+<gem-dropdown-input class='machineChoice'
+      [labelText] = 'getMachineChoiceLabelTextForAngular__ChangeDetection(
+        )'
+      [options] = 'getMachineChoiceOptionsForAngular__ChangeDetection(
+        )'
+      [entry] = 'getMachineChoiceEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setMachineChoiceEntry(
+          $event)'
+      [width] = 'getMachineChoiceWidthForAngular__ChangeDetection(
+        )'
+>
+</gem-dropdown-input>
+
+
+
+  </ng-template>
+  <ng-template #timelineTitleTpl>
+    
+    
+<gem-text class='timelineTitle'
+      [value] = 'getTimelineTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #timelineChartTpl>
+    
+    
+<gem-time-series-chart class='timelineChart'
+      [data] = 'getTimelineChartDataForAngular__ChangeDetection(
+        )'
+      [hideLiveDataToggle] = 'getTimelineChartHideLiveDataToggleForAngular__ChangeDetection(
+        )'
+>
+</gem-time-series-chart>
+
+
+
+  </ng-template>
+  <ng-template #chartBoxTpl>
+    
+    
+<gem-column class='chartBox'
+      [height] = 'getChartBoxHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[timelineChartTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #suggestionTitleTpl>
+    
+    
+<gem-text class='suggestionTitle'
+      [value] = 'getSuggestionTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bestTextTpl>
+    
+    
+<gem-text class='bestText'
+      [value] = 'getBestTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bestButtonTpl>
+    
+    
+<gem-button class='bestButton'
+      [label] = 'getBestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'bestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #bestRowTpl>
+    
+    
+<gem-row class='bestRow'
+      [height] = 'getBestRowHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getBestRowWrapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getBestRowVAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getBestRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[bestTextTpl, bestButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #secondTextTpl>
+    
+    
+<gem-text class='secondText'
+      [value] = 'getSecondTextValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #secondButtonTpl>
+    
+    
+<gem-button class='secondButton'
+      [label] = 'getSecondButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'secondButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #secondRowTpl>
+    
+    
+<gem-row class='secondRow'
+      [height] = 'getSecondRowHeightForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getSecondRowWrapForAngular__ChangeDetection(
+        )'
+      [vAlign] = 'getSecondRowVAlignForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getSecondRowColGapForAngular__ChangeDetection(
+        )'
+      [components] = '[secondTextTpl, secondButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #draftTitleTpl>
+    
+    
+<gem-text class='draftTitle'
+      [value] = 'getDraftTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='noDraft'
+      [value] = 'getNoDraftValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let line of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<gem-text class='draftLine'
+      [value] = 'getDraftLineValueForAngular__ChangeDetection(
+        line)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #draftListTpl>
+    
+    
+<gem-column class='draftList'
+      [height] = 'getDraftListHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getDraftListRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #scheduleTitleTpl>
+    
+    
+<gem-text class='scheduleTitle'
+      [value] = 'getScheduleTitleValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let schedule of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-text class='scheduleLine'
+      [value] = 'getScheduleLineValueForAngular__ChangeDetection(
+        schedule)'
+>
+</gem-text>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #scheduleListTpl>
+    
+    
+<gem-column class='scheduleList'
+      [height] = 'getScheduleListHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getScheduleListRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #planningTpl>
+    
+    
+<gem-column class='planning'
+      [height] = 'getPlanningHeightForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPlanningRowGapForAngular__ChangeDetection(
+        )'
+      [components] = '[prototypeNoteTpl, machineChoiceTpl, timelineTitleTpl, chartBoxTpl, suggestionTitleTpl, bestRowTpl, secondRowTpl, draftTitleTpl, guard1Tpl, draftListTpl, scheduleTitleTpl, scheduleListTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

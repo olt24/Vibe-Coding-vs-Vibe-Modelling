@@ -1,0 +1,213 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[viewHeadingTpl, metricsTpl, stripHeadingTpl, stripTpl, previewHeadingTpl, previewTpl, overviewLinkTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #viewHeadingTpl>
+    
+    
+<gem-text class='viewHeading'
+      [value] = 'getViewHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getViewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let s of getIt1IterableForAngular__ChangeDetection(); index as cIt1'>
+  
+  
+    
+<statistics-panel class='statisticsPanel'
+      [stats] = 'getStatisticsPanelStatsForAngular__ChangeDetection(
+        s)'
+>
+</statistics-panel>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #metricsTpl>
+    
+    
+<gem-column class='metrics'
+      [height] = 'getMetricsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #stripHeadingTpl>
+    
+    
+<gem-text class='stripHeading'
+      [value] = 'getStripHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getStripHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it2Tpl>
+    
+  
+  <ng-container *ngFor='let m of getIt2IterableForAngular__ChangeDetection(); index as cIt2'>
+  
+  
+    
+<dashboard-machine class='stripItem'
+      [machine] = 'getStripItemMachineForAngular__ChangeDetection(
+        m)'
+>
+</dashboard-machine>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #stripTpl>
+    
+    
+<gem-row class='strip'
+      [wrap] = 'getStripWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getStripColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getStripRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getStripHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it2Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #previewHeadingTpl>
+    
+    
+<gem-text class='previewHeading'
+      [value] = 'getPreviewHeadingValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getPreviewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it3Tpl>
+    
+  
+  <ng-container *ngFor='let p of getIt3IterableForAngular__ChangeDetection(); index as cIt3'>
+  
+  
+    
+<gem-row class='previewRow'
+      [hAlign] = 'getPreviewRowHAlignForAngular__ChangeDetection(
+        p)'
+      [vAlign] = 'getPreviewRowVAlignForAngular__ChangeDetection(
+        p)'
+      [colGap] = 'getPreviewRowColGapForAngular__ChangeDetection(
+        p)'
+      [height] = 'getPreviewRowHeightForAngular__ChangeDetection(
+        p)'
+      [components] = '[previewNameTpl, previewStateTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #previewNameTpl>
+    
+    
+<gem-text class='previewName'
+      [value] = 'getPreviewNameValueForAngular__ChangeDetection(
+        p)'
+      [width] = 'getPreviewNameWidthForAngular__ChangeDetection(
+        p)'
+      [height] = 'getPreviewNameHeightForAngular__ChangeDetection(
+        p)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #previewStateTpl>
+    
+    
+<state-badge class='previewState'
+      [state] = 'getPreviewStateStateForAngular__ChangeDetection(
+        p)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #previewTpl>
+    
+    
+<gem-column class='preview'
+      [rowGap] = 'getPreviewRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPreviewHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #overviewLinkTpl>
+    
+    
+<gem-nav-item class='overviewLink'
+      [title] = 'getOverviewLinkTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getOverviewLinkTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+

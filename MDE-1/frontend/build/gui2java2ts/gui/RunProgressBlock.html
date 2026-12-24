@@ -1,0 +1,68 @@
+
+  
+  
+    
+<gem-column class='progressBlock'
+      [height] = 'getProgressBlockHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[progressTimeTpl, progressTrackTpl, progressPackagesTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #progressTimeTpl>
+    
+    
+<gem-text class='progressTime'
+      [value] = 'getProgressTimeValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #progressFillTpl>
+    
+    
+<gem-column class='progressFill'
+      [width] = 'getProgressFillWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getProgressFillHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #progressTrackTpl>
+    
+    
+<gem-column class='progressTrack'
+      [width] = 'getProgressTrackWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getProgressTrackHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[progressFillTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #progressPackagesTpl>
+    
+    
+<gem-text class='progressPackages'
+      [value] = 'getProgressPackagesValueForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+

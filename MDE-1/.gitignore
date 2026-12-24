@@ -1,7 +1,13 @@
 **/.gradle/
 **/.idea/
 **/package-lock.json      # only use yarn
-**/build/
+# build output stays ignored, except the source MontiGem generates
+!**/build/
+**/build/*
+!**/build/umlp2java/
+!**/build/gui2java2ts/
+!**/build/umlpJava2ts/
+!**/build/umlp2jsweetObserver/
 **/target/
 yarn.lock
 **/gradlew

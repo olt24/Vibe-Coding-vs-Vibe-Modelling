@@ -1,0 +1,626 @@
+
+  
+  
+    
+<nav-container class='navContainer0'
+      [content] = '[pageHeadingTpl, figuresTpl, stripHeadingTpl, stripTpl, previewHeadingTpl, previewTpl, overviewLinkTpl, detailsDialogTpl, ]'
+>
+</nav-container>
+
+
+
+  <ng-template #pageHeadingTpl>
+    
+    
+<gem-text class='pageHeading'
+      [value] = 'getPageHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPageHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPageHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPageHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #healthLabelTpl>
+    
+    
+<gem-text class='healthLabel'
+      [value] = 'getHealthLabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getHealthLabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #healthValueTpl>
+    
+    
+<gem-text class='healthValue'
+      [value] = 'getHealthValueValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getHealthValueSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getHealthValueWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getHealthValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-text class='bandPoor'
+      [value] = 'getBandPoorValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getBandPoorWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getBandPoorHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard2Else'
+>
+  
+  
+    
+<gem-text class='bandFair'
+      [value] = 'getBandFairValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getBandFairWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getBandFairHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard2Else>
+    
+  
+    
+<gem-column class='bandLow'
+      [height] = 'getBandLowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard1Else'
+>
+  
+  
+    
+<gem-text class='bandGood'
+      [value] = 'getBandGoodValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getBandGoodWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getBandGoodHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard1Else>
+    
+  
+    
+<gem-column class='bandRest'
+      [height] = 'getBandRestHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard2Tpl, ]'
+>
+</gem-column>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+  <ng-template #healthBandTpl>
+    
+    
+<gem-column class='healthBand'
+      [height] = 'getHealthBandHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #healthTileTpl>
+    
+    
+<gem-column class='healthTile'
+      [rowGap] = 'getHealthTileRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getHealthTileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[healthLabelTpl, healthValueTpl, healthBandTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #co2LabelTpl>
+    
+    
+<gem-text class='co2Label'
+      [value] = 'getCo2LabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2LabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #co2ValueTpl>
+    
+    
+<gem-text class='co2Value'
+      [value] = 'getCo2ValueValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getCo2ValueSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getCo2ValueWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2ValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #co2TileTpl>
+    
+    
+<gem-column class='co2Tile'
+      [rowGap] = 'getCo2TileRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2TileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[co2LabelTpl, co2ValueTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #energyLabelTpl>
+    
+    
+<gem-text class='energyLabel'
+      [value] = 'getEnergyLabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyLabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #energyValueTpl>
+    
+    
+<gem-text class='energyValue'
+      [value] = 'getEnergyValueValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getEnergyValueSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getEnergyValueWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #energyTileTpl>
+    
+    
+<gem-column class='energyTile'
+      [rowGap] = 'getEnergyTileRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyTileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[energyLabelTpl, energyValueTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #figuresTpl>
+    
+    
+<gem-row class='figures'
+      [colGap] = 'getFiguresColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getFiguresRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getFiguresWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getFiguresHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[healthTileTpl, co2TileTpl, energyTileTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #stripHeadingTpl>
+    
+    
+<gem-text class='stripHeading'
+      [value] = 'getStripHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getStripHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getStripHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getStripHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it4Tpl>
+    
+  
+  <ng-container *ngFor='let stripMachine of getIt4IterableForAngular__ChangeDetection(); index as cIt4'>
+  
+  
+    
+<gem-button class='stripEntry'
+      [width] = 'getStripEntryWidthForAngular__ChangeDetection(
+        stripMachine)'
+      [height] = 'getStripEntryHeightForAngular__ChangeDetection(
+        stripMachine)'
+      [margin] = 'getStripEntryMarginForAngular__ChangeDetection(
+        stripMachine)'
+      (leftClick) = 'stripEntryLeftClick.bind(this)($event, stripMachine)'
+      [content] = '[stripNameTpl, stripStateTpl, stripActivityTpl, ]'
+>
+</gem-button>
+
+
+
+  <ng-template #stripNameTpl>
+    
+    
+<gem-text class='stripName'
+      [value] = 'getStripNameValueForAngular__ChangeDetection(
+        stripMachine)'
+      [weight] = 'getStripNameWeightForAngular__ChangeDetection(
+        stripMachine)'
+      [height] = 'getStripNameHeightForAngular__ChangeDetection(
+        stripMachine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #stripStateTpl>
+    
+    
+<state-badge class='stripState'
+      [machine] = 'getStripStateMachineForAngular__ChangeDetection(
+        stripMachine)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+  <ng-template #guard5Tpl>
+    
+  
+<ng-template [ngIf]='getGuard5ConditionForAngular__ChangeDetection( stripMachine)'
+             
+>
+  
+  
+    
+<gem-text class='activeMark'
+      [value] = 'getActiveMarkValueForAngular__ChangeDetection(
+        stripMachine)'
+      [weight] = 'getActiveMarkWeightForAngular__ChangeDetection(
+        stripMachine)'
+      [height] = 'getActiveMarkHeightForAngular__ChangeDetection(
+        stripMachine)'
+>
+</gem-text>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #stripActivityTpl>
+    
+    
+<gem-column class='stripActivity'
+      [height] = 'getStripActivityHeightForAngular__ChangeDetection(
+        stripMachine)'
+      [components] = '[guard5Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #stripTpl>
+    
+    
+<gem-row class='strip'
+      [colGap] = 'getStripColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getStripRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getStripWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getStripHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it4Tpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #previewHeadingTpl>
+    
+    
+<gem-text class='previewHeading'
+      [value] = 'getPreviewHeadingValueForAngular__ChangeDetection(
+        )'
+      [size] = 'getPreviewHeadingSizeForAngular__ChangeDetection(
+        )'
+      [weight] = 'getPreviewHeadingWeightForAngular__ChangeDetection(
+        )'
+      [height] = 'getPreviewHeadingHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #it6Tpl>
+    
+  
+  <ng-container *ngFor='let previewMachine of getIt6IterableForAngular__ChangeDetection(); index as cIt6'>
+  
+  
+    
+<gem-row class='previewRow'
+      [colGap] = 'getPreviewRowColGapForAngular__ChangeDetection(
+        previewMachine)'
+      [height] = 'getPreviewRowHeightForAngular__ChangeDetection(
+        previewMachine)'
+      [components] = '[previewNameTpl, previewStateTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #previewNameTpl>
+    
+    
+<gem-text class='previewName'
+      [value] = 'getPreviewNameValueForAngular__ChangeDetection(
+        previewMachine)'
+      [width] = 'getPreviewNameWidthForAngular__ChangeDetection(
+        previewMachine)'
+      [height] = 'getPreviewNameHeightForAngular__ChangeDetection(
+        previewMachine)'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #previewStateTpl>
+    
+    
+<state-badge class='previewState'
+      [machine] = 'getPreviewStateMachineForAngular__ChangeDetection(
+        previewMachine)'
+>
+</state-badge>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #previewTpl>
+    
+    
+<gem-column class='preview'
+      [rowGap] = 'getPreviewRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPreviewHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it6Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #overviewLinkTpl>
+    
+    
+<gem-nav-item class='overviewLink'
+      [title] = 'getOverviewLinkTitleForAngular__ChangeDetection(
+        )'
+      [target] = 'getOverviewLinkTargetForAngular__ChangeDetection(
+        )'
+>
+</gem-nav-item>
+
+
+
+  </ng-template>
+  <ng-template #it7Tpl>
+    
+  
+  <ng-container *ngFor='let selectedMachine of getIt7IterableForAngular__ChangeDetection(); index as cIt7'>
+  
+  
+    
+<machine-details class='shownDetails'
+      [machine] = 'getShownDetailsMachineForAngular__ChangeDetection(
+        selectedMachine)'
+>
+</machine-details>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #selectedDetailsTpl>
+    
+    
+<gem-column class='selectedDetails'
+      [height] = 'getSelectedDetailsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[it7Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #closeButtonTpl>
+    
+    
+<gem-button class='closeButton'
+      [label] = 'getCloseButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'closeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #detailsPanelTpl>
+    
+    
+<gem-column class='detailsPanel'
+      [rowGap] = 'getDetailsPanelRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getDetailsPanelHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[selectedDetailsTpl, closeButtonTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #detailsDialogTpl>
+    
+    
+<gem-dialog class='detailsDialog'
+      [isOpen] = 'getDetailsDialogIsOpenForAngular__ChangeDetection(
+        )'
+        (isOpenChange) = 'setDetailsDialogIsOpen(
+          $event)'
+      [component] = 'detailsPanelTpl'
+>
+</gem-dialog>
+
+
+
+  </ng-template>
+

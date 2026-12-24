@@ -1,0 +1,258 @@
+
+  
+  
+    
+<gem-column class='slotsBody'
+      [rowGap] = 'getSlotsBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotsBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[slotsTitleTpl, peakRowTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #slotsTitleTpl>
+    
+    
+<gem-text class='slotsTitle'
+      [value] = 'getSlotsTitleValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotsTitleHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #peakStartInputTpl>
+    
+    
+<gem-text-input class='peakStartInput'
+      [width] = 'getPeakStartInputWidthForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getPeakStartInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakStartInputInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakStartInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakStartInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #peakEndInputTpl>
+    
+    
+<gem-text-input class='peakEndInput'
+      [width] = 'getPeakEndInputWidthForAngular__ChangeDetection(
+        )'
+      [labelText] = 'getPeakEndInputLabelTextForAngular__ChangeDetection(
+        )'
+      [inputType] = 'getPeakEndInputInputTypeForAngular__ChangeDetection(
+        )'
+      [entry] = 'getPeakEndInputEntryForAngular__ChangeDetection(
+        )'
+        (entryChange) = 'setPeakEndInputEntry(
+          $event)'
+>
+</gem-text-input>
+
+
+
+  </ng-template>
+  <ng-template #peakRowTpl>
+    
+    
+<gem-row class='peakRow'
+      [colGap] = 'getPeakRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getPeakRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getPeakRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getPeakRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[peakStartInputTpl, peakEndInputTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #profileChartTpl>
+    
+    
+<gem-line-chart class='profileChart'
+      [data] = 'getProfileChartDataForAngular__ChangeDetection(
+        )'
+      [maxValue] = 'getProfileChartMaxValueForAngular__ChangeDetection(
+        )'
+      [minValue] = 'getProfileChartMinValueForAngular__ChangeDetection(
+        )'
+      [showConfig] = 'getProfileChartShowConfigForAngular__ChangeDetection(
+        )'
+>
+</gem-line-chart>
+
+
+
+  </ng-template>
+  <ng-template #bestTextTpl>
+    
+    
+<gem-text class='bestText'
+      [value] = 'getBestTextValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getBestTextWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #bestButtonTpl>
+    
+    
+<gem-button class='bestButton'
+      [label] = 'getBestButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'bestButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #bestRowTpl>
+    
+    
+<gem-row class='bestRow'
+      [colGap] = 'getBestRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getBestRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getBestRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getBestRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[bestTextTpl, bestButtonTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #alternativeTextTpl>
+    
+    
+<gem-text class='alternativeText'
+      [value] = 'getAlternativeTextValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getAlternativeTextWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getAlternativeTextHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #alternativeButtonTpl>
+    
+    
+<gem-button class='alternativeButton'
+      [label] = 'getAlternativeButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'alternativeButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-row class='alternativeRow'
+      [colGap] = 'getAlternativeRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getAlternativeRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getAlternativeRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getAlternativeRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[alternativeTextTpl, alternativeButtonTpl, ]'
+>
+</gem-row>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<gem-column class='slotsResult'
+      [rowGap] = 'getSlotsResultRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getSlotsResultHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[profileChartTpl, bestRowTpl, guard1Tpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-text class='windowProblem'
+      [value] = 'getWindowProblemValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWindowProblemHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+

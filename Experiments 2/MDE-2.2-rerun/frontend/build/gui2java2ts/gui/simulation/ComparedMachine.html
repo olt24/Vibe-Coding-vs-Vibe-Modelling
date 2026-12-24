@@ -1,0 +1,70 @@
+
+  
+  
+    
+<gem-column class='machineBody'
+      [rowGap] = 'getMachineBodyRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachineBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[machineNameTpl, guard0Tpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #machineNameTpl>
+    
+    
+<gem-text class='machineName'
+      [value] = 'getMachineNameValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getMachineNameHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             [ngIfElse]='guard0Else'
+>
+  
+  
+    
+<compared-result class='machineResult'
+      [result] = 'getMachineResultResultForAngular__ChangeDetection(
+        )'
+>
+</compared-result>
+
+
+
+
+</ng-template>
+
+  <ng-template #guard0Else>
+    
+  
+    
+<gem-text class='noResult'
+      [value] = 'getNoResultValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getNoResultHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+
+  </ng-template>
+
+
+
+  </ng-template>
+

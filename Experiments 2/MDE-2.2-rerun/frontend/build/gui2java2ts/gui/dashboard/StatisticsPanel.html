@@ -1,0 +1,339 @@
+
+  
+  
+    
+<gem-row class='statistics'
+      [wrap] = 'getStatisticsWrapForAngular__ChangeDetection(
+        )'
+      [colGap] = 'getStatisticsColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getStatisticsRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getStatisticsHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[healthTileTpl, co2TileTpl, energyTileTpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #healthLabelTpl>
+    
+    
+<gem-text class='healthLabel'
+      [value] = 'getHealthLabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getHealthLabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #unknownValueTpl>
+    
+    
+<gem-text class='unknownValue'
+      [value] = 'getUnknownValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getUnknownValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard0Tpl>
+    
+  
+<ng-template [ngIf]='getGuard0ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='healthUnknown'
+      [height] = 'getHealthUnknownHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[unknownValueTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #goodValueTpl>
+    
+    
+<gem-text class='goodValue'
+      [value] = 'getGoodValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getGoodValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #goodBandTpl>
+    
+    
+<gem-text class='goodBand'
+      [value] = 'getGoodBandValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getGoodBandHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard1Tpl>
+    
+  
+<ng-template [ngIf]='getGuard1ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='healthGood'
+      [height] = 'getHealthGoodHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[goodValueTpl, goodBandTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #fairValueTpl>
+    
+    
+<gem-text class='fairValue'
+      [value] = 'getFairValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getFairValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #fairBandTpl>
+    
+    
+<gem-text class='fairBand'
+      [value] = 'getFairBandValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getFairBandHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard2Tpl>
+    
+  
+<ng-template [ngIf]='getGuard2ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='healthFair'
+      [height] = 'getHealthFairHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[fairValueTpl, fairBandTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #poorValueTpl>
+    
+    
+<gem-text class='poorValue'
+      [value] = 'getPoorValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getPoorValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #poorBandTpl>
+    
+    
+<gem-text class='poorBand'
+      [value] = 'getPoorBandValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getPoorBandHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #guard3Tpl>
+    
+  
+<ng-template [ngIf]='getGuard3ConditionForAngular__ChangeDetection()'
+             
+>
+  
+  
+    
+<gem-column class='healthPoor'
+      [height] = 'getHealthPoorHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[poorValueTpl, poorBandTpl, ]'
+>
+</gem-column>
+
+
+
+
+</ng-template>
+
+
+
+
+  </ng-template>
+  <ng-template #healthTileTpl>
+    
+    
+<gem-column class='healthTile'
+      [rowGap] = 'getHealthTileRowGapForAngular__ChangeDetection(
+        )'
+      [width] = 'getHealthTileWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getHealthTileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[healthLabelTpl, guard0Tpl, guard1Tpl, guard2Tpl, guard3Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #co2LabelTpl>
+    
+    
+<gem-text class='co2Label'
+      [value] = 'getCo2LabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2LabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #co2ValueTpl>
+    
+    
+<gem-text class='co2Value'
+      [value] = 'getCo2ValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2ValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #co2TileTpl>
+    
+    
+<gem-column class='co2Tile'
+      [rowGap] = 'getCo2TileRowGapForAngular__ChangeDetection(
+        )'
+      [width] = 'getCo2TileWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getCo2TileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[co2LabelTpl, co2ValueTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+  <ng-template #energyLabelTpl>
+    
+    
+<gem-text class='energyLabel'
+      [value] = 'getEnergyLabelValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyLabelHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #energyValueTpl>
+    
+    
+<gem-text class='energyValue'
+      [value] = 'getEnergyValueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyValueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #energyTileTpl>
+    
+    
+<gem-column class='energyTile'
+      [rowGap] = 'getEnergyTileRowGapForAngular__ChangeDetection(
+        )'
+      [width] = 'getEnergyTileWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getEnergyTileHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[energyLabelTpl, energyValueTpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+

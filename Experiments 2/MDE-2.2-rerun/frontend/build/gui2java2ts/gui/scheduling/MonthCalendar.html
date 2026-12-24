@@ -1,0 +1,260 @@
+
+  
+  
+    
+<gem-column class='calendarColumn'
+      [rowGap] = 'getCalendarColumnRowGapForAngular__ChangeDetection(
+        )'
+      [height] = 'getCalendarColumnHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[navigationRowTpl, monthBodyTpl, ]'
+>
+</gem-column>
+
+
+
+  <ng-template #previousButtonTpl>
+    
+    
+<gem-button class='previousButton'
+      [label] = 'getPreviousButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'previousButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #todayButtonTpl>
+    
+    
+<gem-button class='todayButton'
+      [label] = 'getTodayButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'todayButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #nextButtonTpl>
+    
+    
+<gem-button class='nextButton'
+      [label] = 'getNextButtonLabelForAngular__ChangeDetection(
+        )'
+      (leftClick) = 'nextButtonLeftClick.bind(this)($event)'
+>
+</gem-button>
+
+
+
+  </ng-template>
+  <ng-template #monthTitleTpl>
+    
+    
+<gem-text class='monthTitle'
+      [value] = 'getMonthTitleValueForAngular__ChangeDetection(
+        )'
+      [width] = 'getMonthTitleWidthForAngular__ChangeDetection(
+        )'
+      [height] = 'getMonthTitleHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #navigationRowTpl>
+    
+    
+<gem-row class='navigationRow'
+      [colGap] = 'getNavigationRowColGapForAngular__ChangeDetection(
+        )'
+      [rowGap] = 'getNavigationRowRowGapForAngular__ChangeDetection(
+        )'
+      [wrap] = 'getNavigationRowWrapForAngular__ChangeDetection(
+        )'
+      [height] = 'getNavigationRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[previousButtonTpl, todayButtonTpl, nextButtonTpl, monthTitleTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #weekdayMonTpl>
+    
+    
+<gem-text class='weekdayMon'
+      [value] = 'getWeekdayMonValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdayMonHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdayTueTpl>
+    
+    
+<gem-text class='weekdayTue'
+      [value] = 'getWeekdayTueValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdayTueHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdayWedTpl>
+    
+    
+<gem-text class='weekdayWed'
+      [value] = 'getWeekdayWedValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdayWedHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdayThuTpl>
+    
+    
+<gem-text class='weekdayThu'
+      [value] = 'getWeekdayThuValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdayThuHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdayFriTpl>
+    
+    
+<gem-text class='weekdayFri'
+      [value] = 'getWeekdayFriValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdayFriHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdaySatTpl>
+    
+    
+<gem-text class='weekdaySat'
+      [value] = 'getWeekdaySatValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdaySatHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdaySunTpl>
+    
+    
+<gem-text class='weekdaySun'
+      [value] = 'getWeekdaySunValueForAngular__ChangeDetection(
+        )'
+      [height] = 'getWeekdaySunHeightForAngular__ChangeDetection(
+        )'
+>
+</gem-text>
+
+
+
+  </ng-template>
+  <ng-template #weekdayRowTpl>
+    
+    
+<gem-row class='weekdayRow'
+      [height] = 'getWeekdayRowHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[weekdayMonTpl, weekdayTueTpl, weekdayWedTpl, weekdayThuTpl, weekdayFriTpl, weekdaySatTpl, weekdaySunTpl, ]'
+>
+</gem-row>
+
+
+
+  </ng-template>
+  <ng-template #it0Tpl>
+    
+  
+  <ng-container *ngFor='let week of getIt0IterableForAngular__ChangeDetection(); index as cIt0'>
+  
+  
+    
+<gem-row class='weekRow'
+      [height] = 'getWeekRowHeightForAngular__ChangeDetection(
+        week)'
+      [components] = '[it1Tpl, ]'
+>
+</gem-row>
+
+
+
+  <ng-template #it1Tpl>
+    
+  
+  <ng-container *ngFor='let cell of getIt1IterableForAngular__ChangeDetection(week); index as cIt1'>
+  
+  
+    
+<calendar-day class='day'
+      [schedules] = 'getDaySchedulesForAngular__ChangeDetection(
+        cell,week)'
+      [cell] = 'getDayCellForAngular__ChangeDetection(
+        cell,week)'
+      (picked) = 'dayPicked.bind(this)($event, cell, week)'
+>
+</calendar-day>
+
+
+
+
+</ng-container>
+
+
+
+  </ng-template>
+
+</ng-container>
+
+
+
+  </ng-template>
+  <ng-template #monthBodyTpl>
+    
+    
+<gem-column class='monthBody'
+      [height] = 'getMonthBodyHeightForAngular__ChangeDetection(
+        )'
+      [components] = '[weekdayRowTpl, it0Tpl, ]'
+>
+</gem-column>
+
+
+
+  </ng-template>
+
