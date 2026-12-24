@@ -1,2 +1,0 @@
-// Intentionally empty: SonarQube Cloud automatic analysis only scans Java when a
-// build file exists in the repository root. Each experiment has its own Gradle build.
